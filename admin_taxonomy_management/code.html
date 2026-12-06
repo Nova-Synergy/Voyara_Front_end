@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="../../images/amun-ankh-favicon.svg"><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-dim": "#e9d7c8", "surface-bright": "#fff8f5", "surface-tint": "#a53c1b", "inverse-on-surface": "#ffeee1", "on-secondary-container": "#166d6f", "tertiary-fixed": "#ffdcc3", "error": "#ba1a1a", "secondary-container": "#a1edee", "on-surface-variant": "#57423c", "on-secondary-fixed-variant": "#004f51", "tertiary": "#8c4a00", "on-tertiary-container": "#fffbfa", "on-tertiary-fixed-variant": "#6e3900", "secondary-fixed": "#a4f0f1", "primary-fixed": "#ffdbd1", "secondary": "#0e696b", "surface-container-low": "#fff1e8", "background": "#fff8f5", "on-tertiary-fixed": "#2f1500", "secondary-fixed-dim": "#88d3d5", "primary-container": "#c1502e", "surface-container-lowest": "#ffffff", "surface-container": "#feeadc", "on-secondary": "#ffffff", "on-primary": "#ffffff", "on-secondary-fixed": "#002021", "on-primary-fixed": "#3b0a00", "on-error": "#ffffff", "on-surface": "#231a11", "tertiary-container": "#b05f00", "surface": "#fff8f5", "surface-container-highest": "#f2dfd1", "on-background": "#231a11", "inverse-surface": "#392e25", "on-primary-container": "#fffaf9", "outline": "#8b716a", "surface-container-high": "#f8e5d6", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#842504", "surface-variant": "#f2dfd1", "primary-fixed-dim": "#ffb5a0", "error-container": "#ffdad6", "on-error-container": "#93000a", "primary": "#a03818", "outline-variant": "#dec0b8", "inverse-primary": "#ffb5a0", "tertiary-fixed-dim": "#ffb77d" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "gutter": "1.5rem", "space-xs": "0.25rem", "margin": "2rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-sm": "0.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md-medium": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "code-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-xl-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-md-medium": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "500" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }], "headline-lg-mobile": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "800" }], "code-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "600" }] } } } }</script><style>/* AMUN — Global Admin Design System */
+body.tb-admin-body {
+  background-color: #faf6ef !important;
+  color: #1e242b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+main.tb-admin-main {
+  background-color: #faf6ef !important;
+  max-width: 1440px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  main.tb-admin-main {
+    padding: 1.75rem 2rem 3rem;
+  }
+}
+
+/* Standardized Page Header Typography */
+main.tb-admin-main h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+@media (min-width: 640px) {
+  main.tb-admin-main h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Standardized Cards & Containers */
+main.tb-admin-main .bg-surface-container-lowest,
+main.tb-admin-main .tb-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+main.tb-admin-main .bg-surface-container-lowest.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+/* Prevent grid/flex children from overflowing horizontally */
+main.tb-admin-main .grid > *,
+main.tb-admin-main .flex > * {
+  min-width: 0;
+}
+
+/* Standardized Read-Only Text Display (Replaces Textareas) */
+.tb-readonly-box {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+/* Standardized Tables */
+main.tb-admin-main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+main.tb-admin-main table thead th {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+main.tb-admin-main table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 150ms ease;
+}
+
+main.tb-admin-main table tbody tr:last-child {
+  border-bottom: none;
+}
+
+main.tb-admin-main table tbody tr:hover {
+  background-color: rgba(255, 248, 245, 0.75);
+}
+
+/* Standardized Form Inputs & Selects */
+main.tb-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main.tb-admin-main select {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.5rem !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+main.tb-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+main.tb-admin-main select:focus {
+  border-color: #c1502e !important;
+  box-shadow: 0 0 0 3px rgba(193, 80, 46, 0.14) !important;
+  outline: none !important;
+}
+
+/* Standardized Buttons */
+main.tb-admin-main button:not(.tb-icon-btn),
+main.tb-admin-main a.inline-flex {
+  border-radius: 0.5rem;
+  transition: all 150ms ease;
+}
+</style>
+<title>Spatial Hierarchy — AMUN</title></head><body class="bg-surface font-body-md text-on-surface antialiased tb-admin-body"><aside id="tb-admin-sidebar" class="fixed left-0 top-0 h-full w-72 bg-[#0e696b] text-white z-50 hidden lg:flex flex-col justify-between border-r border-white/10 shadow-[2px_0_16px_rgba(30,36,43,0.08)] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="flex flex-col flex-1 overflow-y-auto">
+    <!-- Brand Header -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
+      <a href="#" data-admin-nav="dashboard" class="flex items-center gap-3 group focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" fill="#094A4C" stroke="#E5B95C" stroke-width="1.5"></rect>
+          <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold tracking-[0.14em] text-white leading-none">AMUN</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-[#e5b95c] mt-1 leading-none">Admin Console</span>
+        </div>
+      </a>
+      <button type="button" aria-label="Close Sidebar" onclick="var a=document.getElementById(&#39;tb-admin-sidebar&#39;);if(a){a.classList.add(&#39;hidden&#39;);a.classList.remove(&#39;flex&#39;);}" class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Navigation Groups -->
+    <nav aria-label="Admin Navigation" class="flex flex-col px-3 py-5 gap-6">
+      <!-- Group 1: Operations -->
+      <div class="flex flex-col gap-1">
+        <span class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/55">Operations</span>
+        <a href="#" data-admin-nav="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" data-admin-nav="users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Users</span>
+        </a>
+        <a href="#" data-admin-nav="taxonomy" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#c9932e] text-[#1e242b] shadow-sm transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+          <span>Taxonomy</span>
+        </a>
+        <a href="#" data-admin-nav="destinations" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">pin_drop</span>
+          <span>Destinations</span>
+        </a>
+        <a href="#" data-admin-nav="reviews" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">rate_review</span>
+          <span>Reviews</span>
+        </a>
+        <a href="#" data-admin-nav="place-requests" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+          <span>Place Requests</span>
+        </a>
+        <a href="#" data-admin-nav="reports" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">flag</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" data-admin-nav="settings" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>System Settings</span>
+        </a>
+      </div>
+
+      <!-- Group 2: Platform Modules -->
+      <div class="flex flex-col gap-1 pt-4 border-t border-white/10">
+        <span class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/55">Platform Modules</span>
+        <a href="#" data-admin-nav="tour-guides" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>Tour Guides</span>
+        </a>
+        <a href="#" data-admin-nav="transportation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">directions_transit</span>
+          <span>Transportation</span>
+        </a>
+        <a href="#" data-admin-nav="culture-rules" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">policy</span>
+          <span>Culture &amp; Rules</span>
+        </a>
+        <a href="#" data-admin-nav="ai-management" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+          <span>AI Management</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Sidebar User Footer -->
+  <div class="p-4 border-t border-white/10 bg-black/15 shrink-0">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-[#c9932e] text-[#1e242b] flex items-center justify-center font-bold text-xs ring-2 ring-white/20 shrink-0">ER</div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-semibold text-white truncate leading-tight">Elena Rostova</span>
+          <span class="text-xs text-white/75 truncate leading-tight">Lead Admin</span>
+        </div>
+      </div>
+      <a href="#" aria-label="Sign out" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+      </a>
+    </div>
+  </div>
+</aside><div class="lg:pl-72 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"><header id="tb-admin-navbar" class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_12px_rgba(15,23,42,0.04)] flex items-center justify-between px-4 sm:px-6 font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="flex items-center gap-3 min-w-0">
+    <button type="button" aria-label="Toggle Admin Sidebar" onclick="var a=document.getElementById(&#39;tb-admin-sidebar&#39;);if(a){a.classList.toggle(&#39;hidden&#39;);a.classList.toggle(&#39;flex&#39;);}" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#0f172a] hover:bg-[#fff8f5] transition-colors shrink-0">
+      <span class="material-symbols-outlined text-[22px]">menu</span>
+    </button>
+    <div class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] truncate">
+      <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">admin_panel_settings</span>
+      <span class="font-medium shrink-0">Admin Console</span>
+      <span class="text-[#cbd5e1]" aria-hidden="true">/</span>
+      <span class="font-semibold text-[#0f172a] truncate">Taxonomy Management</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e696b] hover:text-[#c1502e] transition-colors duration-150">
+      <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+      <span>Back to live site</span>
+    </a>
+    <div class="hidden sm:block h-4 w-px bg-[#e2e8f0]"></div>
+    <button type="button" aria-label="Select Currency and Language" class="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#e2e8f0] bg-[#fff8f5]/80 hover:bg-[#fff8f5] text-xs font-semibold text-[#0f172a] transition-colors">
+      <span class="material-symbols-outlined text-[15px] text-[#0e696b]">language</span>
+      <span>EGP · EN</span>
+    </button>
+    <button type="button" aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-full text-[#475569] hover:text-[#c1502e] hover:bg-[#fff8f5] transition-colors">
+      <span class="material-symbols-outlined text-[20px]">notifications</span>
+      <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c1502e] ring-2 ring-white"></span>
+    </button>
+    <div class="flex items-center gap-2.5 pl-2 border-l border-[#e2e8f0]">
+      <div class="w-8 h-8 rounded-full bg-[#0e696b] text-white flex items-center justify-center font-bold text-xs">ER</div>
+      <div class="hidden md:flex flex-col text-left">
+        <span class="text-xs font-semibold text-[#0f172a] leading-tight">Elena Rostova</span>
+        <span class="text-[11px] text-[#475569] leading-tight">Super Admin</span>
+      </div>
+    </div>
+  </div>
+</header><main class="relative bg-surface w-full px-gutter py-space-lg flex-1 tb-admin-main"><div class="flex flex-col w-full">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm uppercase tracking-wider mb-1">
+<span>Master Data</span>
+<span>•</span>
+<span class="text-primary font-bold">Taxonomy</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Spatial Hierarchy</h1>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-high p-1 rounded-xl">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-label-md transition-colors" type="button">
+<span>Countries</span>
+<span class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-on-surface-variant font-code-sm text-code-sm">1</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest shadow-sm text-secondary font-label-md" type="button">
+<span>Cities</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full font-code-sm text-code-sm font-bold">12</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface font-label-md transition-colors" type="button">
+<span>Categories</span>
+<span class="bg-surface-container-lowest px-2 py-0.5 rounded-full text-on-surface-variant font-code-sm text-code-sm">18</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm flex-1 max-w-sm">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent font-body-md text-on-surface w-full focus:outline-none placeholder:text-outline" placeholder="Filter cities by name or region..." type="text">
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-code-sm text-code-sm">
+<span class="hidden sm:inline">Active Nodes:</span>
+<span class="font-bold text-on-surface">11/12</span>
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors ml-2" title="Refresh" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm uppercase tracking-wider text-label-sm">
+<th class="py-space-sm px-space-md font-bold">City Entity</th>
+<th class="py-space-sm px-space-md font-bold">Country</th>
+<th class="py-space-sm px-space-md font-bold">Region</th>
+<th class="py-space-sm px-space-md font-bold text-right">Destinations</th>
+<th class="py-space-sm px-space-md font-bold">Status</th>
+<th class="py-space-sm px-space-md font-bold text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-body-md font-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Cairo</span>
+<span class="font-code-sm text-code-sm text-outline">القاهرة • 30.0444, 31.2357</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Greater Cairo</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">142</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest/80 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Luxor</span>
+<span class="font-code-sm text-code-sm text-outline">الأقصر • 25.6872, 32.6396</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Upper Egypt</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">64</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Aswan</span>
+<span class="font-code-sm text-code-sm text-outline">أسوان • 24.0889, 32.8998</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Upper Egypt</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">48</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Alexandria</span>
+<span class="font-code-sm text-code-sm text-outline">الإسكندرية • 31.2001, 29.9187</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Mediterranean Coast</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">53</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Giza</span>
+<span class="font-code-sm text-code-sm text-outline">الجيزة • 30.0131, 31.2089</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Greater Cairo</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">38</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Sharm El Sheikh</span>
+<span class="font-code-sm text-code-sm text-outline">شرم الشيخ • 27.9158, 34.3299</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">South Sinai</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">71</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-medium font-bold text-on-surface">Hurghada</span>
+<span class="font-code-sm text-code-sm text-outline">الغردقة • 27.2579, 33.8116</span>
+</div>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant">Egypt</td>
+<td class="py-space-sm px-space-md">
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-on-surface-variant font-code-sm text-code-sm">Red Sea Coast</span>
+</td>
+<td class="py-space-sm px-space-md text-right font-code-sm text-code-sm font-bold text-secondary">62</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    Inactive
+                  </span>
+</td>
+<td class="py-space-sm px-space-md text-center">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-outline hover:text-secondary hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-error hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-md bg-surface-container-low/40 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Displaying 7 of 12 registered municipal zones</span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container-lowest shadow-sm text-on-surface" disabled type="button">Prev</button>
+<span class="px-2 font-code-sm">Page 1 / 2</span>
+<button class="px-2 py-1 rounded bg-surface-container-lowest shadow-sm text-on-surface hover:bg-surface-container" type="button">Next</button>
+</div>
+</div>
+</div>
+</div>
+<div class="xl:col-span-4 flex flex-col gap-space-md sticky top-20">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">edit_location_alt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Edit City</h2>
+</div>
+<span class="font-code-sm text-code-sm text-outline uppercase font-semibold">ID: EGY-LXR</span>
+</div>
+<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">City Name (EN)</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md focus:bg-surface-container-lowest focus:outline-none transition-colors" type="text" value="Luxor">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">City Name (AR)</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md focus:bg-surface-container-lowest focus:outline-none transition-colors" dir="rtl" type="text" value="الأقصر">
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Country</label>
+<select class="h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md focus:outline-none">
+<option selected>Egypt (مصر)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Region / Zone</label>
+<input class="h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md focus:bg-surface-container-lowest focus:outline-none transition-colors" type="text" value="Luxor Governorate">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Geographic Coordinates</label>
+<div class="relative">
+<input class="w-full h-11 pl-3 pr-10 rounded-lg bg-surface-container-low text-on-surface font-code-sm text-code-sm focus:bg-surface-container-lowest focus:outline-none transition-colors" type="text" value="25.6872, 32.6396">
+<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-outline pointer-events-none">my_location</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Entity Status</span>
+<span class="font-code-sm text-code-sm text-outline">Visibility on client portals</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-11 bg-primary text-on-primary rounded-lg font-body-md-medium flex items-center justify-center gap-space-xs hover:bg-primary-container transition-colors shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">check</span>
+              Save City
+            </button>
+<button class="h-11 px-4 bg-surface-container-high text-on-surface-variant rounded-lg font-body-md-medium hover:bg-surface-container transition-colors" type="button">
+              Reset
+            </button>
+</div>
+</form>
+</div>
+<div class="bg-surface-container p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">info</span>
+<div class="flex flex-col text-on-surface-variant font-body-md text-body-md">
+<span class="font-bold text-on-surface">Cascading Rules</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Altering city status directly modifies routing indices for all attached terminal checkpoints and transit nodes.</p>
+</div>
+</div>
+</div>
+</div>
+</div></main>
+<footer id="tb-footer" class="w-full mt-auto bg-[#faf6ef] border-t border-[#e2e8f0] text-[#1e242b] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <a href="#" class="inline-flex items-center gap-2.5 group focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+            <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-lg font-extrabold tracking-[0.12em] text-[#1e242b]">AMUN</span>
+        </a>
+        <p class="text-xs text-[#475569] leading-relaxed max-w-xs">
+          Your trusted companion to exploring Egypt&#39;s timeless wonders with real-time transit and verified local insights.
+        </p>
+      </div>
+
+      <!-- Destinations Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Destinations</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Luxor &amp; Karnak</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Aswan &amp; Nubian Nile</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Cairo &amp; Giza Plateau</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Siwa Oasis</a></li>
+        </ul>
+      </div>
+
+      <!-- Platform Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Platform</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Explore Destinations</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Local Experts</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">My Journey</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Suggest a Place</a></li>
+        </ul>
+      </div>
+
+      <!-- Help & Legal Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Help &amp; Legal</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Help &amp; Traveler Safety</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
+      <p>© 2025 AMUN Egypt. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span>Licensed by Ministry of Tourism &amp; Antiquities</span>
+        <span aria-hidden="true">·</span>
+        <span>Made for authentic travels</span>
+      </div>
+    </div>
+  </div>
+</footer></div></body></html>
