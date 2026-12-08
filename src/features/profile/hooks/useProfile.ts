@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getProfile, getVisits, savePreferences, updateProfile } from '../api/profile'
 
-export const useProfile = () => useQuery({ queryKey: ['profile'], queryFn: getProfile })
+/** Pass enabled = false to skip the request (for example when nobody is signed in). */
+export const useProfile = (enabled = true) => useQuery({ queryKey: ['profile'], queryFn: getProfile, enabled })
 export const useVisits = () => useQuery({ queryKey: ['profile', 'visits'], queryFn: getVisits })
 
 export function useUpdateProfile() {

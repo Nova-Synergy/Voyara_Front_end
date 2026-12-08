@@ -8,6 +8,7 @@ import { ActivityTab } from '../components/ActivityTab'
 import { PersonalInfoTab } from '../components/PersonalInfoTab'
 import { PreferencesTab } from '../components/PreferencesTab'
 import { useProfile } from '../hooks/useProfile'
+import { getInitials } from '../utils'
 
 const tabs = [
   { id: 'personal', icon: 'person' },
@@ -24,7 +25,7 @@ export function ProfilePage() {
   if (query.isPending) return <LoadingState />
   if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />
   const profile = query.data
-  const initials = profile.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
+  const initials = getInitials(profile.fullName)
 
   return (
     <div className="space-y-6">
