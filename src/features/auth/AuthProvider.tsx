@@ -5,8 +5,8 @@ import { AuthContext } from './context'
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState(tokenStorage.get)
 
-  const signIn = (value: string) => {
-    tokenStorage.set(value)
+  const signIn = (value: string, remember = true) => {
+    tokenStorage.set(value, remember)
     setToken(value)
   }
   const signOut = () => {
