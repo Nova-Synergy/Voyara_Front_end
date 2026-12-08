@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="../../images/amun-ankh-favicon.svg">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Tarek Mansour - Licensed Egyptologist | AMUN</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            terracotta: {
+              DEFAULT: '#C1502E',
+              hover: '#a84223',
+              light: '#fdf2ef',
+            },
+            tealCustom: {
+              DEFAULT: '#146C6E',
+              hover: '#0e5052',
+              light: '#e8f3f3',
+            },
+            amberCustom: {
+              DEFAULT: '#D97706',
+              light: '#fef3c7',
+            },
+            neutralDark: '#2B2118',
+            sandBg: '#FFF8F5',
+            sandBorder: '#E7DDD4',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Typography & Global Styles -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2B2118;
+      background-color: #FFF8F5;
+    }
+  </style>
+<!-- Material Symbols Helper Style -->
+<style data-purpose="icons">
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-sandBg text-neutralDark antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header id="tb-navbar" class="sticky top-0 inset-x-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_12px_rgba(30,36,43,0.04)] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Brand Logo -->
+    <a href="#" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+        <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span class="text-xl font-extrabold tracking-[0.12em] text-[#1e242b] leading-none">AMUN</span>
+      </div>
+    </a>
+
+    <!-- Primary Navigation Links -->
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+      <a href="#" data-nav="explore" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">Explore Destinations</a>
+      <div id="tb-experts-dropdown" class="relative group">
+        <button id="tb-experts-btn" type="button" data-nav="experts" aria-current="page" aria-haspopup="true" aria-expanded="false" aria-controls="tb-experts-menu" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#0e696b] bg-[#0e696b]/10 inline-flex items-center gap-1 transition-all duration-150 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e696b]">
+          <span>Local Experts</span>
+          <span id="tb-experts-chevron" class="material-symbols-outlined text-[16px] leading-none transition-transform duration-150 group-hover:rotate-180">expand_more</span>
+        </button>
+        <div id="tb-experts-menu" role="menu" aria-labelledby="tb-experts-btn" class="invisible opacity-0 translate-y-1 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-150 ease-out absolute left-0 top-full pt-1.5 w-52 z-50">
+          <div class="bg-white rounded-xl border border-[#e2e8f0] shadow-[0_10px_28px_rgba(30,36,43,0.10)] py-1.5">
+            <a href="#" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">tips_and_updates</span>
+              <span>Travel Tips</span>
+            </a>
+            <a href="../b139671d1e69450d8906d42476cab803/index.html" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">verified_user</span>
+              <span>Safety Guide</span>
+            </a>
+            <a href="../egyptian-cultural-identity/EgyptianCulturalIdentity.html" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">diversity_3</span>
+              <span>Culture &amp; Customs</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a href="#" data-nav="journey" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">My Journey</a>
+      <a href="#" data-nav="favorites" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">Favorites</a>
+      <a href="#" data-nav="suggest" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">Suggest a Place</a>
+    </nav>
+
+    <!-- Utility & Profile Controls -->
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <button type="button" aria-label="Select Currency and Language" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[#e2e8f0] bg-[#faf6ef]/80 hover:bg-[#faf6ef] hover:border-[#c9932e]/50 text-xs font-semibold text-[#1e242b] transition-all duration-150">
+        <span class="material-symbols-outlined text-[16px] text-[#0e696b]">language</span>
+        <span>EGP / EN</span>
+      </button>
+      <button type="button" aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-full text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c9932e] ring-2 ring-white"></span>
+      </button>
+      <div class="flex items-center pl-2 ml-0.5 border-l border-[#e2e8f0]">
+        <button type="button" aria-label="Open User Menu" class="flex items-center gap-1.5 p-0.5 rounded-full group focus:outline-none">
+          <div class="w-8 h-8 rounded-full bg-[#0e696b] text-white flex items-center justify-center font-bold text-xs ring-2 ring-transparent group-hover:ring-[#c9932e]/50 transition-all duration-150">AH</div>
+          <span class="material-symbols-outlined text-[#475569] text-[18px] hidden sm:inline transition-transform duration-150 group-hover:text-[#1e242b]">expand_more</span>
+        </button>
+      </div>
+      <button type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="tb-mobile-menu" onclick="var m=document.getElementById(&#39;tb-mobile-menu&#39;);if(m){var open=m.classList.toggle(&#39;hidden&#39;)===false;this.setAttribute(&#39;aria-expanded&#39;,String(open));}" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#1e242b] hover:bg-[#faf6ef] transition-colors">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div id="tb-mobile-menu" class="hidden lg:hidden border-t border-[#e2e8f0] bg-white px-4 py-3 space-y-1">
+    <a href="#" data-nav="explore" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">Explore Destinations</a>
+    <div>
+      <button id="tb-mobile-experts-btn" type="button" data-nav="experts" aria-current="page" aria-expanded="false" aria-controls="tb-mobile-experts-submenu" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0e696b] bg-[#0e696b]/10 transition-colors">
+        <span>Local Experts</span>
+        <span id="tb-mobile-experts-chevron" class="material-symbols-outlined text-[18px] leading-none transition-transform duration-150">expand_more</span>
+      </button>
+      <div id="tb-mobile-experts-submenu" class="hidden pl-4 pr-1 py-1 space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">tips_and_updates</span>
+          <span>Travel Tips</span>
+        </a>
+        <a href="../b139671d1e69450d8906d42476cab803/index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">verified_user</span>
+          <span>Safety Guide</span>
+        </a>
+        <a href="../egyptian-cultural-identity/EgyptianCulturalIdentity.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">diversity_3</span>
+          <span>Culture &amp; Customs</span>
+        </a>
+      </div>
+    </div>
+    <a href="#" data-nav="journey" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">My Journey</a>
+    <a href="#" data-nav="favorites" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">Favorites</a>
+    <a href="#" data-nav="suggest" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">Suggest a Place</a>
+    <div class="pt-2 mt-2 border-t border-[#e2e8f0] sm:hidden">
+      <button type="button" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold text-[#1e242b] bg-[#faf6ef] border border-[#e2e8f0]">
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#0e696b]">language</span> Currency &amp; Language</span>
+        <span>EGP / EN</span>
+      </button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var dropdown = document.getElementById('tb-experts-dropdown');
+      var btn = document.getElementById('tb-experts-btn');
+      var menu = document.getElementById('tb-experts-menu');
+      var chevron = document.getElementById('tb-experts-chevron');
+      var mBtn = document.getElementById('tb-mobile-experts-btn');
+      var mSub = document.getElementById('tb-mobile-experts-submenu');
+      var mChev = document.getElementById('tb-mobile-experts-chevron');
+      if (!dropdown || !btn || !menu) return;
+
+      function setDesktopOpen(open) {
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          menu.classList.remove('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+          menu.classList.add('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          menu.classList.add('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+          menu.classList.remove('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setDesktopOpen(!isOpen);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          setDesktopOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          setDesktopOpen(false);
+          btn.focus();
+        }
+      });
+
+      if (mBtn && mSub) {
+        mBtn.addEventListener('click', function () {
+          var open = mSub.classList.toggle('hidden') === false;
+          mBtn.setAttribute('aria-expanded', String(open));
+          if (mChev) mChev.classList.toggle('rotate-180', open);
+        });
+      }
+    })();
+  </script>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+<!-- BEGIN: BreadcrumbNavigation -->
+<nav aria-label="Breadcrumb" class="mb-6 text-sm font-medium">
+<ol class="inline-flex items-center gap-2 text-neutralDark/60">
+<li>
+<a class="hover:text-terracotta transition-colors" href="#">Home</a>
+</li>
+<li>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</li>
+<li>
+<a class="hover:text-terracotta transition-colors" href="#">Local Experts</a>
+</li>
+<li>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</li>
+<li aria-current="page" class="text-neutralDark font-semibold">
+          Tarek Mansour
+        </li>
+</ol>
+</nav>
+<!-- END: BreadcrumbNavigation -->
+<!-- BEGIN: ProfileHeroCard -->
+<section class="bg-white rounded-2xl border border-sandBorder p-6 lg:p-8 shadow-sm mb-10" data-purpose="profile-hero-card">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+<!-- Expert Portrait Column -->
+<div class="md:col-span-4 lg:col-span-4">
+<div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden shadow-md bg-stone-100">
+<img alt="Portrait of licensed Egyptologist Tarek Mansour in Luxor" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/AEtjO1UHbq5Hjoy_1fG7qlxbLjo9yhxSf3GMHqR280j9Gu5Xwe-7dSYJWfyLcX3plRmaa1Wk_eDn9HeaK8eG2rsNQQLLUpbmgfc5P69Wo50Zn97KU72MbSPuwgV4KTKO3sDV6wWyvd5CgUcOvxFWx79JMLZ5Cf8dyv8rnJYV9MCodQyS1RrpQI-KcOfMENW8lsrJtEHHLSGFm7XStDyPoQs8WnoA6pILGI1zmHd2FKYc6u_XfqKEcAPu1c9Wb6M">
+<div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-tealCustom px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm fill text-tealCustom">verified</span>
+<span>Verified Guide</span>
+</div>
+</div>
+</div>
+<!-- Expert Details Column -->
+<div class="md:col-span-8 lg:col-span-8 flex flex-col justify-between h-full">
+<div>
+<!-- Verification Tag & Save button -->
+<div class="flex items-center justify-between gap-4 mb-2">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-tealCustom-light text-tealCustom font-semibold text-xs rounded-full">
+<span class="material-symbols-outlined text-base fill">verified_user</span>
+<span>Verified by AMUN</span>
+</div>
+<button aria-label="Save expert to favorites" class="w-10 h-10 rounded-full border border-sandBorder flex items-center justify-center text-neutralDark/70 hover:text-terracotta hover:border-terracotta transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<!-- Guide Name & Role -->
+<h1 class="text-3xl sm:text-4xl font-extrabold text-neutralDark tracking-tight mb-1">
+              Tarek Mansour
+            </h1>
+<p class="text-lg font-medium text-tealCustom mb-4">
+              Licensed Egyptologist &amp; Luxor Native
+            </p>
+<!-- Stats Row -->
+<div class="flex flex-wrap items-center gap-4 sm:gap-6 py-3 border-y border-sandBorder my-4 text-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-amberCustom fill text-lg">star</span>
+<span class="font-bold text-neutralDark">4.98</span>
+<span class="text-neutralDark/60">(124 reviews)</span>
+</div>
+<div class="h-4 w-px bg-sandBorder hidden sm:block"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tealCustom text-lg">bolt</span>
+<span class="font-semibold text-neutralDark">100% Response Rate</span>
+</div>
+<div class="h-4 w-px bg-sandBorder hidden sm:block"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-terracotta text-lg">history_edu</span>
+<span class="font-semibold text-neutralDark">8+ Years Experience</span>
+</div>
+</div>
+<!-- Languages Spoken -->
+<div class="mb-6">
+<span class="text-xs font-bold uppercase tracking-wider text-neutralDark/60 block mb-2">Spoken Languages</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-sandBg border border-sandBorder rounded-full text-xs font-semibold text-neutralDark flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-tealCustom">translate</span> English (Fluent)
+                </span>
+<span class="px-3 py-1 bg-sandBg border border-sandBorder rounded-full text-xs font-semibold text-neutralDark flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-tealCustom">translate</span> Arabic (Native)
+                </span>
+<span class="px-3 py-1 bg-sandBg border border-sandBorder rounded-full text-xs font-semibold text-neutralDark flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs text-tealCustom">translate</span> German (Conversational)
+                </span>
+</div>
+</div>
+</div>
+<!-- Pricing & Action CTA Row -->
+<div class="pt-6 border-t border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
+<div>
+<span class="text-xs text-neutralDark/60 block uppercase font-bold tracking-wider">Pricing</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-extrabold text-neutralDark">From 950 EGP</span>
+<span class="text-sm font-medium text-neutralDark/70">/ session</span>
+</div>
+<span class="text-xs text-neutralDark/50 block">~4 hrs private tour</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-3 rounded-xl border border-sandBorder text-neutralDark font-bold text-sm hover:bg-sandBg flex items-center justify-center gap-2 transition shadow-sm" type="button">
+<span class="material-symbols-outlined text-lg">chat_bubble</span>
+<span>Message</span>
+</button>
+<button class="px-7 py-3 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md hover:shadow-lg" type="button">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<span>Request This Expert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ProfileHeroCard -->
+<!-- BEGIN: DetailedInformationGrid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<!-- Main Column: About, Specialties, Reviews -->
+<div class="lg:col-span-8 space-y-8">
+<!-- About Section -->
+<section class="bg-white rounded-2xl border border-sandBorder p-6 sm:p-7 shadow-sm">
+<h2 class="text-2xl font-bold text-neutralDark mb-4 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-terracotta">person</span>
+<span>About Tarek</span>
+</h2>
+<div class="text-neutralDark/80 leading-relaxed space-y-3 font-normal text-base">
+<p>
+              Born and raised on the East Bank of Luxor, Tarek completed his university degree in Egyptology and Classical Archeology at Cairo University. With over eight years of active field experience, he uncovers the sacred narratives behind the monumental architectural wonders along the Nile.
+            </p>
+<p>
+              His personalized walking tours prioritize authentic engagement away from peak rush hours, offering private travelers and small families rare insights into Karnak Temple&#39;s hidden courtyards, subterranean chambers in the Valley of the Kings, and timeless village traditions.
+            </p>
+</div>
+<!-- Specialties Sub-section -->
+<div class="mt-6 pt-6 border-t border-sandBorder">
+<h3 class="text-sm font-bold uppercase tracking-wider text-neutralDark/70 mb-3">
+              Expertise &amp; Specialties
+            </h3>
+<div class="flex flex-wrap gap-2.5">
+<span class="px-3.5 py-1.5 rounded-lg bg-tealCustom-light text-tealCustom font-semibold text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">temple_hindu</span> Ancient Egyptian History
+              </span>
+<span class="px-3.5 py-1.5 rounded-lg bg-tealCustom-light text-tealCustom font-semibold text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">landscape</span> Valley of the Kings
+              </span>
+<span class="px-3.5 py-1.5 rounded-lg bg-tealCustom-light text-tealCustom font-semibold text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">auto_stories</span> Karnak Temple Inscriptions
+              </span>
+<span class="px-3.5 py-1.5 rounded-lg bg-tealCustom-light text-tealCustom font-semibold text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">sailing</span> Nile Felucca Excursions
+              </span>
+<span class="px-3.5 py-1.5 rounded-lg bg-tealCustom-light text-tealCustom font-semibold text-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">menu_book</span> Hieroglyphic Translation
+              </span>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="bg-white rounded-2xl border border-sandBorder p-6 sm:p-7 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<h2 class="text-2xl font-bold text-neutralDark">Recent Reviews</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-amberCustom-light text-amberCustom font-bold text-xs">
+                ★ 4.98 (124)
+              </span>
+</div>
+<a class="text-terracotta hover:underline font-bold text-sm" href="#">View all reviews</a>
+</div>
+<div class="space-y-5">
+<!-- Review 1 -->
+<article class="p-4 rounded-xl bg-sandBg/70 border border-sandBorder">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-terracotta text-white flex items-center justify-center font-bold text-sm">
+                    ER
+                  </div>
+<div>
+<h3 class="font-bold text-sm text-neutralDark">Elena R.</h3>
+<span class="text-xs text-neutralDark/50">Traveled October 2024</span>
+</div>
+</div>
+<div class="flex text-amberCustom">
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+</div>
+</div>
+<p class="text-neutralDark/80 text-sm italic leading-relaxed">
+                &#34;Incredible depth of knowledge at Karnak and Valley of the Kings. Made the ancient reliefs truly come alive.&#34;
+              </p>
+</article>
+<!-- Review 2 -->
+<article class="p-4 rounded-xl bg-sandBg/70 border border-sandBorder">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tealCustom text-white flex items-center justify-center font-bold text-sm">
+                    MS
+                  </div>
+<div>
+<h3 class="font-bold text-sm text-neutralDark">Marcus S.</h3>
+<span class="text-xs text-neutralDark/50">Traveled September 2024</span>
+</div>
+</div>
+<div class="flex text-amberCustom">
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+<span class="material-symbols-outlined text-base fill">star</span>
+</div>
+</div>
+<p class="text-neutralDark/80 text-sm italic leading-relaxed">
+                &#34;Punctual, friendly, and expert navigation around peak tourist crowds. Best guide in Luxor.&#34;
+              </p>
+</article>
+</div>
+</section>
+</div>
+<!-- Sidebar Column: Availability & Booking Quick-Box -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Upcoming Availability Widget -->
+<section class="bg-white rounded-2xl border border-sandBorder p-6 shadow-sm" data-purpose="availability-strip">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-base text-neutralDark flex items-center gap-2">
+<span class="material-symbols-outlined text-terracotta">event_available</span>
+<span>Upcoming Availability</span>
+</h3>
+<span class="text-xs font-semibold text-tealCustom cursor-pointer hover:underline">Full Calendar</span>
+</div>
+<p class="text-xs text-neutralDark/60 mb-4">Next available slots for private guided itineraries:</p>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Day 1 -->
+<div class="p-3 rounded-xl border border-tealCustom/30 bg-tealCustom-light/40 flex flex-col items-center text-center">
+<span class="text-xs font-bold text-neutralDark">Mon, Oct 28</span>
+<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-tealCustom text-white">
+                Available
+              </span>
+</div>
+<!-- Day 2 -->
+<div class="p-3 rounded-xl border border-amberCustom/30 bg-amberCustom-light/30 flex flex-col items-center text-center">
+<span class="text-xs font-bold text-neutralDark">Tue, Oct 29</span>
+<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amberCustom text-white">
+                Afternoon Open
+              </span>
+</div>
+<!-- Day 3 -->
+<div class="p-3 rounded-xl border border-neutralDark/15 bg-neutralDark/5 opacity-60 flex flex-col items-center text-center">
+<span class="text-xs font-bold text-neutralDark">Wed, Oct 30</span>
+<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutralDark/40 text-white">
+                Fully Booked
+              </span>
+</div>
+<!-- Day 4 -->
+<div class="p-3 rounded-xl border border-tealCustom/30 bg-tealCustom-light/40 flex flex-col items-center text-center">
+<span class="text-xs font-bold text-neutralDark">Thu, Oct 31</span>
+<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-tealCustom text-white">
+                Available
+              </span>
+</div>
+</div>
+<button class="w-full mt-5 py-2.5 border border-terracotta text-terracotta hover:bg-terracotta hover:text-white rounded-xl font-bold text-xs transition duration-150" type="button">
+            Check Custom Dates
+          </button>
+</section>
+<!-- AMUN Guarantee Card -->
+<section class="bg-gradient-to-br from-white to-sandBg rounded-2xl border border-sandBorder p-5 shadow-sm">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tealCustom text-2xl">shield</span>
+<h4 class="font-bold text-sm text-neutralDark">AMUN Protection</h4>
+</div>
+<p class="text-xs text-neutralDark/70 leading-normal mb-3">
+            Every booking is backed by identity-verified Egyptian Ministry of Tourism credentials, safe in-app escrow payment, and 24/7 in-country emergency support.
+          </p>
+<div class="flex items-center gap-2 text-[11px] font-semibold text-tealCustom">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span>Secure 100% Risk-Free Booking</span>
+</div>
+</section>
+</aside>
+</div>
+<!-- END: DetailedInformationGrid -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer id="tb-footer" class="w-full mt-auto bg-[#faf6ef] border-t border-[#e2e8f0] text-[#1e242b] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <a href="#" class="inline-flex items-center gap-2.5 group focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+            <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-lg font-extrabold tracking-[0.12em] text-[#1e242b]">AMUN</span>
+        </a>
+        <p class="text-xs text-[#475569] leading-relaxed max-w-xs">
+          Your trusted companion to exploring Egypt&#39;s timeless wonders with real-time transit and verified local insights.
+        </p>
+      </div>
+
+      <!-- Destinations Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Destinations</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Luxor &amp; Karnak</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Aswan &amp; Nubian Nile</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Cairo &amp; Giza Plateau</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Siwa Oasis</a></li>
+        </ul>
+      </div>
+
+      <!-- Platform Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Platform</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Explore Destinations</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Local Experts</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">My Journey</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Suggest a Place</a></li>
+        </ul>
+      </div>
+
+      <!-- Help & Legal Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Help &amp; Legal</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Help &amp; Traveler Safety</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
+      <p>© 2025 AMUN Egypt. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span>Licensed by Ministry of Tourism &amp; Antiquities</span>
+        <span aria-hidden="true">·</span>
+        <span>Made for authentic travels</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: FloatingAIAssistant -->
+<aside class="fixed bottom-6 right-6 z-50">
+<button aria-label="Open AMUN AI Assistant" class="w-14 h-14 rounded-full bg-terracotta hover:bg-terracotta-hover text-white flex items-center justify-center shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-terracotta/30" title="Ask AMUN AI" type="button">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</button>
+</aside>
+<!-- END: FloatingAIAssistant -->
+</body></html>

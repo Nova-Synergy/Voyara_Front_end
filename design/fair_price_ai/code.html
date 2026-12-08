@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="../../images/amun-ankh-favicon.svg"><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>AMUN — Egypt Travel Platform</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary-fixed-dim":"#ffb77d","inverse-primary":"#ffb5a0","on-primary-fixed":"#3b0a00","secondary-fixed-dim":"#88d3d5","surface":"#fff8f5","surface-bright":"#fff8f5","surface-container":"#feeadc","on-primary":"#ffffff","secondary-container":"#a1edee","secondary-fixed":"#a4f0f1","on-tertiary-fixed-variant":"#6e3900","on-tertiary-container":"#fffbfa","surface-container-low":"#fff1e8","tertiary-container":"#b05f00","error":"#ba1a1a","on-primary-container":"#fffaf9","on-secondary-fixed":"#002021","on-surface":"#231a11","surface-variant":"#f2dfd1","on-secondary-fixed-variant":"#004f51","tertiary":"#8c4a00","on-secondary":"#ffffff","primary-fixed":"#ffdbd1","error-container":"#ffdad6","surface-dim":"#e9d7c8","secondary":"#0e696b","surface-container-lowest":"#ffffff","outline-variant":"#dec0b8","surface-container-highest":"#f2dfd1","primary-container":"#c1502e","on-tertiary":"#ffffff","primary":"#a03818","outline":"#8b716a","on-background":"#231a11","on-primary-fixed-variant":"#842504","surface-container-high":"#f8e5d6","surface-tint":"#a53c1b","inverse-surface":"#392e25","tertiary-fixed":"#ffdcc3","primary-fixed-dim":"#ffb5a0","on-tertiary-fixed":"#2f1500","on-surface-variant":"#57423c","on-error-container":"#93000a","background":"#fff8f5","inverse-on-surface":"#ffeee1","on-secondary-container":"#166d6f","on-error":"#ffffff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin":"2rem","space-xs":"0.25rem","space-sm":"0.5rem","margin-sm":"1rem","space-xl":"2.5rem","gutter":"1.5rem","gutter-sm":"1rem","space-lg":"1.5rem","space-md":"1rem"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"code-sm":["Plus Jakarta Sans"],"body-md-medium":["Plus Jakarta Sans"]},fontSize:{"headline-md":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["13px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"600"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl-mobile":["30px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-sm":["18px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"code-sm":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"500"}],"body-md-medium":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"><header id="tb-navbar" class="sticky top-0 inset-x-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_12px_rgba(30,36,43,0.04)] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <!-- Brand Logo -->
+    <a href="#" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+        <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <div class="flex flex-col">
+        <span class="text-xl font-extrabold tracking-[0.12em] text-[#1e242b] leading-none">AMUN</span>
+      </div>
+    </a>
+
+    <!-- Primary Navigation Links -->
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+      <a href="#" data-nav="explore" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#0e696b] bg-[#0e696b]/10 transition-all duration-150 whitespace-nowrap">Explore Destinations</a>
+      <div id="tb-experts-dropdown" class="relative group">
+        <button id="tb-experts-btn" type="button" data-nav="experts" aria-haspopup="true" aria-expanded="false" aria-controls="tb-experts-menu" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] inline-flex items-center gap-1 transition-all duration-150 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e696b]">
+          <span>Local Experts</span>
+          <span id="tb-experts-chevron" class="material-symbols-outlined text-[16px] leading-none transition-transform duration-150 group-hover:rotate-180">expand_more</span>
+        </button>
+        <div id="tb-experts-menu" role="menu" aria-labelledby="tb-experts-btn" class="invisible opacity-0 translate-y-1 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-150 ease-out absolute left-0 top-full pt-1.5 w-52 z-50">
+          <div class="bg-white rounded-xl border border-[#e2e8f0] shadow-[0_10px_28px_rgba(30,36,43,0.10)] py-1.5">
+            <a href="#" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">tips_and_updates</span>
+              <span>Travel Tips</span>
+            </a>
+            <a href="../b139671d1e69450d8906d42476cab803/index.html" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">verified_user</span>
+              <span>Safety Guide</span>
+            </a>
+            <a href="../egyptian-cultural-identity/EgyptianCulturalIdentity.html" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors duration-150">
+              <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">diversity_3</span>
+              <span>Culture &amp; Customs</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a href="#" data-nav="journey" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">My Journey</a>
+      <a href="#" data-nav="favorites" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">Favorites</a>
+      <a href="#" data-nav="suggest" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150 whitespace-nowrap">Suggest a Place</a>
+    </nav>
+
+    <!-- Utility & Profile Controls -->
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <button type="button" aria-label="Select Currency and Language" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[#e2e8f0] bg-[#faf6ef]/80 hover:bg-[#faf6ef] hover:border-[#c9932e]/50 text-xs font-semibold text-[#1e242b] transition-all duration-150">
+        <span class="material-symbols-outlined text-[16px] text-[#0e696b]">language</span>
+        <span>EGP / EN</span>
+      </button>
+      <button type="button" aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-full text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-all duration-150">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c9932e] ring-2 ring-white"></span>
+      </button>
+      <div class="flex items-center pl-2 ml-0.5 border-l border-[#e2e8f0]">
+        <button type="button" aria-label="Open User Menu" class="flex items-center gap-1.5 p-0.5 rounded-full group focus:outline-none">
+          <div class="w-8 h-8 rounded-full bg-[#0e696b] text-white flex items-center justify-center font-bold text-xs ring-2 ring-transparent group-hover:ring-[#c9932e]/50 transition-all duration-150">AH</div>
+          <span class="material-symbols-outlined text-[#475569] text-[18px] hidden sm:inline transition-transform duration-150 group-hover:text-[#1e242b]">expand_more</span>
+        </button>
+      </div>
+      <button type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="tb-mobile-menu" onclick="var m=document.getElementById(&#39;tb-mobile-menu&#39;);if(m){var open=m.classList.toggle(&#39;hidden&#39;)===false;this.setAttribute(&#39;aria-expanded&#39;,String(open));}" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#1e242b] hover:bg-[#faf6ef] transition-colors">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Navigation Drawer -->
+  <div id="tb-mobile-menu" class="hidden lg:hidden border-t border-[#e2e8f0] bg-white px-4 py-3 space-y-1">
+    <a href="#" data-nav="explore" aria-current="page" class="block px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0e696b] bg-[#0e696b]/10 transition-colors">Explore Destinations</a>
+    <div>
+      <button id="tb-mobile-experts-btn" type="button" data-nav="experts" aria-expanded="false" aria-controls="tb-mobile-experts-submenu" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+        <span>Local Experts</span>
+        <span id="tb-mobile-experts-chevron" class="material-symbols-outlined text-[18px] leading-none transition-transform duration-150">expand_more</span>
+      </button>
+      <div id="tb-mobile-experts-submenu" class="hidden pl-4 pr-1 py-1 space-y-0.5">
+        <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">tips_and_updates</span>
+          <span>Travel Tips</span>
+        </a>
+        <a href="../b139671d1e69450d8906d42476cab803/index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">verified_user</span>
+          <span>Safety Guide</span>
+        </a>
+        <a href="../egyptian-cultural-identity/EgyptianCulturalIdentity.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">
+          <span class="material-symbols-outlined text-[17px] text-[#0e696b]">diversity_3</span>
+          <span>Culture &amp; Customs</span>
+        </a>
+      </div>
+    </div>
+    <a href="#" data-nav="journey" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">My Journey</a>
+    <a href="#" data-nav="favorites" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">Favorites</a>
+    <a href="#" data-nav="suggest" class="block px-3.5 py-2.5 rounded-lg text-sm font-medium text-[#475569] hover:text-[#0e696b] hover:bg-[#faf6ef] transition-colors">Suggest a Place</a>
+    <div class="pt-2 mt-2 border-t border-[#e2e8f0] sm:hidden">
+      <button type="button" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold text-[#1e242b] bg-[#faf6ef] border border-[#e2e8f0]">
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#0e696b]">language</span> Currency &amp; Language</span>
+        <span>EGP / EN</span>
+      </button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var dropdown = document.getElementById('tb-experts-dropdown');
+      var btn = document.getElementById('tb-experts-btn');
+      var menu = document.getElementById('tb-experts-menu');
+      var chevron = document.getElementById('tb-experts-chevron');
+      var mBtn = document.getElementById('tb-mobile-experts-btn');
+      var mSub = document.getElementById('tb-mobile-experts-submenu');
+      var mChev = document.getElementById('tb-mobile-experts-chevron');
+      if (!dropdown || !btn || !menu) return;
+
+      function setDesktopOpen(open) {
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          menu.classList.remove('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+          menu.classList.add('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          menu.classList.add('invisible', 'opacity-0', 'translate-y-1', 'pointer-events-none');
+          menu.classList.remove('visible', 'opacity-100', 'translate-y-0', 'pointer-events-auto');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setDesktopOpen(!isOpen);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          setDesktopOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+          setDesktopOpen(false);
+          btn.focus();
+        }
+      });
+
+      if (mBtn && mSub) {
+        mBtn.addEventListener('click', function () {
+          var open = mSub.classList.toggle('hidden') === false;
+          mBtn.setAttribute('aria-expanded', String(open));
+          if (mChev) mChev.classList.toggle('rotate-180', open);
+        });
+      }
+    })();
+  </script>
+</header><main class="w-full flex-1 bg-surface"><div class="flex flex-col w-full">
+<div class="max-w-[1200px] w-full mx-auto px-margin-sm md:px-margin py-space-lg flex flex-col gap-space-xl">
+<!-- Breadcrumb & Top Utility Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumbs" class="flex items-center gap-2">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Home</span>
+</a>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Fair Price AI</span>
+</nav>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-secondary font-bold tracking-wider uppercase">Live Market Ticker: Luxor &amp; Cairo Syndicates Synchronized</span>
+</div>
+</div>
+<!-- Header Block -->
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="inline-flex items-center gap-2 text-primary font-label-sm text-label-sm tracking-widest uppercase font-bold">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+<span>INTELLIGENT BAZAAR COMPASS</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+        Instant Bazaar Fair Price AI
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+        Snap or upload a photo of any Egyptian souvenir, alabaster craft, spice, or papyrus to instantly receive an authentic benchmark valuation based on verified artisan markets.
+      </p>
+</div>
+<!-- Interactive Grid: Scan/Upload Zone + Real-time Valuation Card -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Upload / Scanner Column (5 cols on desktop) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col gap-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">center_focus_strong</span>
+              Visual Appraisal
+            </span>
+<span class="font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container px-2.5 py-0.5 rounded-full font-bold">
+              v3.4 Multi-Spectrum
+            </span>
+</div>
+<!-- Dropzone Area -->
+<div class="relative group cursor-pointer bg-surface-container-low/60 hover:bg-surface-container-low transition-all duration-200 p-space-xl rounded-xl flex flex-col items-center justify-center text-center gap-space-sm shadow-inner" id="dropzone" style="outline: 2px dashed rgba(20, 108, 110, 0.35); outline-offset: -8px;">
+<input accept="image/png, image/jpeg, image/heic" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" id="fileInput" type="file">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-secondary group-hover:scale-110 group-hover:text-primary transition-all duration-300 shadow-sm">
+<span class="material-symbols-outlined text-[32px]">photo_camera</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="font-headline-sm text-headline-sm text-on-surface">
+                Drop your souvenir photo here,
+              </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                or browse files directly
+              </p>
+</div>
+<span class="font-code-sm text-code-sm text-outline px-3 py-1 rounded bg-surface-container-lowest/80 mt-1">
+              JPG, PNG or HEIC up to 15MB
+            </span>
+</div>
+<!-- Trigger Actions -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<button class="h-[44px] px-4 rounded-lg bg-primary hover:bg-[#a03818] active:bg-[#842504] text-on-primary font-headline-sm text-label-md flex items-center justify-center gap-2 shadow-sm transition-all duration-200" onclick="document.getElementById(&#39;fileInput&#39;).click()" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Scan With Camera</span>
+</button>
+<button class="h-[44px] px-4 rounded-lg bg-surface-container-lowest text-secondary hover:bg-surface-container-low font-headline-sm text-label-md flex items-center justify-center gap-2 shadow-sm transition-all duration-200" onclick="document.getElementById(&#39;fileInput&#39;).click()" style="box-shadow: inset 0 0 0 1.5px #0e696b;" type="button">
+<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+<span>Browse Gallery</span>
+</button>
+</div>
+<!-- Help Tip -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-start gap-2 text-on-surface-variant">
+<span class="text-base select-none">💡</span>
+<p class="font-body-md text-body-md leading-snug">
+<strong class="font-semibold text-on-surface">Tip:</strong> Photograph the full item in natural daylight and capture carving details or hallmark stamps for highest accuracy.
+            </p>
+</div>
+</div>
+<!-- Real-Time Bazaar Benchmark Widget -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">balance</span>
+</div>
+<div>
+<p class="font-headline-sm text-[15px] font-bold text-on-surface">Haggling Margin Norm</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Typical merchant ask vs fair price</p>
+</div>
+</div>
+<span class="font-headline-md text-headline-md text-tertiary font-extrabold">+35% to +60%</span>
+</div>
+</div>
+<!-- Result Card Column (7 cols on desktop) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-2xl shadow-md overflow-hidden flex flex-col">
+<!-- Result Hero Media with Visual Recognition Layer -->
+<div class="relative w-full h-72 sm:h-80 overflow-hidden bg-surface-container">
+<img alt="Handcrafted Alabaster Scarab on sandstone slab" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/AEtjO1VPV1pGO9YYvaK7pOjnldn1D-Fir5NQn-3ZppsvAjWC3m_aB4JbDFWxzsDzHZUvqDCwQp987BWbEyIfrcjSCqtnDxFKg8-ZSeg2KK0zIo9vEwEuK9BM83bcs2IJ29lxAL5oG_8v8rszLrTYkVfhl1IPXlwI03XwkZiW0z63u1hxmaW3UdgSjBC7poXIT0mmXGAOKUyIksV0RygVEkNTQQuzAY9LThFes-e_jJSZms7HzOKpO67UOAyNPg">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<!-- Detected Badge Overlay -->
+<div class="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+<span class="bg-primary px-3 py-1 rounded-full text-on-primary font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                Detected Item
+              </span>
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-on-surface font-label-sm text-label-sm flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+                98% Visual Match
+              </span>
+</div>
+<!-- AR Scan Marker Decorative Overlays -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-32 rounded-lg pointer-events-none" style="outline: 1.5px dashed rgba(255,255,255,0.7); box-shadow: 0 0 0 9999px rgba(0,0,0,0.15);">
+<span class="absolute -top-3 left-2 font-code-sm text-[10px] text-white bg-black/60 px-1.5 py-0.5 rounded tracking-widest uppercase">Target Lock</span>
+<span class="absolute -bottom-3 right-2 font-code-sm text-[10px] text-white bg-secondary/80 px-1.5 py-0.5 rounded tracking-widest uppercase">Solid Alabaster</span>
+</div>
+<!-- Bottom Title overlay on image -->
+<div class="absolute bottom-4 left-4 right-4 text-white">
+<p class="font-label-sm text-label-sm text-white/80 uppercase tracking-widest">Luxor Artisan Cut</p>
+<h2 class="font-headline-lg text-headline-lg text-white font-bold leading-tight">
+                Handcrafted Alabaster Scarab
+              </h2>
+</div>
+</div>
+<!-- Valuation Body Content -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Price Display Row -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md p-space-md bg-surface-container-low rounded-xl">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block">Estimated Fair Market Value</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-black tracking-tight">450 – 620</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">EGP</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">(~$9.50 – $13.00 USD)</span>
+</div>
+</div>
+<div class="sm:text-right">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider block">Source Authority</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Luxor Syndicate Records</span>
+</div>
+</div>
+<!-- Factor Tags/Chips -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Appraised Attributes</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">category</span>
+<span>Material: <strong>Solid Alabaster</strong></span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">straighten</span>
+<span>Size: <strong>Medium (12cm)</strong></span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">brush</span>
+<span>Craftsmanship: <strong>Hand-chiseled Hieroglyphs</strong></span>
+</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span>Origin: <strong>West Bank, Luxor</strong></span>
+</span>
+</div>
+</div>
+<!-- Cautionary Note Pill -->
+<div class="bg-surface-container-high/60 p-3 rounded-xl flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0">info</span>
+<p class="font-label-md text-label-md leading-normal">
+<span class="font-bold text-on-surface">AI Estimate — Not a Guaranteed Price.</span> Souvenir pricing adjusts for individual master-carver repute, translucency grade, and location.
+              </p>
+</div>
+<!-- Valuation Breakdown & Visual Meter -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Valuation Composition Breakdown</span>
+<span class="font-label-sm text-label-sm text-outline">Median Target: 520 EGP</span>
+</div>
+<!-- Segmented Progress Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex shadow-inner">
+<div class="bg-secondary h-full" style="width: 35%;" title="Raw Material (35%)"></div>
+<div class="bg-primary h-full" style="width: 46%;" title="Artisan Labor (46%)"></div>
+<div class="bg-tertiary-container h-full" style="width: 19%;" title="Fair Merchant Margin (19%)"></div>
+</div>
+<!-- Legend / Breakdown list -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-2">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-semibold uppercase">Raw Material</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">~180 EGP</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Qurna Quarry Alabaster</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm font-semibold uppercase">Artisan Labor</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">~240 EGP</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Hand chiseling &amp; polishing</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm font-semibold uppercase">Merchant Margin</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-1">~100 EGP</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Stall rent &amp; packaging</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-2">
+<div class="flex items-center gap-2">
+<button class="h-[44px] px-5 rounded-lg bg-primary hover:bg-[#a03818] active:bg-[#842504] text-on-primary font-headline-sm text-label-md flex items-center gap-2 shadow-sm transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+<span>Save to My Journey</span>
+</button>
+<button class="h-[44px] px-4 rounded-lg bg-surface-container-lowest text-secondary hover:bg-surface-container-low font-headline-sm text-label-md flex items-center gap-2 shadow-sm transition-all duration-200" style="box-shadow: inset 0 0 0 1.5px #0e696b;" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share Valuation</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">update</span>
+<span>Verified Today</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Historical / Recent Scans Section -->
+<div class="flex flex-col gap-space-md pt-space-md">
+<!-- Section Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-lg text-headline-md text-on-surface">Recent Scans</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant font-bold">
+            3 Scans Today
+          </span>
+</div>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 py-1" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+<span>Clear History</span>
+</button>
+</div>
+<!-- Scans Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1: Handcrafted Alabaster Scarab -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-md flex flex-col gap-space-sm">
+<div class="relative w-full h-40 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Alabaster Scarab Souvenir" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VPV1pGO9YYvaK7pOjnldn1D-Fir5NQn-3ZppsvAjWC3m_aB4JbDFWxzsDzHZUvqDCwQp987BWbEyIfrcjSCqtnDxFKg8-ZSeg2KK0zIo9vEwEuK9BM83bcs2IJ29lxAL5oG_8v8rszLrTYkVfhl1IPXlwI03XwkZiW0z63u1hxmaW3UdgSjBC7poXIT0mmXGAOKUyIksV0RygVEkNTQQuzAY9LThFes-e_jJSZms7HzOKpO67UOAyNPg">
+<span class="absolute top-2 right-2 bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full shadow">
+              98% Match
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Alabaster Scarab</h3>
+<span class="font-headline-sm text-headline-sm text-primary font-bold whitespace-nowrap">450 – 620 EGP</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md mt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">storefront</span>
+<span>Luxor Market</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">10m ago</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Hammered Brass Fanous Lantern -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-md flex flex-col gap-space-sm">
+<div class="relative w-full h-40 rounded-lg overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Traditional Egyptian hammered brass Ramadan lantern Fanous with colored glass inserts resting on a wooden artisan table in the Khan el-Khalili bazaar with warm golden light reflections." src="https://lh3.googleusercontent.com/aida/ALJJyrDOyzVTP-kBwGLZMBPyNApraotbThBW25yi5IwkASa61pbk263bAjD72S97S9nitq28Tg4gZEkRVwwXeqM2sCl9iqZHChHy2D0uh3fz_hFfOgkmISSxfGEslKnkZdK-HkELxyEdXUSN6P1pMNq5gg7mWQR3p41XYvbJUbqW7PvdVY2g6BvND7gVeye63EImrzhK9zhWqjdiARp569-WPWbU1s3ExiFV1u3MVWXmISANWr_gUg">
+<span class="absolute top-2 right-2 bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full shadow">
+              94% Match
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Hammered Brass Fanous</h3>
+<span class="font-headline-sm text-headline-sm text-primary font-bold whitespace-nowrap">680 – 850 EGP</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md mt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">storefront</span>
+<span>Khan el-Khalili</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">2h ago</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Hand-painted Papyrus Scroll -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 p-space-md flex flex-col gap-space-sm">
+<div class="relative w-full h-40 rounded-lg overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Authentic Egyptian hand-painted papyrus scroll illustrating King Tutankhamun and Queen Ankhesenamun with certified gold-leaf highlights and textured cyperus reed edges." src="https://lh3.googleusercontent.com/aida/ALJJyrDqcmBmWX5p_4olOqd5VysUAgcZ9D5RxQgPDQtB9c-SCy7YhihblYsRNnmbQBuKZKih0F_8qhWVKi4Pi-yzqWGtS3MeiyCa1924UMam7H1cxZe-RLS_2c33-UwVVX5Iw68-lmbYdcmr6QDJajW8Z-MN8inrnJS0_Uxi8zSoaqHKJkRc_t91fuoF6k4uOZWfRJxM4PgBZlQaJI1twaztHvUY6ptN5TRI1I0Ab36i0I1qRpHl6bc">
+<span class="absolute top-2 right-2 bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full shadow">
+              96% Match
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight truncate">Papyrus (King Tut)</h3>
+<span class="font-headline-sm text-headline-sm text-primary font-bold whitespace-nowrap">220 – 310 EGP</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md mt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-outline">storefront</span>
+<span>Giza Plateau</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bazaar Haggling & Verification Guides Banner -->
+<div class="bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low p-space-lg rounded-2xl flex flex-col md:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">handshake</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Need help negotiating in Arabic?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Tap the AMUN AI assistant in the lower right for polite bargaining phrases and currency conversion.</p>
+</div>
+</div>
+<button class="h-[44px] px-5 rounded-lg bg-surface-container-lowest text-primary hover:bg-white font-headline-sm text-label-md flex items-center gap-2 shadow-sm whitespace-nowrap shrink-0 transition-colors" onclick="toggleAiChat()" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Open Negotiation Assistant</span>
+</button>
+</div>
+</div>
+</div></main><footer id="tb-footer" class="w-full mt-auto bg-[#faf6ef] border-t border-[#e2e8f0] text-[#1e242b] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <a href="#" class="inline-flex items-center gap-2.5 group focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+            <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-lg font-extrabold tracking-[0.12em] text-[#1e242b]">AMUN</span>
+        </a>
+        <p class="text-xs text-[#475569] leading-relaxed max-w-xs">
+          Your trusted companion to exploring Egypt&#39;s timeless wonders with real-time transit and verified local insights.
+        </p>
+      </div>
+
+      <!-- Destinations Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Destinations</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Luxor &amp; Karnak</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Aswan &amp; Nubian Nile</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Cairo &amp; Giza Plateau</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Siwa Oasis</a></li>
+        </ul>
+      </div>
+
+      <!-- Platform Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Platform</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Explore Destinations</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Local Experts</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">My Journey</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Suggest a Place</a></li>
+        </ul>
+      </div>
+
+      <!-- Help & Legal Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Help &amp; Legal</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Help &amp; Traveler Safety</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
+      <p>© 2025 AMUN Egypt. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span>Licensed by Ministry of Tourism &amp; Antiquities</span>
+        <span aria-hidden="true">·</span>
+        <span>Made for authentic travels</span>
+      </div>
+    </div>
+  </div>
+</footer><div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3" id="ai-assistant-widget"><div class="hidden w-[380px] h-[560px] max-w-[calc(100vw-2rem)] max-h-[calc(1024px-6rem)] bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col overflow-hidden border border-outline-variant/30 duration-300 transition-all" id="ai-chat-panel" data-stitch-vh="max-h-[calc(1024px-6rem)]===max-h-[calc(100vh-6rem)]"><div class="p-4 bg-primary-container text-on-primary flex items-center justify-between shadow-sm"><div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center shadow-sm shrink-0"><span class="material-symbols-outlined text-[20px]">smart_toy</span></div><div><h3 class="font-headline-sm text-[16px] leading-tight text-white">AMUN AI</h3><p class="font-label-sm text-[11px] text-white/80">Instant Luxor &amp; Egypt travel guide</p></div></div><button aria-label="Close chat" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/20 text-white transition-colors" onclick="toggleAiChat()" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex-1 p-4 overflow-y-auto flex flex-col gap-3 text-body-md bg-surface"><div class="flex items-start gap-2"><div class="w-7 h-7 rounded-full bg-primary-container text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px]">smart_toy</span></div><div class="bg-surface-container-low p-3 rounded-2xl rounded-tl-sm text-on-surface max-w-[85%]"><p class="text-body-md">Welcome to Karnak! I can help you plan your itinerary, explain hieroglyphs, or check crowd levels. How can I assist you today?</p></div></div><div class="flex flex-wrap gap-1.5 pl-9"><button class="text-label-sm px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-primary transition-colors text-left" onclick="sendSamplePrompt(this)" type="button">Best photo spots at Karnak</button><button class="text-label-sm px-2.5 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-primary transition-colors text-left" onclick="sendSamplePrompt(this)" type="button">Taxi fare to Valley of the Kings</button></div></div><div class="p-3 bg-surface-container-lowest border-t border-outline-variant/20 flex items-center gap-2"><input class="flex-1 h-10 px-3 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md outline-none border border-transparent focus:border-primary transition-colors" placeholder="Ask AMUN AI..." type="text"><button aria-label="Send question" class="w-10 h-10 rounded-xl bg-primary-container hover:bg-primary text-white flex items-center justify-center transition-colors shadow-sm shrink-0" type="button"><span class="material-symbols-outlined text-[18px]">send</span></button></div></div><div class="relative group"><div class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-inverse-surface text-inverse-on-surface text-label-sm rounded-lg shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:block">Chat with AMUN AI</div><button aria-label="Chat with AMUN AI" class="w-14 h-14 rounded-full bg-primary-container hover:bg-primary text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95" onclick="toggleAiChat()" type="button"><span class="material-symbols-outlined text-[28px]" id="ai-fab-icon">smart_toy</span></button></div></div><script>function toggleAiChat(){const panel=document.getElementById('ai-chat-panel');const icon=document.getElementById('ai-fab-icon');if(panel.classList.contains('hidden')){panel.classList.remove('hidden');icon.textContent='close';}else{panel.classList.add('hidden');icon.textContent='smart_toy';}}function sendSamplePrompt(btn){const input=document.querySelector('#ai-assistant-widget input');if(input){input.value=btn.textContent.trim();input.focus();}}</script></body></html>

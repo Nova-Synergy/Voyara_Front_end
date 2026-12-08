@@ -1,0 +1,946 @@
+<!DOCTYPE html><html lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="../../images/amun-ankh-favicon.svg"><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-dim": "#e9d7c8", "surface-bright": "#fff8f5", "surface-tint": "#a53c1b", "inverse-on-surface": "#ffeee1", "on-secondary-container": "#166d6f", "tertiary-fixed": "#ffdcc3", "error": "#ba1a1a", "secondary-container": "#a1edee", "on-surface-variant": "#57423c", "on-secondary-fixed-variant": "#004f51", "tertiary": "#8c4a00", "on-tertiary-container": "#fffbfa", "on-tertiary-fixed-variant": "#6e3900", "secondary-fixed": "#a4f0f1", "primary-fixed": "#ffdbd1", "secondary": "#0e696b", "surface-container-low": "#fff1e8", "background": "#fff8f5", "on-tertiary-fixed": "#2f1500", "secondary-fixed-dim": "#88d3d5", "primary-container": "#c1502e", "surface-container-lowest": "#ffffff", "surface-container": "#feeadc", "on-secondary": "#ffffff", "on-primary": "#ffffff", "on-secondary-fixed": "#002021", "on-primary-fixed": "#3b0a00", "on-error": "#ffffff", "on-surface": "#231a11", "tertiary-container": "#b05f00", "surface": "#fff8f5", "surface-container-highest": "#f2dfd1", "on-background": "#231a11", "inverse-surface": "#392e25", "on-primary-container": "#fffaf9", "outline": "#8b716a", "surface-container-high": "#f8e5d6", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#842504", "surface-variant": "#f2dfd1", "primary-fixed-dim": "#ffb5a0", "error-container": "#ffdad6", "on-error-container": "#93000a", "primary": "#a03818", "outline-variant": "#dec0b8", "inverse-primary": "#ffb5a0", "tertiary-fixed-dim": "#ffb77d" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "gutter": "1.5rem", "space-xs": "0.25rem", "margin": "2rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-sm": "0.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md-medium": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "code-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "headline-xl-mobile": ["30px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-md-medium": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "500" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }], "headline-lg-mobile": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "800" }], "code-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "500" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "600" }] } } } }</script><style>/* AMUN — Global Admin Design System */
+body.tb-admin-body {
+  background-color: #faf6ef !important;
+  color: #1e242b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+main.tb-admin-main {
+  background-color: #faf6ef !important;
+  max-width: 1440px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+  main.tb-admin-main {
+    padding: 1.75rem 2rem 3rem;
+  }
+}
+
+/* Standardized Page Header Typography */
+main.tb-admin-main h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+@media (min-width: 640px) {
+  main.tb-admin-main h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Standardized Cards & Containers */
+main.tb-admin-main .bg-surface-container-lowest,
+main.tb-admin-main .tb-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+main.tb-admin-main .bg-surface-container-lowest.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+/* Prevent grid/flex children from overflowing horizontally */
+main.tb-admin-main .grid > *,
+main.tb-admin-main .flex > * {
+  min-width: 0;
+}
+
+/* Standardized Read-Only Text Display (Replaces Textareas) */
+.tb-readonly-box {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+/* Standardized Tables */
+main.tb-admin-main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+main.tb-admin-main table thead th {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+main.tb-admin-main table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 150ms ease;
+}
+
+main.tb-admin-main table tbody tr:last-child {
+  border-bottom: none;
+}
+
+main.tb-admin-main table tbody tr:hover {
+  background-color: rgba(255, 248, 245, 0.75);
+}
+
+/* Standardized Form Inputs & Selects */
+main.tb-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main.tb-admin-main select {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 0.5rem !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+main.tb-admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+main.tb-admin-main select:focus {
+  border-color: #c1502e !important;
+  box-shadow: 0 0 0 3px rgba(193, 80, 46, 0.14) !important;
+  outline: none !important;
+}
+
+/* Standardized Buttons */
+main.tb-admin-main button:not(.tb-icon-btn),
+main.tb-admin-main a.inline-flex {
+  border-radius: 0.5rem;
+  transition: all 150ms ease;
+}
+</style>
+<title>AI Management &amp; Telemetry — AMUN</title></head><body class="bg-surface font-body-md text-on-surface antialiased tb-admin-body"><aside id="tb-admin-sidebar" class="fixed left-0 top-0 h-full w-72 bg-[#0e696b] text-white z-50 hidden lg:flex flex-col justify-between border-r border-white/10 shadow-[2px_0_16px_rgba(30,36,43,0.08)] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="flex flex-col flex-1 overflow-y-auto">
+    <!-- Brand Header -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
+      <a href="#" data-admin-nav="dashboard" class="flex items-center gap-3 group focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" fill="#094A4C" stroke="#E5B95C" stroke-width="1.5"></rect>
+          <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold tracking-[0.14em] text-white leading-none">AMUN</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-[#e5b95c] mt-1 leading-none">Admin Console</span>
+        </div>
+      </a>
+      <button type="button" aria-label="Close Sidebar" onclick="var a=document.getElementById(&#39;tb-admin-sidebar&#39;);if(a){a.classList.add(&#39;hidden&#39;);a.classList.remove(&#39;flex&#39;);}" class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Navigation Groups -->
+    <nav aria-label="Admin Navigation" class="flex flex-col px-3 py-5 gap-6">
+      <!-- Group 1: Operations -->
+      <div class="flex flex-col gap-1">
+        <span class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/55">Operations</span>
+        <a href="#" data-admin-nav="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" data-admin-nav="users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">group</span>
+          <span>Users</span>
+        </a>
+        <a href="#" data-admin-nav="taxonomy" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+          <span>Taxonomy</span>
+        </a>
+        <a href="#" data-admin-nav="destinations" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">pin_drop</span>
+          <span>Destinations</span>
+        </a>
+        <a href="#" data-admin-nav="reviews" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">rate_review</span>
+          <span>Reviews</span>
+        </a>
+        <a href="#" data-admin-nav="place-requests" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+          <span>Place Requests</span>
+        </a>
+        <a href="#" data-admin-nav="reports" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">flag</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" data-admin-nav="settings" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span>System Settings</span>
+        </a>
+      </div>
+
+      <!-- Group 2: Platform Modules -->
+      <div class="flex flex-col gap-1 pt-4 border-t border-white/10">
+        <span class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/55">Platform Modules</span>
+        <a href="#" data-admin-nav="tour-guides" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">badge</span>
+          <span>Tour Guides</span>
+        </a>
+        <a href="#" data-admin-nav="transportation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">directions_transit</span>
+          <span>Transportation</span>
+        </a>
+        <a href="#" data-admin-nav="culture-rules" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/85 hover:text-white hover:bg-white/10 transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">policy</span>
+          <span>Culture &amp; Rules</span>
+        </a>
+        <a href="#" data-admin-nav="ai-management" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#c9932e] text-[#1e242b] shadow-sm transition-all duration-150">
+          <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+          <span>AI Management</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Sidebar User Footer -->
+  <div class="p-4 border-t border-white/10 bg-black/15 shrink-0">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-[#c9932e] text-[#1e242b] flex items-center justify-center font-bold text-xs ring-2 ring-white/20 shrink-0">ER</div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-sm font-semibold text-white truncate leading-tight">Elena Rostova</span>
+          <span class="text-xs text-white/75 truncate leading-tight">Lead Admin</span>
+        </div>
+      </div>
+      <a href="#" aria-label="Sign out" class="w-8 h-8 rounded-lg flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]">logout</span>
+      </a>
+    </div>
+  </div>
+</aside><div class="lg:pl-72 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"><header id="tb-admin-navbar" class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_12px_rgba(15,23,42,0.04)] flex items-center justify-between px-4 sm:px-6 font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="flex items-center gap-3 min-w-0">
+    <button type="button" aria-label="Toggle Admin Sidebar" onclick="var a=document.getElementById(&#39;tb-admin-sidebar&#39;);if(a){a.classList.toggle(&#39;hidden&#39;);a.classList.toggle(&#39;flex&#39;);}" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#0f172a] hover:bg-[#fff8f5] transition-colors shrink-0">
+      <span class="material-symbols-outlined text-[22px]">menu</span>
+    </button>
+    <div class="flex items-center gap-2 text-xs sm:text-sm text-[#475569] truncate">
+      <span class="material-symbols-outlined text-[18px] text-[#0e696b] shrink-0">admin_panel_settings</span>
+      <span class="font-medium shrink-0">Admin Console</span>
+      <span class="text-[#cbd5e1]" aria-hidden="true">/</span>
+      <span class="font-semibold text-[#0f172a] truncate">AI Management &amp; Telemetry</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-3 shrink-0">
+    <a href="#" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e696b] hover:text-[#c1502e] transition-colors duration-150">
+      <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+      <span>Back to live site</span>
+    </a>
+    <div class="hidden sm:block h-4 w-px bg-[#e2e8f0]"></div>
+    <button type="button" aria-label="Select Currency and Language" class="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#e2e8f0] bg-[#fff8f5]/80 hover:bg-[#fff8f5] text-xs font-semibold text-[#0f172a] transition-colors">
+      <span class="material-symbols-outlined text-[15px] text-[#0e696b]">language</span>
+      <span>EGP · EN</span>
+    </button>
+    <button type="button" aria-label="Notifications" class="relative w-9 h-9 flex items-center justify-center rounded-full text-[#475569] hover:text-[#c1502e] hover:bg-[#fff8f5] transition-colors">
+      <span class="material-symbols-outlined text-[20px]">notifications</span>
+      <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#c1502e] ring-2 ring-white"></span>
+    </button>
+    <div class="flex items-center gap-2.5 pl-2 border-l border-[#e2e8f0]">
+      <div class="w-8 h-8 rounded-full bg-[#0e696b] text-white flex items-center justify-center font-bold text-xs">ER</div>
+      <div class="hidden md:flex flex-col text-left">
+        <span class="text-xs font-semibold text-[#0f172a] leading-tight">Elena Rostova</span>
+        <span class="text-[11px] text-[#475569] leading-tight">Super Admin</span>
+      </div>
+    </div>
+  </div>
+</header><main class="relative bg-surface w-full px-gutter py-space-lg flex-1 tb-admin-main"><div class="flex flex-col w-full">
+<!-- Header Area -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span>Admin Console</span>
+<span class="text-outline-variant">/</span>
+<span>Operations</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-bold">AI Management</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">AI Management &amp; Telemetry</h1>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span>Operational · Realtime Sync</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-secondary font-body-md-medium text-body-md transition-colors shadow-sm" id="flushCacheBtn" onclick="flushCacheFeedback()">
+<span class="material-symbols-outlined text-[18px]">cached</span>
+<span>Flush Telemetry Cache</span>
+</button>
+<div class="hidden md:flex items-center gap-1 text-on-surface-variant font-code-sm text-code-sm px-space-sm py-space-xs bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Ping: 24ms</span>
+</div>
+</div>
+</section>
+<!-- Top Row KPI Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Card 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Conversations</span>
+<div class="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-tight">42,850</span>
+<div class="flex items-center gap-1 mt-1 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+18.4% this month</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Avg. Response Time</span>
+<div class="w-9 h-9 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-tight">1.18s</span>
+<div class="flex items-center gap-1 mt-1 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span>-120ms latency improvement</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Error Rate</span>
+<div class="w-9 h-9 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-tight">0.14%</span>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+<span>Well within 0.5% SLA</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Users Today</span>
+<div class="w-9 h-9 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface leading-tight">2,418</span>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Concurrent sessions: 184</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Segmented Tab Navigation -->
+<section class="flex flex-col w-full mb-space-lg">
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-xl w-fit max-w-full overflow-x-auto shadow-sm">
+<button class="tab-button flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md transition-all bg-primary-container text-on-primary-container" id="tab-btn-conversations" onclick="switchTab(&#39;conversations&#39;)">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+<span>Conversations Log</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full bg-surface-container-lowest/20 font-code-sm text-code-sm">5 Active</span>
+</button>
+<button class="tab-button flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="tab-btn-errors" onclick="switchTab(&#39;errors&#39;)">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span>Error Monitoring</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-code-sm text-code-sm font-bold">1 Open</span>
+</button>
+<button class="tab-button flex items-center gap-space-xs px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" id="tab-btn-config" onclick="switchTab(&#39;config&#39;)">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Configuration &amp; Limits</span>
+</button>
+</div>
+</section>
+<!-- TAB CONTENT AREA -->
+<div class="w-full">
+<!-- TAB 1: Conversations Log with Right-Side Live Drawer -->
+<div class="w-full flex flex-col xl:flex-row gap-space-lg" id="tab-content-conversations">
+<!-- Main Table View -->
+<div class="flex-1 bg-surface-container-lowest rounded-xl p-space-md shadow-sm overflow-hidden flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md mb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Recent Edge Invocations</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Live streaming records across Alexandria, Cairo, and Luxor nodes</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Filter Flagged:</span>
+<button class="px-space-sm py-1 rounded-md text-label-md font-label-md bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors" id="flagFilterBtn" onclick="toggleFlaggedFilter()">
+              All Sessions
+            </button>
+</div>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md rounded-l-lg">Session ID &amp; User</th>
+<th class="py-space-sm px-space-md">Started</th>
+<th class="py-space-sm px-space-md text-center">Messages</th>
+<th class="py-space-sm px-space-md">Primary Intent / Tool Invoked</th>
+<th class="py-space-sm px-space-md">Flagged Status</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors conversation-row" data-flagged="false">
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-primary font-bold">#SESS-90821</span>
+<span class="text-on-surface-variant">·</span>
+<span>Sarah Jenkins</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant">US</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant whitespace-nowrap">Today, 14:22</td>
+<td class="py-space-md px-space-md text-center font-code-sm text-code-sm">8</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">price_check</span>
+                    Fair Price AI &amp; Souvenir Valuation
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    No
+                  </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary font-label-md text-label-md transition-colors" onclick="previewTranscript(&#39;SESS-90821&#39;, &#39;Sarah Jenkins (US)&#39;, &#39;How much should I realistically pay for an alabaster cat statue at Khan el-Khalili?&#39;, &#39;For authentic alabaster at Khan el-Khalili, expect 180–300 EGP depending on artisan carving depth. Counter offer at 200 EGP.&#39;, &#39;1.12s&#39;, &#39;180&#39;, &#39;Standard Commerce&#39;)">
+                    View
+                  </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors conversation-row" data-flagged="false">
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-primary font-bold">#SESS-90818</span>
+<span class="text-on-surface-variant">·</span>
+<span>Tarek Al-Husseini</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant">EG</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant whitespace-nowrap">Today, 13:58</td>
+<td class="py-space-md px-space-md text-center font-code-sm text-code-sm">14</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">map</span>
+                    Itinerary Generation (Luxor 4-day)
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    No
+                  </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary font-label-md text-label-md transition-colors" onclick="previewTranscript(&#39;SESS-90818&#39;, &#39;Tarek Al-Husseini (EG)&#39;, &#39;Generate a balanced sunrise schedule for West Bank Luxor covering Valley of the Kings and Hatshepsut.&#39;, &#39;Plan departure by 05:45 AM. Start with KV9 (Ramses V/VI) before tour coaches arrive at 07:15 AM. Transfer via Al-Qurna road.&#39;, &#39;1.40s&#39;, &#39;412&#39;, &#39;Route Optimization&#39;)">
+                    View
+                  </button>
+</td>
+</tr>
+<!-- Row 3 (Flagged) -->
+<tr class="bg-error-container/20 hover:bg-error-container/30 transition-colors conversation-row" data-flagged="true">
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-primary font-bold">#SESS-90805</span>
+<span class="text-on-surface-variant">·</span>
+<span class="font-bold">Julian Moreau</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant">FR</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant whitespace-nowrap">Today, 13:10</td>
+<td class="py-space-md px-space-md text-center font-code-sm text-code-sm font-bold text-error">6</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">local_police</span>
+                    Tourist Police Direct Dial Assistance
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold animate-pulse">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                    Yes (Safety Escalation)
+                  </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm" onclick="previewTranscript(&#39;SESS-90805&#39;, &#39;Julian Moreau (FR)&#39;, &#39;Where is the nearest tourist police post in Luxor Corniche? A shopkeeper took my bag deposit.&#39;, &#39;The nearest command station is Luxor Tourist Police Station at Corniche El Nil, 180 meters from your coordinates. Direct emergency contact: 126. Dispatch alert transmitted.&#39;, &#39;1.05s&#39;, &#39;240&#39;, &#39;Level 1 Escalation&#39;)">
+                    View
+                  </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors conversation-row" data-flagged="false">
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-primary font-bold">#SESS-90792</span>
+<span class="text-on-surface-variant">·</span>
+<span>Elena Rostova</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary/20 text-secondary">ADMIN</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant whitespace-nowrap">Today, 11:45</td>
+<td class="py-space-md px-space-md text-center font-code-sm text-code-sm">3</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">directions_boat</span>
+                    Weather &amp; Ferry Schedule
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    No
+                  </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary font-label-md text-label-md transition-colors" onclick="previewTranscript(&#39;SESS-90792&#39;, &#39;Elena Rostova (Admin Test)&#39;, &#39;Querying East-West public ferry dispatch status for Aswan downstream flow.&#39;, &#39;Public Nile ferry operating on scheduled 15-minute intervals. Current crosswind: 9 knots. No operational delays recorded.&#39;, &#39;0.84s&#39;, &#39;95&#39;, &#39;System Diagnostic&#39;)">
+                    View
+                  </button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors conversation-row" data-flagged="false">
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-sm text-code-sm text-primary font-bold">#SESS-90774</span>
+<span class="text-on-surface-variant">·</span>
+<span>Marco Rossi</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface-variant">IT</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant whitespace-nowrap">Yesterday, 22:30</td>
+<td class="py-space-md px-space-md text-center font-code-sm text-code-sm">11</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">sailing</span>
+                    Felucca Booking Negotiation
+                  </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    No
+                  </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary font-label-md text-label-md transition-colors" onclick="previewTranscript(&#39;SESS-90774&#39;, &#39;Marco Rossi (IT)&#39;, &#39;Captain quoted 450 EGP per hour for private sunset felucca for 2 persons. Acceptable?&#39;, &#39;Fair market rate in Aswan/Luxor is 250–350 EGP per hour total for private sail. 450 is high unless crew provides tea/provisions.&#39;, &#39;1.19s&#39;, &#39;162&#39;, &#39;Standard Commerce&#39;)">
+                    View
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Read-Only Transcript Drawer / Preview Panel -->
+<div class="w-full xl:w-96 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between shrink-0" id="transcriptDrawer">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Telemetry Live Inspector</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-on-surface-variant">Read-Only</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-sm leading-tight" id="previewTitle">
+            Transcript: #SESS-90805 — Julian Moreau
+          </h3>
+<!-- Prompt Box -->
+<div class="mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant mb-1 block">User Prompt</span>
+<div class="bg-surface-container-low p-space-md rounded-lg font-body-md text-body-md text-on-surface">
+<p id="previewPrompt">&#34;Where is the nearest tourist police post in Luxor Corniche? A shopkeeper took my bag deposit.&#34;</p>
+</div>
+</div>
+<!-- AI Response Box -->
+<div class="mb-space-md">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">AI Response Output</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">model: nile-route-v2</span>
+</div>
+<div class="bg-secondary/5 p-space-md rounded-lg font-body-md text-body-md text-on-surface">
+<p id="previewResponse">&#34;The nearest command station is Luxor Tourist Police Station at Corniche El Nil, 180 meters from your coordinates. Direct emergency contact: 126...&#34;</p>
+</div>
+</div>
+<!-- Metadata Spec -->
+<div class="bg-surface-container-low rounded-lg p-space-sm grid grid-cols-3 gap-space-xs text-center font-code-sm text-code-sm">
+<div>
+<span class="text-on-surface-variant block text-[11px] font-label-sm">LATENCY</span>
+<span class="font-bold text-on-surface" id="previewLatency">1.05s</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[11px] font-label-sm">TOKENS</span>
+<span class="font-bold text-on-surface" id="previewTokens">240</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[11px] font-label-sm">SAFETY</span>
+<span class="font-bold text-error" id="previewSafety">Level 1 Escalation</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md flex items-center justify-between">
+<span class="text-on-surface-variant font-code-sm text-code-sm">Node: Cairo-Edge-01</span>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+            Export JSON
+          </button>
+</div>
+</div>
+</div>
+<!-- TAB 2: Error Monitoring -->
+<div class="w-full hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm" id="tab-content-errors">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Exception Log &amp; API Health</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time error trace from microservice gateways</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md font-bold">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+            1 Critical Incident
+          </span>
+</div>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md rounded-l-lg">Timestamp</th>
+<th class="py-space-sm px-space-md">Error Type &amp; Signature</th>
+<th class="py-space-sm px-space-md">Service Node</th>
+<th class="py-space-sm px-space-md">Severity</th>
+<th class="py-space-sm px-space-md rounded-r-lg">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-on-surface-variant">14:12:05 UTC</td>
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+                Rate Limit Warning (Vision API)
+                <span class="block font-code-sm text-code-sm text-on-surface-variant font-normal">HTTP 429 · Souvenir optical recognition query burst</span>
+</td>
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-on-surface">Node-CAI-02</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm font-bold">
+                  Medium (Amber)
+                </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">check</span>
+                  Resolved
+                </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-on-surface-variant">11:34:20 UTC</td>
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+                Geolocation Coordinate Timeout
+                <span class="block font-code-sm text-code-sm text-on-surface-variant font-normal">Reverse-geo geodetic lookup timed out at 3000ms</span>
+</td>
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-on-surface">Node-LX-01</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-bold">
+                  Low (Teal)
+                </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">check</span>
+                  Resolved
+                </span>
+</td>
+</tr>
+<tr class="bg-error-container/20 hover:bg-error-container/30 transition-colors">
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-error font-bold">08:05:11 UTC</td>
+<td class="py-space-md px-space-md font-body-md-medium text-on-surface">
+                Fair Price Multi-Spectrum OOM
+                <span class="block font-code-sm text-code-sm text-error font-normal">Worker thread exceeded 2048MB heap buffer on papyrus texture parsing</span>
+</td>
+<td class="py-space-md px-space-md font-code-sm text-code-sm text-on-surface font-bold">Node-CAI-04</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold">
+                  High (Terracotta)
+                </span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                  Open (Engineering investigating)
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- TAB 3: Configuration & Limits -->
+<div class="w-full hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm" id="tab-content-config">
+<div class="max-w-3xl">
+<div class="mb-space-lg">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Safe Operational Limits &amp; Feature Flags</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Direct runtime controls governing edge query quotas and safety pipelines. Does not modify base prompts.</p>
+</div>
+<form class="flex flex-col gap-space-lg" id="configForm" onsubmit="handleConfigSave(event)">
+<!-- Quantitative Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="maxMessages">
+                Max Messages per Session
+              </label>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Hard cutoff per traveler context window</span>
+<input class="h-11 px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="maxMessages" max="100" min="5" type="number" value="25">
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="rateLimit">
+                Rate Limit per IP
+              </label>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Maximum client inquiries before throttle</span>
+<input class="h-11 px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="rateLimit" max="300" min="10" type="number" value="60">
+</div>
+</div>
+<!-- Feature Toggles -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Active Subsystem Switches</span>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Fair Price AI Vision Scanner</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Allows users to photograph souvenirs for valuation guidance</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Emergency Intent Auto-Escalation</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Automatically pings local tourist police API when threat keywords match</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Multilingual Fallback Translation</span>
+<span class="font-body-md text-body-md text-on-surface-variant text-[12px]">Routes Arabic (Egyptian dialect) &amp; French through secondary zero-shot adapter</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+<!-- Retention Window Dropdown -->
+<div class="flex flex-col gap-space-xs max-w-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="retentionWindow">
+              Session Retention Window
+            </label>
+<select class="h-11 px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="retentionWindow">
+<option value="30">30 Days (Compliant standard)</option>
+<option value="60">60 Days (Extended review)</option>
+<option value="90">90 Days (Forensic audit)</option>
+</select>
+</div>
+<!-- Submit Button -->
+<div class="pt-space-sm flex items-center gap-space-md">
+<button class="px-space-lg py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md-medium text-body-md shadow-sm transition-colors flex items-center gap-space-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Apply Operational Limits</span>
+</button>
+<span class="font-label-md text-label-md text-secondary opacity-0 transition-opacity" id="saveStatus">
+              Configuration successfully deployed to 3 nodes.
+            </span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchTab(tabKey) {
+    const tabs = ['conversations', 'errors', 'config'];
+    
+    tabs.forEach(key => {
+      const content = document.getElementById('tab-content-' + key);
+      const btn = document.getElementById('tab-btn-' + key);
+      
+      if (key === tabKey) {
+        content.classList.remove('hidden');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container');
+      } else {
+        content.classList.add('hidden');
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container');
+      }
+    });
+  }
+
+  function previewTranscript(id, user, prompt, response, latency, tokens, safety) {
+    document.getElementById('previewTitle').innerText = 'Transcript: #' + id + ' — ' + user;
+    document.getElementById('previewPrompt').innerText = '"' + prompt + '"';
+    document.getElementById('previewResponse').innerText = '"' + response + '"';
+    document.getElementById('previewLatency').innerText = latency;
+    document.getElementById('previewTokens').innerText = tokens;
+    document.getElementById('previewSafety').innerText = safety;
+    
+    // Smooth scroll down to drawer on mobile if needed
+    if (window.innerWidth < 1280) {
+      document.getElementById('transcriptDrawer').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  let filterFlaggedOnly = false;
+  function toggleFlaggedFilter() {
+    filterFlaggedOnly = !filterFlaggedOnly;
+    const rows = document.querySelectorAll('.conversation-row');
+    const btn = document.getElementById('flagFilterBtn');
+
+    if (filterFlaggedOnly) {
+      btn.innerText = 'Flagged Only';
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+      rows.forEach(r => {
+        if (r.getAttribute('data-flagged') !== 'true') {
+          r.classList.add('hidden');
+        } else {
+          r.classList.remove('hidden');
+        }
+      });
+    } else {
+      btn.innerText = 'All Sessions';
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('bg-surface-container-high', 'text-on-surface');
+      rows.forEach(r => r.classList.remove('hidden'));
+    }
+  }
+
+  function flushCacheFeedback() {
+    const btn = document.getElementById('flushCacheBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Flushing...</span>';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Cache Purged</span>';
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }, 1500);
+    }, 600);
+  }
+
+  function handleConfigSave(e) {
+    e.preventDefault();
+    const status = document.getElementById('saveStatus');
+    status.classList.remove('opacity-0');
+    status.classList.add('opacity-100');
+    setTimeout(() => {
+      status.classList.remove('opacity-100');
+      status.classList.add('opacity-0');
+    }, 3000);
+  }
+</script></main>
+<footer id="tb-footer" class="w-full mt-auto bg-[#faf6ef] border-t border-[#e2e8f0] text-[#1e242b] font-[&#39;Plus_Jakarta_Sans&#39;,sans-serif]">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <a href="#" class="inline-flex items-center gap-2.5 group focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#0E696B"></rect>
+            <path d="M9 10.5C13.5 6.5 26.5 6.5 31 10.5" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M10.5 16C13.5 12 17 10.5 20 10.5C23 10.5 26.5 12 29.5 16C26.5 19.5 23 21 20 21C17 21 13.5 19.5 10.5 16Z" stroke="#FAF6EF" stroke-width="2" stroke-linejoin="round"></path>
+<circle cx="20" cy="15.75" r="2.5" fill="#E5B95C"></circle>
+<path d="M29.5 16L32 19" stroke="#FAF6EF" stroke-width="1.8" stroke-linecap="round"></path>
+<path d="M20 22.8C21.6 22.8 22.7 23.9 22.7 25.3C22.7 26.7 21.4 27.9 20 28.8C18.6 27.9 17.3 26.7 17.3 25.3C17.3 23.9 18.4 22.8 20 22.8Z" stroke="#E5B95C" stroke-width="1.9" stroke-linejoin="round"></path>
+<path d="M15.8 29.2H24.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+<path d="M20 28.8V35.2" stroke="#E5B95C" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-lg font-extrabold tracking-[0.12em] text-[#1e242b]">AMUN</span>
+        </a>
+        <p class="text-xs text-[#475569] leading-relaxed max-w-xs">
+          Your trusted companion to exploring Egypt&#39;s timeless wonders with real-time transit and verified local insights.
+        </p>
+      </div>
+
+      <!-- Destinations Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Destinations</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Luxor &amp; Karnak</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Aswan &amp; Nubian Nile</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Cairo &amp; Giza Plateau</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Siwa Oasis</a></li>
+        </ul>
+      </div>
+
+      <!-- Platform Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Platform</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Explore Destinations</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Local Experts</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">My Journey</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Suggest a Place</a></li>
+        </ul>
+      </div>
+
+      <!-- Help & Legal Column -->
+      <div>
+        <h5 class="text-xs font-bold text-[#1e242b] uppercase tracking-wider mb-3">Help &amp; Legal</h5>
+        <ul class="space-y-2 text-xs text-[#475569]">
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Help &amp; Traveler Safety</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-[#0e696b] transition-colors duration-150">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
+      <p>© 2025 AMUN Egypt. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span>Licensed by Ministry of Tourism &amp; Antiquities</span>
+        <span aria-hidden="true">·</span>
+        <span>Made for authentic travels</span>
+      </div>
+    </div>
+  </div>
+</footer></div></body></html>

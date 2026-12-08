@@ -1,0 +1,104 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, NavLink, useLocation } from 'react-router'
+import { Icon } from '@/components/ui/Icon'
+import { useAuth } from '@/features/auth/context'
+import { APP_NAME } from '@/lib/brand'
+import { cn } from '@/lib/cn'
+import { paths } from '@/routes/paths'
+import { Dropdown } from './Dropdown'
+import { LanguageButton } from './LanguageButton'
+import { Logo } from './Logo'
+import { expertsMenu, mainNav } from './navigation'
+
+const linkBase = 'whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:bg-sand hover:text-brand'
+const linkState = (isActive: boolean) => (isActive ? 'bg-brand/10 font-semibold text-brand' : 'text-muted')
+const linkClass = ({ isActive }: { isActive: boolean }) => cn(linkBase, linkState(isActive))
+const menuItemClass = 'flex w-full items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-muted hover:bg-sand hover:text-brand'
+const iconButtonClass = 'relative flex size-9 items-center justify-center rounded-full text-muted hover:bg-sand hover:text-brand'
+
+export function Navbar() {
+  const { t } = useTranslation()
+  const { pathname, key } = useLocation()
+  const { isAuthenticated, signOut } = useAuth()
+  const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
+  const isMenuOpen = menuOpenedAt === key
+  // TODO: take the initials from the signed-in user once the profile API is connected
+  const initials = 'AH'
+
+  const expertLinks = expertsMenu.map((item) => (
+    <Link key={item.to} to={item.to} className={menuItemClass}>
+      <Icon name={item.icon} className="text-[18px]! text-brand" />
+      {t(item.key)}
+    </Link>
+  ))
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-white/95 shadow-sm backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link to={paths.home} className="flex shrink-0 items-center gap-2.5">
+          <Logo />
+          <span className="text-xl font-extrabold tracking-[0.12em]">{APP_NAME}</span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex">
+          {mainNav.map((item) =>
+            item.to === paths.guides ? (
+              <Dropdown key={item.to} className={cn(linkBase, linkState(pathname.startsWith(paths.guides)))} trigger={t(item.key)}>
+                <Link to={paths.guides} className={menuItemClass}>
+                  <Icon name="badge" className="text-[18px]! text-brand" />
+                  {t('nav.findGuide')}
+                </Link>
+                {expertLinks}
+              </Dropdown>
+            ) : (
+              <NavLink key={item.to} to={item.to} className={linkClass}>{t(item.key)}</NavLink>
+            ),
+          )}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden sm:block"><LanguageButton /></div>
+          <Link to={paths.notifications} aria-label={t('nav.notifications')} className={iconButtonClass}>
+            <Icon name="notifications" className="text-[20px]!" />
+            <span className="absolute end-2 top-2 size-2 rounded-full bg-gold ring-2 ring-white" />
+          </Link>
+          <div className="border-s border-border ps-2">
+            {isAuthenticated ? (
+              <Dropdown
+                align="end"
+                label={t('nav.userMenu')}
+                className="text-muted"
+                trigger={<span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{initials}</span>}
+              >
+                <Link to={paths.profile} className={menuItemClass}>
+                  <Icon name="account_circle" className="text-[18px]! text-brand" />
+                  {t('nav.profile')}
+                </Link>
+                <button type="button" onClick={signOut} className={menuItemClass}>
+                  <Icon name="logout" className="text-[18px]! text-brand" />
+                  {t('nav.logout')}
+                </button>
+              </Dropdown>
+            ) : (
+              <Link to={paths.signIn} className="whitespace-nowrap text-sm font-semibold text-brand">{t('nav.login')}</Link>
+            )}
+          </div>
+          <button type="button" aria-label={t('nav.menu')} aria-expanded={isMenuOpen} onClick={() => setMenuOpenedAt(isMenuOpen ? null : key)} className={cn(iconButtonClass, 'lg:hidden')}>
+            <Icon name="menu" />
+          </button>
+        </div>
+      </div>
+
+      {isMenuOpen && (
+        <nav className="flex flex-col gap-1 border-t border-border bg-white p-3 lg:hidden">
+          {mainNav.map((item) => (
+            <NavLink key={item.to} to={item.to} className={linkClass}>{t(item.key)}</NavLink>
+          ))}
+          <div className="ps-3">{expertLinks}</div>
+          <div className="border-t border-border pt-3 sm:hidden"><LanguageButton /></div>
+        </nav>
+      )}
+    </header>
+  )
+}

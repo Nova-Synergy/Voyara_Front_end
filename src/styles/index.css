@@ -1,0 +1,146 @@
+@import "tailwindcss";
+/* The Stitch exports in design/ are reference only: do not generate CSS from them */
+@source not "../../design";
+
+/*
+ * Design tokens taken from the Google Stitch export. The names match Stitch,
+ * so class names copied from design/<screen>/code.html keep working.
+ */
+@theme {
+  --color-background: #fff8f5;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-inverse-on-surface: #ffeee1;
+  --color-inverse-primary: #ffb5a0;
+  --color-inverse-surface: #392e25;
+  --color-on-background: #231a11;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fffaf9;
+  --color-on-primary-fixed: #3b0a00;
+  --color-on-primary-fixed-variant: #842504;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #166d6f;
+  --color-on-secondary-fixed: #002021;
+  --color-on-secondary-fixed-variant: #004f51;
+  --color-on-surface: #231a11;
+  --color-on-surface-variant: #57423c;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #fffbfa;
+  --color-on-tertiary-fixed: #2f1500;
+  --color-on-tertiary-fixed-variant: #6e3900;
+  --color-outline: #8b716a;
+  --color-outline-variant: #dec0b8;
+  --color-primary: #a03818;
+  --color-primary-container: #c1502e;
+  --color-primary-fixed: #ffdbd1;
+  --color-primary-fixed-dim: #ffb5a0;
+  --color-secondary: #0e696b;
+  --color-secondary-container: #a1edee;
+  --color-secondary-fixed: #a4f0f1;
+  --color-secondary-fixed-dim: #88d3d5;
+  --color-surface: #fff8f5;
+  --color-surface-bright: #fff8f5;
+  --color-surface-container: #feeadc;
+  --color-surface-container-high: #f8e5d6;
+  --color-surface-container-highest: #f2dfd1;
+  --color-surface-container-low: #fff1e8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-dim: #e9d7c8;
+  --color-surface-tint: #a53c1b;
+  --color-surface-variant: #f2dfd1;
+  --color-tertiary: #8c4a00;
+  --color-tertiary-container: #b05f00;
+  --color-tertiary-fixed: #ffdcc3;
+  --color-tertiary-fixed-dim: #ffb77d;
+
+  /* Brand colors used by the shared navbar, footer and sidebar */
+  --color-brand: #0e696b;
+  --color-brand-hover: #0a5254;
+  --color-gold: #c9932e;
+  --color-gold-light: #e5b95c;
+  --color-sand: #faf6ef;
+  --color-ink: #1e242b;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-danger: #ba1a1a;
+  --color-success: #10b981;
+
+  --font-sans: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+  --font-body-md-medium: var(--font-sans);
+  --font-label-sm: var(--font-sans);
+  --font-label-md: var(--font-sans);
+  --font-code-sm: var(--font-sans);
+  --font-body-lg: var(--font-sans);
+  --font-headline-md: var(--font-sans);
+  --font-headline-lg-mobile: var(--font-sans);
+  --font-body-md: var(--font-sans);
+  --font-headline-xl: var(--font-sans);
+  --font-headline-lg: var(--font-sans);
+  --font-headline-sm: var(--font-sans);
+  --font-headline-xl-mobile: var(--font-sans);
+
+  --text-body-md-medium: 14px;
+  --text-body-md-medium--line-height: 20px;
+  --text-body-md-medium--letter-spacing: 0em;
+  --text-body-md-medium--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.04em;
+  --text-label-sm--font-weight: 700;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-md--font-weight: 600;
+  --text-code-sm: 12px;
+  --text-code-sm--line-height: 16px;
+  --text-code-sm--letter-spacing: 0.02em;
+  --text-code-sm--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-lg--font-weight: 400;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 700;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-md--font-weight: 400;
+  --text-headline-xl: 40px;
+  --text-headline-xl--line-height: 48px;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-xl--font-weight: 800;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.005em;
+  --text-headline-sm--font-weight: 600;
+  --text-headline-xl-mobile: 30px;
+  --text-headline-xl-mobile--line-height: 36px;
+  --text-headline-xl-mobile--letter-spacing: -0.02em;
+  --text-headline-xl-mobile--font-weight: 800;
+
+  --spacing-gutter-sm: 1rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-margin: 2rem;
+  --spacing-space-md: 1rem;
+  --spacing-margin-sm: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-space-lg: 1.5rem;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
