@@ -9,6 +9,8 @@ export interface Review {
   visitDate: string
   text: string
   status: ReviewStatus
+  /** Photo attached to the review, if any */
+  photoUrl?: string
 }
 
 export interface ReviewInput {

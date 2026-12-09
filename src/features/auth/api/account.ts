@@ -13,7 +13,11 @@ export async function requestPasswordReset(email: string): Promise<void> {
   await api.post('/auth/forgot-password', { email })
 }
 
+/** Token used by the mock flow only, so the demo never submits an empty token */
+export const DEMO_RESET_TOKEN = 'demo-reset-token'
+
 export async function resetPassword(request: ResetPasswordRequest): Promise<void> {
+  if (!request.token) throw new Error('Missing reset token')
   if (USE_MOCKS) return mockResponse(undefined)
   await api.post('/auth/reset-password', request)
 }

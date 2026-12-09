@@ -31,7 +31,7 @@ export function PersonalInfoTab({ profile }: { profile: Profile }) {
     mutation.mutate({ ...values, photo }, {
       onSuccess: () => {
         // The site is translated to English and Arabic only
-        if (values.language === 'ar' || values.language === 'en') void i18n.changeLanguage(values.language)
+        if (languageOptions.some((option) => option.value === values.language)) void i18n.changeLanguage(values.language)
       },
     })
 

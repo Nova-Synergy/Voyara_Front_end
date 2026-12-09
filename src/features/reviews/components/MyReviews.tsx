@@ -25,6 +25,7 @@ export function MyReviews({ onEdit, onDeleted }: { onEdit: (review: Review) => v
         <ul className="space-y-3">
           {query.data.map((review) => (
             <li key={review.id} className="flex items-center gap-2 rounded-lg bg-surface-container-low p-3">
+              {review.photoUrl && <img src={review.photoUrl} alt="" className="size-11 shrink-0 rounded-lg object-cover" />}
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2 text-sm">{review.destinationName}<Badge tone={tones[review.status]}>{t(`acc.review.status.${review.status}`)}</Badge></p>
                 <p className="flex items-center gap-1 text-xs text-on-surface-variant"><Icon name="star" className="text-[14px]! text-tertiary-container [font-variation-settings:'FILL'_1]" />{review.rating}.0 · {formatMonth(review.visitDate, i18n.language)}</p>

@@ -10,7 +10,7 @@ import { SubmitButton } from '@/components/ui/SubmitButton'
 import { cn } from '@/lib/cn'
 import { USE_MOCKS } from '@/lib/mock'
 import { paths } from '@/routes/paths'
-import { requestPasswordReset, resetPassword } from '../api/account'
+import { DEMO_RESET_TOKEN, requestPasswordReset, resetPassword } from '../api/account'
 import { emailField, newPasswordField } from '../schemas'
 import { TextField } from './fields'
 
@@ -58,9 +58,11 @@ export function NewPasswordForm({ token }: { token: string }) {
   const { t } = useTranslation()
   const { register, handleSubmit, control, formState: { errors } } = useForm<z.infer<typeof resetSchema>>({ resolver: zodResolver(resetSchema), defaultValues: { password: '', confirmPassword: '' } })
   const password = useWatch({ control, name: 'password' })
-  const mutation = useMutation({ mutationFn: (value: string) => resetPassword({ token, newPassword: value }) })
+  // Only the mock flow may fall back to a demo token; the real API always needs the emailed one
+  const resetToken = token || (USE_MOCKS ? DEMO_RESET_TOKEN : '')
+  const mutation = useMutation({ mutationFn: (value: string) => resetPassword({ token: resetToken, newPassword: value }) })
 
-  if (!token && !USE_MOCKS) return <p role="alert" className="text-sm text-danger">{t('acc.reset.missingToken')}</p>
+  if (!resetToken) return <p role="alert" className="text-sm text-danger">{t('acc.reset.missingToken')}</p>
 
   if (mutation.isSuccess)
     return (

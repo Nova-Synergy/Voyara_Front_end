@@ -2,8 +2,9 @@ import { api } from '@/api/client'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import type { Review, ReviewInput, ReviewTarget } from '../types'
 
+// Mock places have no photo; the page shows no thumbnail when imageUrl is null
 const targets: Record<string, ReviewTarget> = {
-  karnak: { id: 'karnak', name: 'Karnak Temple Complex', city: 'Luxor', imageUrl: 'https://lh3.googleusercontent.com/aida/ALJJyrBvWrKYs3o0dGg3tcgx52bYSZkMUL60mwrTLzyUirraqA7ChCzkO1IAQrOVOT-jtFlcc87TVHnEt-MnQhNv6m4AAnjBKHW2EhOQ5eQuEdymnAK7GYCuOzF943OGgLtFqIvjbX9-Mc1MH13D_iSnWlCDrKqJLfGoI95MMHABqH1AeL6xj7E4Slr_boDIj2VsinBYaLD_eiolef7_sevuwtzTjTAm-ZHPTC-bxMfVXGrqnY4sN7A' },
+  karnak: { id: 'karnak', name: 'Karnak Temple Complex', city: 'Luxor', imageUrl: null },
   'valley-of-the-kings': { id: 'valley-of-the-kings', name: 'Valley of the Kings', city: 'Luxor', imageUrl: null },
   citadel: { id: 'citadel', name: 'Citadel of Saladin', city: 'Cairo', imageUrl: null },
 }
@@ -14,6 +15,11 @@ let sample: Review[] = [
   { id: '2', destinationId: 'valley-of-the-kings', destinationName: 'Valley of the Kings', rating: 5, visitDate: '2024-11-05', status: 'pending', text: 'Go early and bring water.' },
   { id: '3', destinationId: 'citadel', destinationName: 'Citadel of Saladin', rating: 4, visitDate: '2024-08-21', status: 'rejected', text: 'Great views over Cairo.' },
 ]
+
+/** Mock photos are temporary blob URLs, so free them when the review changes or is deleted */
+const releasePhoto = (url?: string) => {
+  if (url?.startsWith('blob:')) URL.revokeObjectURL(url)
+}
 
 export async function getReviewTarget(id: string): Promise<ReviewTarget> {
   if (USE_MOCKS) return mockResponse(targets[id] ?? fallback(id))
@@ -27,8 +33,14 @@ export async function getMyReviews(): Promise<Review[]> {
 
 export async function saveReview({ id, photo, ...input }: ReviewInput): Promise<void> {
   if (USE_MOCKS) {
-    // A new or edited review goes back to moderation
-    const review: Review = { ...input, id: id ?? crypto.randomUUID(), status: 'pending', destinationName: (targets[input.destinationId] ?? fallback(input.destinationId)).name }
+    // A new or edited review goes back to moderation. Like the real API, a new photo replaces the old one.
+    const previous = id ? sample.find((item) => item.id === id) : undefined
+    let photoUrl = previous?.photoUrl
+    if (photo) {
+      releasePhoto(photoUrl)
+      photoUrl = URL.createObjectURL(photo)
+    }
+    const review: Review = { ...input, id: id ?? crypto.randomUUID(), status: 'pending', destinationName: (targets[input.destinationId] ?? fallback(input.destinationId)).name, photoUrl }
     sample = id ? sample.map((item) => (item.id === id ? review : item)) : [review, ...sample]
     return mockResponse(undefined)
   }
@@ -41,6 +53,7 @@ export async function saveReview({ id, photo, ...input }: ReviewInput): Promise<
 
 export async function deleteReview(id: string): Promise<void> {
   if (USE_MOCKS) {
+    releasePhoto(sample.find((item) => item.id === id)?.photoUrl)
     sample = sample.filter((item) => item.id !== id)
     return mockResponse(undefined, 200)
   }

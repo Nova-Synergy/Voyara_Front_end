@@ -6,10 +6,8 @@ export function countryOptions(language: string) {
   return countryCodes.map((code) => ({ value: code, label: names.of(code) ?? code }))
 }
 
+/** Only languages that have translations in src/i18n. Add a language here after adding its locale files. */
 export const languageOptions = [
   { value: 'en', label: 'English' },
   { value: 'ar', label: 'العربية' },
-  { value: 'fr', label: 'Français' },
-  { value: 'de', label: 'Deutsch' },
-  { value: 'es', label: 'Español' },
 ]

@@ -140,6 +140,7 @@
     },
     "profile": {
       "verified": "Verified Traveler",
+      "tabsLabel": "Profile sections",
       "memberId": "Member ID",
       "viewPass": "View Pass",
       "tabs": {
@@ -186,6 +187,7 @@
       "drop": "Drag & drop or browse image",
       "limits": "JPG or PNG up to 5MB",
       "removePhoto": "Remove photo",
+      "currentPhoto": "Current photo. Choose a new one to replace it.",
       "cancel": "Cancel",
       "submit": "Submit Review",
       "update": "Update Review",

@@ -1,9 +1,18 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 import type { FavoritePlace } from '../types'
+
+/** Shows the photo, or an icon when there is none or it fails to load */
+function PlaceImage({ src, name }: { src: string | null; name: string }) {
+  const [failed, setFailed] = useState(false)
+  if (!src || failed)
+    return <div role="img" aria-label={name} className="flex size-full items-center justify-center bg-sand text-brand/40"><Icon name="account_balance" className="text-[56px]!" /></div>
+  return <img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
+}
 
 export function FavoriteCard({ place, onRemove, isRemoving }: { place: FavoritePlace; onRemove: () => void; isRemoving: boolean }) {
   const { t } = useTranslation()
@@ -12,7 +21,7 @@ export function FavoriteCard({ place, onRemove, isRemoving }: { place: FavoriteP
     <li className={cn('relative overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
       <Link to={to} className="block">
         <div className="h-48 bg-surface-container">
-          <img src={place.imageUrl} alt={place.name} loading="lazy" className="size-full object-cover" />
+          <PlaceImage src={place.imageUrl} name={place.name} />
         </div>
         <div className="space-y-2 p-4">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant"><Icon name="location_on" className="text-[14px]! text-brand" />{place.location}</p>

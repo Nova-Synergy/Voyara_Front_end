@@ -8,3 +8,10 @@ export function formatRelative(iso: string, language: string, now = Date.now()) 
 
 export const formatMonth = (iso: string, language: string) =>
   new Intl.DateTimeFormat(language, { month: 'short', year: 'numeric' }).format(new Date(iso))
+
+/** yyyy-mm-dd in the user's local time zone, built by hand so it never depends on browser locale data */
+export function toIsoDate(date = new Date()) {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}

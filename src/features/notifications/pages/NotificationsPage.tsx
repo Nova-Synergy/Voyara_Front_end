@@ -18,7 +18,7 @@ type Filter = keyof typeof filters
 export function NotificationsPage() {
   const { t } = useTranslation()
   const [filter, setFilter] = useState<Filter>('all')
-  const { query, readAll, read, dismiss } = useNotifications()
+  const { query, readAll, read, dismiss, isBusy } = useNotifications()
   const items = query.data ?? []
   const visible = items.filter(filters[filter])
 
@@ -48,7 +48,7 @@ export function NotificationsPage() {
       {(readAll.isError || read.isError || dismiss.isError) && <p role="alert" className="text-sm text-danger">{t('common.error')}</p>}
       {query.isPending ? <LoadingState /> : query.isError ? <ErrorState onRetry={() => void query.refetch()} /> : visible.length === 0 ? <EmptyState /> : (
         <ul className="space-y-2">
-          {visible.map((item) => <NotificationItem key={item.id} item={item} onRead={() => read.mutate(item.id)} onDismiss={() => dismiss.mutate(item.id)} />)}
+          {visible.map((item) => <NotificationItem key={item.id} item={item} isBusy={isBusy(item.id)} onRead={() => read.mutate(item.id)} onDismiss={() => dismiss.mutate(item.id)} />)}
         </ul>
       )}
     </div>

@@ -7,23 +7,25 @@ import { getErrorMessage } from '@/api/errors'
 import { Icon } from '@/components/ui/Icon'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { cn } from '@/lib/cn'
+import { toIsoDate } from '@/lib/date'
 import { imageError } from '@/lib/files'
 import { useSaveReview } from '../hooks/useReviews'
 import type { Review } from '../types'
 
 const MAX_WORDS = 200
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length
-// Local date in yyyy-mm-dd
-const today = new Date().toLocaleDateString('en-CA')
+// Used for the date input's max attribute; validation below re-reads the date when the form is submitted
+const today = toIsoDate()
 
 const schema = z.object({
   rating: z.number().min(1, 'acc.errors.rating').max(5),
-  visitDate: z.string().min(1, 'acc.errors.required').refine((date) => date <= today, 'acc.errors.futureDate'),
+  visitDate: z.string().min(1, 'acc.errors.required').refine((date) => date <= toIsoDate(), 'acc.errors.futureDate'),
   text: z.string().trim().min(1, 'acc.errors.required').refine((text) => countWords(text) <= MAX_WORDS, 'acc.errors.words'),
 })
 type FormValues = z.infer<typeof schema>
 
 interface Props {
+  /** The destination from the page address. A review being edited must belong to it. */
   destinationId: string
   /** The review being edited, if any */
   review?: Review
@@ -53,7 +55,11 @@ export function ReviewForm({ destinationId, review, onDone, onCancel }: Props) {
 
   return (
     <form noValidate className="space-y-5"
-      onSubmit={handleSubmit((values) => mutation.mutate({ ...values, id: review?.id, destinationId: review?.destinationId ?? destinationId, photo }, { onSuccess: onDone }))}>
+      onSubmit={handleSubmit((values) => {
+        // Never save an edit against a different destination than the page's
+        if (review && review.destinationId !== destinationId) return
+        mutation.mutate({ ...values, id: review?.id, destinationId, photo }, { onSuccess: onDone })
+      })}>
       <Controller control={control} name="rating" render={({ field }) => (
         <fieldset>
           <legend className="text-xs font-semibold">{t('acc.review.rating')}</legend>
@@ -90,6 +96,9 @@ export function ReviewForm({ destinationId, review, onDone, onCancel }: Props) {
           <span className="text-[11px] font-bold text-on-surface-variant">{t('acc.review.limits')}</span>
           <input type="file" accept="image/jpeg,image/png" className="sr-only" onChange={(event) => { choosePhoto(event.target.files?.[0]); event.target.value = '' }} />
         </label>
+        {review?.photoUrl && !photo && (
+          <p className="mt-2 flex items-center gap-2 text-xs"><img src={review.photoUrl} alt="" className="size-10 rounded object-cover" />{t('acc.review.currentPhoto')}</p>
+        )}
         {photo && (
           <p className="mt-2 flex items-center gap-2 text-xs"><Icon name="check_circle" className="text-[16px]! text-brand" /><span className="truncate">{photo.name}</span>
             <button type="button" aria-label={t('acc.review.removePhoto')} onClick={() => setPhoto(undefined)} className="flex"><Icon name="close" className="text-[16px]!" /></button>

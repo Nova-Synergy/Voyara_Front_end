@@ -12,8 +12,12 @@ function downloadLog(visits: Visit[]) {
   const quote = (text: string) => `"${text.replaceAll('"', '""')}"`
   const rows = ['Place,Location,Visited', ...visits.map((v) => [v.name, v.location, v.visitedAt].map(quote).join(','))]
   const url = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv' }))
-  Object.assign(document.createElement('a'), { href: url, download: 'activity-log.csv' }).click()
-  URL.revokeObjectURL(url)
+  const link = Object.assign(document.createElement('a'), { href: url, download: 'activity-log.csv' })
+  document.body.append(link)
+  link.click()
+  link.remove()
+  // Revoke later so the browser has time to start the download
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
 export function ActivityTab() {
