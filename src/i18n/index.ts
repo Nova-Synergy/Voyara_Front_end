@@ -1,5 +1,7 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import accountAr from './locales/account.ar.json'
+import accountEn from './locales/account.en.json'
 import ar from './locales/ar.json'
 import en from './locales/en.json'
 
@@ -16,7 +18,7 @@ i18n.on('languageChanged', (language) => {
 })
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: en }, ar: { translation: ar } },
+  resources: { en: { translation: { ...en, ...accountEn } }, ar: { translation: { ...ar, ...accountAr } } },
   lng: localStorage.getItem(LANGUAGE_KEY) ?? 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
