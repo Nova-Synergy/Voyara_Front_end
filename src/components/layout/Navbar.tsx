@@ -43,7 +43,7 @@ export function Navbar() {
           <span className="text-xl font-extrabold tracking-[0.12em]">{APP_NAME}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {mainNav.map((item) =>
             item.to === paths.guides ? (
               <Dropdown key={item.to} className={cn(linkBase, linkState(pathname.startsWith(paths.guides)))} trigger={t(item.key)}>
@@ -94,14 +94,14 @@ export function Navbar() {
               <Link to={paths.signIn} className="whitespace-nowrap text-sm font-semibold text-brand">{t('nav.login')}</Link>
             )}
           </div>
-          <button type="button" aria-label={t('nav.menu')} aria-expanded={isMenuOpen} onClick={() => setMenuOpenedAt(isMenuOpen ? null : key)} className={cn(iconButtonClass, 'lg:hidden')}>
+          <button type="button" aria-label={t('nav.menu')} aria-expanded={isMenuOpen} onClick={() => setMenuOpenedAt(isMenuOpen ? null : key)} className={cn(iconButtonClass, 'xl:hidden')}>
             <Icon name="menu" />
           </button>
         </div>
       </div>
 
       {isMenuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-border bg-white p-3 lg:hidden">
+        <nav className="flex flex-col gap-1 border-t border-border bg-white p-3 xl:hidden">
           {mainNav.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass}>{t(item.key)}</NavLink>
           ))}
