@@ -4,7 +4,7 @@ import type { StopKind } from '../types'
 import { kindIcon } from '../utils'
 
 /** Shows the photo, or an icon when there is none or it fails to load */
-export function StopImage({ src, name, kind }: { src: string | null; name: string; kind: StopKind }) {
+export function StopImage({ src, name, kind = 'temple' }: { src: string | null; name: string; kind?: StopKind }) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {
     return (

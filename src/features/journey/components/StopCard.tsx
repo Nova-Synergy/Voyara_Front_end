@@ -16,11 +16,14 @@ function StopImage({ src, name }: { src: string | null; name: string }) {
 interface Props {
   stop: JourneyStop
   index: number
-  onRemove: () => void
-  isRemoving: boolean
+  onRemove?: () => void
+  isRemoving?: boolean
+  journeyId?: string
+  dayId?: string
+  count?: number
 }
 
-export function StopCard({ stop, index, onRemove, isRemoving }: Props) {
+export function StopCard({ stop, index, onRemove, isRemoving = false }: Props) {
   const { t, i18n } = useTranslation()
   return (
     <li className={cn('flex items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>

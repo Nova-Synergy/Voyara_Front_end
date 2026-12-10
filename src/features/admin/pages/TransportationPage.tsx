@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Dialog, FilterBar, IconButton, PageHeader, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, Tabs, tdClass, thClass } from '@/components/admin/AdminUi'
+import {
+  Badge, Button, Dialog, FilterBar, Icon, IconButton, PageHeader, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, Tabs, tdClass, thClass,
+} from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { downloadCsv } from '@/lib/download'
 import { formatNumber } from '@/lib/format'
@@ -40,7 +39,7 @@ export function TransportationPage() {
   const open = (target: TransitEntry | 'new') => { setError(undefined); setEditing(target) }
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminTransport.eyebrow')}
         title={t('adminTransport.title')}

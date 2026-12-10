@@ -17,6 +17,26 @@ export interface JourneyStop {
   note: string
   /** The guide assigned to this stop, if any */
   guide: JourneyGuide | null
+  startTime?: string
+  endTime?: string
+  kind?: StopKind
+  chips?: JourneyChip[]
+  transfer?: Transfer | null
+}
+
+export type Stop = JourneyStop
+
+export type StopKind = 'temple' | 'museum' | 'market' | 'nature' | 'dining' | 'transport'
+
+export interface JourneyChip {
+  label: string
+}
+
+export interface Transfer {
+  mode: 'car' | 'walk' | 'boat'
+  minutes: number
+  distanceKm: number
+  note?: string
 }
 
 export interface JourneyDay {
@@ -32,10 +52,14 @@ export interface JourneyDay {
   startTime: string
   /** Estimated spending in EGP */
   budget: number
+  date: string
+  title: string
+  weather?: string
 }
 
 export interface Journey {
   id: string
   title: string
   days: JourneyDay[]
+  travelers: number
 }

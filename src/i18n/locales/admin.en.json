@@ -1,0 +1,426 @@
+{
+  "adminUi": {
+    "exportCsv": "Export CSV",
+    "close": "Close",
+    "selectAll": "Select all",
+    "status": "Status",
+    "actions": "Actions",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "showing": "Showing {{from}} to {{to}} of {{total}} entries",
+    "previous": "Previous",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "next": "Next"
+  },
+  "adminReviews": {
+    "eyebrow": "Content moderation",
+    "title": "Review moderation",
+    "subtitle": "Audit traveler reviews before they appear on destination pages.",
+    "search": "Search reviews",
+    "minRating": "Minimum rating",
+    "anyRating": "Any rating",
+    "ratingAtLeast": "{{n}} stars & up",
+    "col": {
+      "rating": "Rating",
+      "review": "Review",
+      "author": "Author",
+      "destination": "Destination",
+      "date": "Date",
+      "userId": "User ID"
+    },
+    "viewFull": "View full review",
+    "content": "Content",
+    "auditRecord": "Audit record",
+    "auditNote": "Moderation note",
+    "reject": "Reject",
+    "approvePublish": "Approve & publish",
+    "deleteTitle": "Delete review",
+    "deleteMessage": "This review will be permanently removed and cannot be undone.",
+    "done": {
+      "approve": "Review approved",
+      "reject": "Review rejected",
+      "hide": "Review hidden",
+      "restore": "Review restored",
+      "delete": "Review deleted"
+    },
+    "approveSelected": "Approve {{count}} selected reviews",
+    "autoClassify": "Auto-classify pending",
+    "classified": "{{count}} reviews classified",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "reported": "Reported",
+      "hidden": "Hidden"
+    },
+    "action": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "hide": "Hide",
+      "restore": "Restore"
+    }
+  },
+  "adminPlaces": {
+    "eyebrow": "Place requests",
+    "title": "Review place requests",
+    "subtitle": "Review traveler-submitted places and approve, reject, or request revisions.",
+    "pendingCount": "{{count}} pending",
+    "search": "Search requests",
+    "status": {
+      "pending": "Pending",
+      "needsRevision": "Needs revision",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "tab": {
+      "all": "All",
+      "pending": "Pending",
+      "needsRevision": "Needs revision",
+      "approved": "Approved"
+    },
+    "highPriority": "High priority",
+    "governorate": "Governorate",
+    "assets": "{{count}} photos",
+    "warning": {
+      "missingGeo": "Missing coordinates"
+    },
+    "requestRevision": "Request revision",
+    "reject": "Reject",
+    "approveIndex": "Approve & index",
+    "confirmNotify": "Confirm & notify",
+    "category": "Category",
+    "summary": "Summary",
+    "practicalNotes": "Practical notes",
+    "reasonLabel": "Reason",
+    "messageLabel": "Message to contributor",
+    "reason": {
+      "duplicate": "Duplicate",
+      "inaccurate": "Inaccurate details",
+      "lowQuality": "Low quality",
+      "outOfScope": "Out of scope",
+      "missingInfo": "Missing information"
+    },
+    "messageRequired": "A message is required when rejecting or requesting a revision.",
+    "coordinates": "Coordinates",
+    "submittedBy": "Submitted by",
+    "submittedOn": "Submitted on"
+  },
+  "adminReports": {
+    "eyebrow": "Safety & trust",
+    "title": "Reports queue",
+    "subtitle": "Review reported content, act on it, and keep the platform safe.",
+    "redacted": "Reporter details are redacted",
+    "resolveSelected": "Resolve {{count}} selected reports",
+    "search": "Search reports",
+    "type": "Violation type",
+    "allTypes": "All types",
+    "allStatuses": "All statuses",
+    "reset": "Reset filters",
+    "col": {
+      "target": "Target",
+      "violation": "Violation",
+      "reason": "Reason",
+      "reported": "Reported",
+      "actions": "Actions"
+    },
+    "reporter": "Reporter",
+    "confidential": "Confidential",
+    "violation": {
+      "inaccurateLogistics": "Inaccurate logistics",
+      "guidelineBreach": "Guideline breach",
+      "spam": "Spam",
+      "offensive": "Offensive content"
+    },
+    "status": {
+      "pending": "Pending",
+      "actionTaken": "Action taken",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "action": {
+      "dismiss": "Dismiss",
+      "hide": "Hide content",
+      "warn": "Warn contributor",
+      "suspend": "Suspend account",
+      "resolve": "Resolve"
+    },
+    "confirm": {
+      "dismiss": {
+        "title": "Dismiss report?",
+        "message": "The report will be dismissed without further action."
+      },
+      "hide": {
+        "title": "Hide content?",
+        "message": "The reported content will be hidden from public view."
+      },
+      "warn": {
+        "title": "Warn contributor?",
+        "message": "A warning will be sent to the contributor."
+      },
+      "suspend": {
+        "title": "Suspend account?",
+        "message": "The account will be suspended pending review."
+      },
+      "resolve": {
+        "title": "Resolve report?",
+        "message": "The report will be marked as resolved."
+      }
+    },
+    "stat": {
+      "pending": "Pending",
+      "actionTaken": "Action taken",
+      "logistics": "Logistics disputes",
+      "resolved": "Resolved",
+      "today": "{{count}} today",
+      "past48": "Past 48 hours",
+      "transit": "Transit-related",
+      "sla": "SLA {{value}}%"
+    },
+    "policyTitle": "Handling policy",
+    "policyBody": "Reports are reviewed by the operations team. Destructive actions require confirmation and are logged for audit."
+  },
+  "adminTransport": {
+    "eyebrow": "Transit & mobility",
+    "title": "Transportation registry",
+    "subtitle": "Manage public and regulated transport lines, tariffs, zones, and schedules.",
+    "new": "Add transit line",
+    "export": "Export CSV",
+    "registry": "Transport registry",
+    "entries": "{{count}} entries",
+    "col": {
+      "system": "System",
+      "zone": "Zone",
+      "tariff": "Tariff",
+      "schedule": "Schedule"
+    },
+    "edit": "Edit",
+    "configure": "Configure transit entry",
+    "form": {
+      "city": "City",
+      "type": "Type",
+      "name": "Name",
+      "zoneDetail": "Zone / area",
+      "description": "Description",
+      "cost": "Pricing",
+      "min": "Min fare",
+      "max": "Max fare",
+      "unit": "Unit",
+      "hours": "Operating hours",
+      "nodes": "Stops / nodes",
+      "notes": "Notes",
+      "active": "Active",
+      "activeHint": "Shown to travelers when enabled",
+      "addNode": "Add stop",
+      "save": "Save",
+      "node": "Stop {{n}}"
+    },
+    "nodesCount": "{{count}} stops",
+    "allCities": "All cities",
+    "allTypes": "All types",
+    "statusFilter": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "search": "Search registry",
+    "stat": {
+      "active": "Active lines",
+      "coverage": "Cities covered",
+      "tariff": "Tariff coverage",
+      "nodes": "Stops & nodes",
+      "registered": "{{count}} registered entries",
+      "governorates": "Across governorates",
+      "regulated": "Officially regulated tariffs",
+      "docks": "Docks and stations"
+    },
+    "city": {
+      "cairo": "Cairo",
+      "alexandria": "Alexandria",
+      "luxor": "Luxor",
+      "aswan": "Aswan",
+      "redSea": "Red Sea & Sinai"
+    },
+    "type": {
+      "metro": "Metro",
+      "bus": "Bus",
+      "taxi": "Taxi",
+      "rideHail": "Ride-hailing",
+      "boat": "Boat / felucca",
+      "private": "Private transfer",
+      "tram": "Tram"
+    },
+    "maxRateError": "Maximum fare must be greater than or equal to the minimum fare"
+  },
+  "adminAi": {
+    "eyebrow": "AI operations",
+    "title": "AI management",
+    "subtitle": "Monitor conversations and errors, and tune the assistant configuration.",
+    "operational": "Operational",
+    "ping": "Ping {{ms}} ms",
+    "flush": "Flush cache",
+    "flushed": "Cache flushed",
+    "kpi": {
+      "conversations": "Conversations",
+      "response": "Avg response",
+      "errorRate": "Error rate",
+      "activeUsers": "Active users today",
+      "conversationsHint": "{{value}}% change",
+      "responseHint": "±{{ms}} ms",
+      "errorHint": "SLA {{value}}%",
+      "concurrent": "{{count}} concurrent sessions"
+    },
+    "tab": {
+      "conversations": "Conversations",
+      "errors": "Errors",
+      "config": "Configuration"
+    },
+    "conversations": {
+      "title": "Conversations",
+      "subtitle": "Recent AI assistant sessions across traveler channels.",
+      "flaggedOnly": "Flagged only",
+      "yes": "Flagged — {{reason}}",
+      "no": "Not flagged",
+      "view": "View",
+      "col": {
+        "session": "Session",
+        "started": "Started",
+        "messages": "Messages",
+        "intent": "Intent",
+        "flagged": "Flagged"
+      }
+    },
+    "errors": {
+      "title": "Errors",
+      "subtitle": "Unresolved AI errors and rate-limit events by node.",
+      "open": "{{count}} open",
+      "col": {
+        "time": "Time",
+        "error": "Error",
+        "node": "Node",
+        "severity": "Severity",
+        "status": "Status"
+      },
+      "severity": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "resolved": "Resolved",
+      "investigating": "Investigating"
+    },
+    "config": {
+      "title": "Assistant configuration",
+      "subtitle": "Change generation limits, rate limits, safety switches, and data retention.",
+      "maxMessages": "Max messages per session",
+      "maxMessagesHint": "Hard cap per conversation session.",
+      "rateLimit": "Rate limit per IP",
+      "rateLimitHint": "Requests per minute per IP address.",
+      "range": "Value must be between {{min}} and {{max}}",
+      "switches": "Safety switches",
+      "fairPriceVision": "Fair Price vision",
+      "fairPriceVisionHint": "Enable souvenir price validation with vision.",
+      "emergencyAutoEscalation": "Emergency auto-escalation",
+      "emergencyAutoEscalationHint": "Escalate safety-critical queries to staff.",
+      "multilingualFallback": "Multilingual fallback",
+      "multilingualFallbackHint": "Fall back to supported languages when unsure.",
+      "retention": "Data retention (days)",
+      "retention30": "30 days",
+      "retention60": "60 days",
+      "retention90": "90 days",
+      "apply": "Apply",
+      "saved": "Configuration saved"
+    },
+    "inspector": {
+      "title": "Conversation {{id}} · {{user}}",
+      "readOnly": "Read-only",
+      "prompt": "Prompt",
+      "response": "Response",
+      "latency": "Latency",
+      "tokens": "Tokens",
+      "safety": "Safety",
+      "node": "Node: {{node}}",
+      "export": "Export JSON"
+    }
+  },
+  "adminCulture": {
+    "eyebrow": "Cultural guidance",
+    "title": "Culture rules",
+    "subtitle": "Manage cultural rules and travel advisories for destinations across Egypt.",
+    "new": "Add rule",
+    "editTitle": "Edit rule",
+    "activeDecrees": "{{count}} active decrees",
+    "search": "Search rules",
+    "col": {
+      "rule": "Rule",
+      "category": "Category",
+      "scope": "Scope",
+      "reviewed": "Last reviewed",
+      "authority": "Authority"
+    },
+    "showing": "Showing {{count}} of {{total}} rules",
+    "stat": {
+      "total": "Total rules",
+      "country": "Country-wide",
+      "local": "City / site-specific",
+      "pending": "Draft rules",
+      "countryHint": "Applies Egypt-wide",
+      "localHint": "City or site scoped",
+      "pendingHint": "Awaiting review"
+    },
+    "form": {
+      "title": "Title",
+      "reference": "Reference ID",
+      "lastReviewed": "Last reviewed",
+      "category": "Category",
+      "scope": "Scope",
+      "scopeTarget": "Scope target",
+      "fullText": "Full text",
+      "authority": "Authority",
+      "source": "Source",
+      "summary": "Traveler summary",
+      "summaryHint": "Short plain-language version shown to travelers.",
+      "publishing": "Publish rule",
+      "live": "Live",
+      "notLive": "Draft or archived",
+      "save": "Save"
+    },
+    "allCategories": "All categories",
+    "allScopes": "All scopes",
+    "allStatuses": "All statuses",
+    "category": {
+      "photography": "Photography",
+      "dressCode": "Dress code",
+      "religious": "Religious",
+      "legal": "Legal",
+      "behavioral": "Behavioral"
+    },
+    "scopeOption": {
+      "country": "Country",
+      "city": "City",
+      "specific": "Specific site"
+    },
+    "status": {
+      "active": "Active",
+      "draft": "Draft",
+      "archived": "Archived"
+    },
+    "edit": "Edit",
+    "markReviewed": "Mark reviewed",
+    "archive": "Archive",
+    "restore": "Restore",
+    "note": {
+      "verification": {
+        "title": "Verification",
+        "body": "Rule status changes are logged and visible to the content team."
+      },
+      "sync": {
+        "title": "Sync",
+        "body": "Published rules are pushed to the live site within one hour."
+      },
+      "hotline": {
+        "title": "Hotline",
+        "body": "Tourists can call the tourism police at 126 for urgent assistance."
+      }
+    }
+  }
+}

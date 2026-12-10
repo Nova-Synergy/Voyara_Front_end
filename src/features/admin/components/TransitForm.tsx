@@ -2,10 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useFieldArray, useForm, Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Input } from '@/components/ui/Input'
-import { SelectField, TextareaField, Toggle } from '@/components/admin/AdminUi'
+import { Button, Icon, Input, SelectField, TextareaField, Toggle } from '@/components/admin/AdminUi'
 import { TRANSIT_CITIES, TRANSIT_TYPES, type TransitEntry, type TransitInput } from '../api/transportation'
 
 const schema = z

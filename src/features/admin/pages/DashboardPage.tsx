@@ -118,7 +118,7 @@ function exportReport() {
 
 export function DashboardPage() {
   useEffect(() => {
-    document.title = 'Admin Overview — AMUN'
+    document.title = 'Admin Overview — VOYARA'
   }, [])
 
   return (

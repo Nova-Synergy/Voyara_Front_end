@@ -23,7 +23,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           <Link to={paths.adminDashboard} className="group flex items-center gap-3 focus:outline-none" onClick={onClose}>
             <Logo framed className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
             <div className="flex flex-col">
-              <span className="text-lg font-extrabold leading-none tracking-[0.14em] text-white">AMUN</span>
+              <span className="text-lg font-extrabold leading-none tracking-[0.14em] text-white">VOYARA</span>
               <span className="mt-1 text-[10px] font-semibold uppercase leading-none tracking-widest text-[#e5b95c]">Admin Console</span>
             </div>
           </Link>

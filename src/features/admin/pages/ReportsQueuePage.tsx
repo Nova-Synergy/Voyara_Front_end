@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { ConfirmDialog, FilterBar, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass } from '@/components/admin/AdminUi'
+import {
+  Badge, Button, ConfirmDialog, FilterBar, Icon, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass,
+} from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { formatDate } from '@/lib/format'
 import type { ReportAction, ReportStatus, ReportTarget, ReportViolation } from '../api/reports'
@@ -50,7 +49,7 @@ export function ReportsQueuePage() {
   const s = summary.data
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminReports.eyebrow')}
         title={t('adminReports.title')}

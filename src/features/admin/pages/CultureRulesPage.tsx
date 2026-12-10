@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Dialog, FilterBar, IconButton, PageHeader, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass } from '@/components/admin/AdminUi'
+import {
+  Badge, Button, Dialog, FilterBar, Icon, IconButton, PageHeader, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass,
+} from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { formatDate } from '@/lib/format'
 import { RULE_CATEGORIES, RULE_SCOPES, RULE_STATUSES, type CultureRule, type RuleCategory, type RuleScope, type RuleStatus } from '../api/cultureRules'
@@ -38,7 +37,7 @@ export function CultureRulesPage() {
   const reset = () => { setSearch(''); setCategory(''); setScope(''); setFilterStatus('') }
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminCulture.eyebrow')}
         title={t('adminCulture.title')}

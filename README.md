@@ -76,7 +76,7 @@ src/
   - The currently expected endpoint is `POST /api/auth/login`.
   - The expected response format is `{ token }`.
 - **Pagination response structure** in `types/common.ts`.
-- **Product branding:** Verify the product name in `src/lib/brand.ts` and `index.html`. The current design still uses the name `AMUN`.
+- **Product branding:** Verify the product name in `src/lib/brand.ts` and `index.html`. The current design still uses the name `VOYARA`.
 
 ## Design Guidelines
 

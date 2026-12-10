@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
 import {
-  ConfirmDialog, Dialog, FilterBar, IconButton, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StarRating, TableCard, Tabs, TextareaField, tdClass, thClass,
+  Badge, Button, ConfirmDialog, Dialog, FilterBar, Icon, IconButton, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StarRating, TableCard, Tabs, TextareaField, tdClass, thClass,
 } from '@/components/admin/AdminUi'
 import { downloadCsv } from '@/lib/download'
 import { formatDate } from '@/lib/format'
@@ -66,7 +63,7 @@ export function ReviewModerationPage() {
     downloadCsv(`reviews-${status}.csv`, rows.map((r) => ({ id: r.id, rating: r.rating, author: r.authorHandle, destination: r.destination, date: r.createdAt, status: r.status, review: r.body })))
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminReviews.eyebrow')}
         title={t('adminReviews.title')}
@@ -86,7 +83,7 @@ export function ReviewModerationPage() {
               <Icon name="auto_fix_high" className="me-1 align-middle text-[18px]!" />
               {t('adminReviews.autoClassify')}
             </Button>
-            <IconButton icon="download" label={t('adminUi.exportCsv')} onClick={exportCsv} className="border border-border bg-white" />
+            <IconButton icon="download" label={t('adminUi.exportCsv')} onClick={exportCsv} />
           </>
         }
       />
