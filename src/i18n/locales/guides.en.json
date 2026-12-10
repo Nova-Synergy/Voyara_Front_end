@@ -1,0 +1,300 @@
+{
+  "guides": {
+    "hero": {
+      "badge": "Verified Local Specialists",
+      "title": "Connect with Certified Egyptian Guides",
+      "subtitle": "Book vetted Egyptologists, licensed multilingual translators, desert drivers, and private cultural hosts for authentic, scam-free journeys.",
+      "licensed": "Ministry of Tourism Licensed Guides",
+      "stats": {
+        "vetted": "ID & Permit Vetted",
+        "rating": "Avg Guide Rating",
+        "markup": "Tourist Price Markups"
+      }
+    },
+    "categories": {
+      "all": "All Specialists",
+      "guide": "Guides & Historians",
+      "translator": "Translators",
+      "driver": "Licensed Drivers",
+      "photographer": "Photographers",
+      "assistant": "Local Assistants"
+    },
+    "cities": {
+      "luxor": "Luxor & Thebes",
+      "cairo": "Cairo & Giza",
+      "aswan": "Aswan & Nubia",
+      "alexandria": "Alexandria",
+      "red-sea": "Red Sea & Sinai"
+    },
+    "filters": {
+      "label": "Guide filters",
+      "category": "Specialist category",
+      "destination": "Destination",
+      "allEgypt": "All Egypt",
+      "language": "Language Spoken",
+      "anyLanguage": "Any Language",
+      "price": "Rate / Session",
+      "prices": {
+        "all": "Any Price",
+        "budget": "Under 800 EGP",
+        "standard": "800 – 1,500 EGP",
+        "premium": "1,500+ EGP"
+      },
+      "rating": "Minimum Rating",
+      "ratings": {
+        "all": "Any Rating",
+        "4_8": "4.8+ Stars (Super Guide)",
+        "4_5": "4.5+ Stars",
+        "top": "Top Reviewed (50+)"
+      },
+      "reset": "Reset filters"
+    },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "rating": "Top rated",
+      "priceLow": "Price: low to high",
+      "priceHigh": "Price: high to low"
+    },
+    "results": {
+      "title": "Available Specialists in Egypt",
+      "emptyTitle": "No guides match your filters",
+      "emptyText": "Try another destination or language, or clear the filters to see everyone.",
+      "count_one": "{{count}} Certified",
+      "count_other": "{{count}} Certified"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "license": "Ministry Licensed #{{number}}",
+    "availableToday": "Available Today",
+    "session": "Session rate",
+    "price": "{{amount}} EGP",
+    "perHours": "/ {{hours}} hrs",
+    "viewProfile": "View Profile",
+    "breadcrumb": "Breadcrumb",
+    "notFound": "We couldn't find this guide.",
+    "verifiedGuide": "Verified Guide",
+    "verifiedBy": "Verified by {{name}}",
+    "stats": {
+      "rating": "Rating",
+      "response": "Response rate",
+      "experience": "Experience"
+    },
+    "responseRate": "{{rate}}% Response Rate",
+    "spoken": "Spoken Languages",
+    "levels": {
+      "native": "Native",
+      "fluent": "Fluent",
+      "conversational": "Conversational"
+    },
+    "pricing": "Pricing",
+    "priceFromSession": "From {{amount}} EGP / session",
+    "privateHours": "~{{hours}} hrs private tour",
+    "message": "Message",
+    "messageLocked": "Chat opens once the guide accepts your request.",
+    "requestExpert": "Request This Expert",
+    "viewRequest": "View Your Request",
+    "about": "About {{name}}",
+    "specialties": "Expertise & Specialties",
+    "reviews": "Recent Reviews",
+    "noReviews": "No reviews yet.",
+    "traveled": "Traveled {{date}}",
+    "availability": {
+      "title": "Upcoming Availability",
+      "text": "Pick a day to start your request.",
+      "available": "Available",
+      "partial": "Partly open",
+      "booked": "Fully Booked"
+    },
+    "protection": {
+      "title": "{{name}} Protection",
+      "text": "Every booking is backed by identity-verified Egyptian Ministry of Tourism credentials, secure in-app payment, and 24/7 in-country emergency support."
+    },
+    "request": {
+      "title": "Request this guide",
+      "signInText": "Sign in to send a request and chat with your guide.",
+      "signIn": "Sign in to continue",
+      "tourTitle": "What would you like to see?",
+      "tourPlaceholder": "e.g. Karnak Temple sunset walk",
+      "date": "Date",
+      "time": "Time of day",
+      "slots": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "groupSize": "Group size",
+      "note": "Message to the guide (optional)",
+      "notePlaceholder": "Languages, interests, mobility needs…",
+      "submit": "Send request",
+      "cancel": "Cancel request",
+      "pendingText": "Waiting for the guide to accept. You can chat as soon as they do.",
+      "openChat": "Open chat",
+      "seeJourney": "See all my guide requests",
+      "previous": {
+        "declined": "Your previous request was declined. You can send a new one.",
+        "cancelled": "You cancelled your previous request. You can send a new one."
+      },
+      "people_one": "{{count}} traveler",
+      "people_other": "{{count}} travelers"
+    },
+    "requestStatus": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "errors": {
+      "required": "This field is required",
+      "tooLong": "This text is too long",
+      "pastDate": "Choose today or a later date",
+      "groupSize": "Enter a group size from 1 to 20"
+    },
+    "chat": {
+      "back": "Back to My Journey",
+      "accepted": "Your request was accepted — say hello to {{name}}.",
+      "today": "Today",
+      "empty": "No messages yet. Say hello to {{name}}!",
+      "placeholder": "Message your guide…",
+      "send": "Send",
+      "sendFailed": "The message was not sent. Try again.",
+      "messages": "Conversation",
+      "toggleDetails": "Show or hide trip details",
+      "tripDetails": "View Full Trip Details",
+      "meeting": "Meeting: {{place}}",
+      "waitingTitle": "Waiting for your guide",
+      "waitingText": "{{name}} has not accepted your request yet. Chat opens as soon as they do.",
+      "lockedTitle": "Chat is not open yet",
+      "lockedText": "You can chat with a guide after they accept your request.",
+      "viewRequest": "View my request",
+      "findGuide": "Find a guide"
+    },
+    "availableNow_one": "{{count}} available in real-time",
+    "availableNow_other": "{{count}} available in real-time",
+    "reviewsCount_one": "({{count}} review)",
+    "reviewsCount_other": "({{count}} reviews)",
+    "yearsExperience_one": "{{count}} year of experience",
+    "yearsExperience_other": "{{count}}+ Years Experience",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars"
+  },
+  "journey": {
+    "active": "Active Itinerary",
+    "days": "Journey days",
+    "dayTab": "Day {{number}}: {{label}}",
+    "stop": "Stop {{number}}",
+    "guideAssigned": "Guide: {{name}}",
+    "contactGuide": "Contact Guide",
+    "remove": "Remove {{name}}",
+    "dayEmpty": "No stops planned for this day.",
+    "regenerate": {
+      "title": "Need changes? Ask for quick revisions:",
+      "placeholder": "e.g. swap Luxor Museum for a sunset felucca ride, or start 1 hour later…",
+      "submit": "Regenerate Itinerary",
+      "working": "Refining…",
+      "done": "Itinerary updated."
+    },
+    "route": {
+      "title": "Route Overview",
+      "day": "Day {{number}}",
+      "distance": "Distance",
+      "km": "{{value}} km",
+      "transit": "Transit time",
+      "minutes": "{{value}} min",
+      "start": "First pick-up",
+      "budget": "Estimated budget"
+    },
+    "requests": {
+      "title": "My guide requests",
+      "find": "Find a guide",
+      "empty": "No guide requests yet. Pick a local expert to join your trip.",
+      "chat": "Open chat",
+      "view": "View request",
+      "another": "Find another guide"
+    },
+    "empty": {
+      "title": "No Journey Planned Yet",
+      "text": "Chat with the AI Assistant to build your personalized Egyptian itinerary in seconds.",
+      "cta": "Plan with AI"
+    },
+    "guarantee": {
+      "title": "{{name}} Guarantee",
+      "text": "Verified tickets, registered Egyptologist guides, and synchronized shuttle timings."
+    },
+    "summary_one": "{{days}} days · {{count}} destination planned",
+    "summary_other": "{{days}} days · {{count}} destinations planned"
+  },
+  "tourGuides": {
+    "title": "Tour Guide Management",
+    "subtitle": "Syndicate credentials, accreditation pipelines, and operational ground scopes across Egypt.",
+    "stats": {
+      "total": "Total Guides",
+      "approved": "Active & Approved",
+      "pending": "Pending Verification",
+      "suspended": "Suspended"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "suspended": "Suspended",
+      "rejected": "Rejected"
+    },
+    "filters": {
+      "search": "Search by name, license number or area",
+      "status": "Status",
+      "allStatuses": "Status: All",
+      "city": "City",
+      "allCities": "City: All",
+      "language": "Language",
+      "allLanguages": "Language: All",
+      "reset": "Reset"
+    },
+    "table": {
+      "caption": "Registered tour guides",
+      "guide": "Guide Profile",
+      "city": "City & Scope",
+      "languages": "Languages",
+      "domain": "Domain Expertise",
+      "record": "Track Record",
+      "status": "Syndicate Status",
+      "actions": "Actions",
+      "inspect": "Inspect {{name}}",
+      "years_one": "{{count}} yr",
+      "years_other": "{{count}} yrs"
+    },
+    "empty": "No guides match these filters.",
+    "showing": "Showing {{count}} of {{total}} licensed operators",
+    "dossier": {
+      "title": "Verification Dossier",
+      "summary": "Summary",
+      "rate": "Standard Rate",
+      "perSession": "{{amount}} EGP / session",
+      "coverage": "Coverage Range",
+      "languages": "Languages",
+      "documents": "Submitted Documents",
+      "open": "Open",
+      "verified": "Verified",
+      "notVerified": "Needs review",
+      "incidents": "Moderation & Incident Log",
+      "noIncidents": "Zero Safety Violations",
+      "reason": "Reason: {{reason}}",
+      "tours_one": "{{count}} tour logged",
+      "tours_other": "{{count}} tours logged"
+    },
+    "actions": {
+      "approve": "Approve Credentials",
+      "reject": "Reject License",
+      "suspend": "Suspend Guide Account",
+      "reinstate": "Reinstate Guide"
+    },
+    "confirm": {
+      "reject": "Reject {{name}}'s license?",
+      "suspend": "Suspend {{name}}'s account?",
+      "reason": "Reason (optional, saved in the log)",
+      "cancel": "Cancel"
+    }
+  }
+}

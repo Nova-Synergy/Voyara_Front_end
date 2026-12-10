@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { useAuth } from '@/features/auth/context'
+import { useProfile } from '@/features/profile/hooks/useProfile'
+import { getInitials } from '@/features/profile/utils'
 import { APP_NAME } from '@/lib/brand'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
@@ -23,8 +25,8 @@ export function Navbar() {
   const { isAuthenticated, signOut } = useAuth()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const isMenuOpen = menuOpenedAt === key
-  // TODO: take the initials from the signed-in user once the profile API is connected
-  const initials = 'AH'
+  // Same query as the Profile page, so a name or photo change shows here too
+  const { data: profile } = useProfile(isAuthenticated)
 
   const expertLinks = expertsMenu.map((item) => (
     <Link key={item.to} to={item.to} className={menuItemClass}>
@@ -69,7 +71,15 @@ export function Navbar() {
                 align="end"
                 label={t('nav.userMenu')}
                 className="text-muted"
-                trigger={<span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{initials}</span>}
+                trigger={
+                  profile?.avatarUrl ? (
+                    <img src={profile.avatarUrl} alt="" className="size-8 rounded-full object-cover" />
+                  ) : (
+                    <span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
+                      {profile ? getInitials(profile.fullName) : <Icon name="person" className="text-[18px]!" />}
+                    </span>
+                  )
+                }
               >
                 <Link to={paths.profile} className={menuItemClass}>
                   <Icon name="account_circle" className="text-[18px]! text-brand" />

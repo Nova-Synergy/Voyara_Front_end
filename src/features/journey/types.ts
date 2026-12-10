@@ -1,70 +1,41 @@
 // TODO: match with the backend (Swagger)
-export type StopKind = 'monument' | 'dining' | 'heritage' | 'museum' | 'activity'
-export type TransferMode = 'car' | 'walk' | 'boat'
-
-/** Travel from a stop to the next one */
-export interface Transfer {
-  mode: TransferMode
-  minutes: number
-  distanceKm: number
-  note?: string
+export interface JourneyGuide {
+  id: string
+  name: string
 }
 
-export interface StopChip {
-  icon: string
-  label: string
-  tone?: 'neutral' | 'success' | 'brand'
-}
-
-export interface StopAction {
-  icon: string
-  label: string
-  to: string
-}
-
-export interface Stop {
+export interface JourneyStop {
   id: string
   name: string
   /** e.g. "Luxor · Ancient Temple" */
   location: string
-  kind: StopKind
-  /** 24-hour time, "09:00" */
-  startTime: string
-  endTime: string
-  description: string
   /** Null when the place has no photo yet */
   imageUrl: string | null
-  chips: StopChip[]
-  info?: { icon: string; text: string; extra?: string }
-  action?: StopAction
-  transfer?: Transfer
+  /** 24-hour start time, "08:30" */
+  time: string
+  /** Why this time, e.g. "Morning light" */
+  note: string
+  /** The guide assigned to this stop, if any */
+  guide: JourneyGuide | null
 }
 
 export interface JourneyDay {
   id: string
-  /** Short name of the day, e.g. "East Bank" */
-  title: string
-  /** Material Symbols name */
+  /** e.g. "East Bank" */
+  label: string
+  /** Material Symbols icon name */
   icon: string
-  /** yyyy-mm-dd */
-  date: string
-  weather?: string
-  budgetEgp: number
-  stops: Stop[]
+  stops: JourneyStop[]
+  distanceKm: number
+  transitMinutes: number
+  /** 24-hour time of the first pick-up, "08:00" */
+  startTime: string
+  /** Estimated spending in EGP */
+  budget: number
 }
 
 export interface Journey {
   id: string
   title: string
-  travelers: number
   days: JourneyDay[]
-}
-
-export interface StopTimes {
-  startTime: string
-  endTime: string
-}
-
-export interface NewStop extends StopTimes {
-  name: string
 }

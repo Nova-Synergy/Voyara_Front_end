@@ -1,0 +1,336 @@
+{
+  "guides": {
+    "hero": {
+      "badge": "متخصصون محليون موثّقون",
+      "title": "تواصل مع مرشدين مصريين معتمدين",
+      "subtitle": "احجز علماء مصريات موثوقين ومترجمين مرخّصين متعددي اللغات وسائقي صحراء ومضيفين ثقافيين لرحلات أصيلة وخالية من الاحتيال.",
+      "licensed": "مرشدون مرخّصون من وزارة السياحة",
+      "stats": {
+        "vetted": "هوية وتصريح موثّقان",
+        "rating": "متوسط تقييم المرشدين",
+        "markup": "زيادة أسعار السياح"
+      }
+    },
+    "categories": {
+      "all": "كل المتخصصين",
+      "guide": "مرشدون ومؤرخون",
+      "translator": "مترجمون",
+      "driver": "سائقون مرخّصون",
+      "photographer": "مصورون",
+      "assistant": "مساعدون محليون"
+    },
+    "cities": {
+      "luxor": "الأقصر وطيبة",
+      "cairo": "القاهرة والجيزة",
+      "aswan": "أسوان والنوبة",
+      "alexandria": "الإسكندرية",
+      "red-sea": "البحر الأحمر وسيناء"
+    },
+    "filters": {
+      "label": "تصفية المرشدين",
+      "category": "فئة المتخصص",
+      "destination": "الوجهة",
+      "allEgypt": "كل مصر",
+      "language": "اللغة المنطوقة",
+      "anyLanguage": "أي لغة",
+      "price": "السعر / الجلسة",
+      "prices": {
+        "all": "أي سعر",
+        "budget": "أقل من 800 ج.م",
+        "standard": "من 800 إلى 1,500 ج.م",
+        "premium": "أكثر من 1,500 ج.م"
+      },
+      "rating": "أدنى تقييم",
+      "ratings": {
+        "all": "أي تقييم",
+        "4_8": "4.8 نجوم فأكثر (مرشد متميز)",
+        "4_5": "4.5 نجوم فأكثر",
+        "top": "الأكثر تقييمًا (50+)"
+      },
+      "reset": "إعادة ضبط التصفية"
+    },
+    "sort": {
+      "label": "ترتيب حسب",
+      "recommended": "الموصى به",
+      "rating": "الأعلى تقييمًا",
+      "priceLow": "السعر: من الأقل للأعلى",
+      "priceHigh": "السعر: من الأعلى للأقل"
+    },
+    "results": {
+      "title": "المتخصصون المتاحون في مصر",
+      "emptyTitle": "لا يوجد مرشدون مطابقون للتصفية",
+      "emptyText": "جرّب وجهة أو لغة أخرى، أو أزل التصفية لعرض الجميع.",
+      "count_zero": "لا يوجد معتمدون",
+      "count_one": "{{count}} معتمد",
+      "count_two": "{{count}} معتمدان",
+      "count_few": "{{count}} معتمدون",
+      "count_many": "{{count}} معتمدًا",
+      "count_other": "{{count}} معتمد"
+    },
+    "pagination": {
+      "label": "التنقل بين الصفحات",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية"
+    },
+    "license": "مرخّص من الوزارة #{{number}}",
+    "availableToday": "متاح اليوم",
+    "session": "سعر الجلسة",
+    "price": "{{amount}} ج.م",
+    "perHours": "/ {{hours}} ساعات",
+    "viewProfile": "عرض الملف",
+    "breadcrumb": "مسار التنقل",
+    "notFound": "لم نتمكن من العثور على هذا المرشد.",
+    "verifiedGuide": "مرشد موثّق",
+    "verifiedBy": "موثّق من {{name}}",
+    "stats": {
+      "rating": "التقييم",
+      "response": "معدل الاستجابة",
+      "experience": "الخبرة"
+    },
+    "responseRate": "معدل استجابة {{rate}}%",
+    "spoken": "اللغات المنطوقة",
+    "levels": {
+      "native": "لغة أم",
+      "fluent": "طليق",
+      "conversational": "محادثة"
+    },
+    "pricing": "الأسعار",
+    "priceFromSession": "من {{amount}} ج.م / الجلسة",
+    "privateHours": "جولة خاصة نحو {{hours}} ساعات",
+    "message": "مراسلة",
+    "messageLocked": "تُفتح المحادثة بعد أن يقبل المرشد طلبك.",
+    "requestExpert": "اطلب هذا الخبير",
+    "viewRequest": "عرض طلبك",
+    "about": "نبذة عن {{name}}",
+    "specialties": "الخبرات والتخصصات",
+    "reviews": "أحدث التقييمات",
+    "noReviews": "لا توجد تقييمات بعد.",
+    "traveled": "سافر في {{date}}",
+    "availability": {
+      "title": "المواعيد المتاحة قريبًا",
+      "text": "اختر يومًا لبدء طلبك.",
+      "available": "متاح",
+      "partial": "متاح جزئيًا",
+      "booked": "محجوز بالكامل"
+    },
+    "protection": {
+      "title": "حماية {{name}}",
+      "text": "كل حجز مدعوم باعتمادات موثّقة الهوية من وزارة السياحة المصرية، ودفع آمن داخل التطبيق، ودعم طوارئ على مدار الساعة داخل البلاد."
+    },
+    "request": {
+      "title": "اطلب هذا المرشد",
+      "signInText": "سجّل الدخول لإرسال طلب والمحادثة مع مرشدك.",
+      "signIn": "سجّل الدخول للمتابعة",
+      "tourTitle": "ماذا تود أن تشاهد؟",
+      "tourPlaceholder": "مثال: جولة غروب الشمس في معبد الكرنك",
+      "date": "التاريخ",
+      "time": "وقت اليوم",
+      "slots": {
+        "morning": "صباحًا",
+        "afternoon": "بعد الظهر",
+        "evening": "مساءً"
+      },
+      "groupSize": "عدد المجموعة",
+      "note": "رسالة إلى المرشد (اختياري)",
+      "notePlaceholder": "اللغات، الاهتمامات، احتياجات الحركة…",
+      "submit": "إرسال الطلب",
+      "cancel": "إلغاء الطلب",
+      "pendingText": "في انتظار قبول المرشد. يمكنك المحادثة فور قبوله.",
+      "openChat": "فتح المحادثة",
+      "seeJourney": "عرض كل طلباتي للمرشدين",
+      "previous": {
+        "declined": "تم رفض طلبك السابق. يمكنك إرسال طلب جديد.",
+        "cancelled": "ألغيت طلبك السابق. يمكنك إرسال طلب جديد."
+      },
+      "people_zero": "بلا مسافرين",
+      "people_one": "مسافر واحد",
+      "people_two": "مسافران",
+      "people_few": "{{count}} مسافرين",
+      "people_many": "{{count}} مسافرًا",
+      "people_other": "{{count}} مسافر"
+    },
+    "requestStatus": {
+      "pending": "قيد الانتظار",
+      "accepted": "مقبول",
+      "declined": "مرفوض",
+      "cancelled": "ملغى"
+    },
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "tooLong": "النص طويل جدًا",
+      "pastDate": "اختر اليوم أو تاريخًا لاحقًا",
+      "groupSize": "أدخل عدد مجموعة من 1 إلى 20"
+    },
+    "chat": {
+      "back": "العودة إلى رحلتي",
+      "accepted": "تم قبول طلبك — قل مرحبًا لـ {{name}}.",
+      "today": "اليوم",
+      "empty": "لا توجد رسائل بعد. قل مرحبًا لـ {{name}}!",
+      "placeholder": "راسل مرشدك…",
+      "send": "إرسال",
+      "sendFailed": "لم يتم إرسال الرسالة. حاول مرة أخرى.",
+      "messages": "المحادثة",
+      "toggleDetails": "إظهار أو إخفاء تفاصيل الرحلة",
+      "tripDetails": "عرض تفاصيل الرحلة كاملة",
+      "meeting": "نقطة اللقاء: {{place}}",
+      "waitingTitle": "في انتظار مرشدك",
+      "waitingText": "لم يقبل {{name}} طلبك بعد. ستُفتح المحادثة فور قبوله.",
+      "lockedTitle": "المحادثة غير متاحة بعد",
+      "lockedText": "يمكنك محادثة المرشد بعد أن يقبل طلبك.",
+      "viewRequest": "عرض طلبي",
+      "findGuide": "ابحث عن مرشد"
+    },
+    "availableNow_zero": "لا أحد متاح فورًا",
+    "availableNow_one": "{{count}} متاح فورًا",
+    "availableNow_two": "{{count}} متاحان فورًا",
+    "availableNow_few": "{{count}} متاحون فورًا",
+    "availableNow_many": "{{count}} متاحًا فورًا",
+    "availableNow_other": "{{count}} متاح فورًا",
+    "reviewsCount_zero": "(لا تقييمات)",
+    "reviewsCount_one": "(تقييم واحد)",
+    "reviewsCount_two": "(تقييمان)",
+    "reviewsCount_few": "({{count}} تقييمات)",
+    "reviewsCount_many": "({{count}} تقييمًا)",
+    "reviewsCount_other": "({{count}} تقييم)",
+    "yearsExperience_zero": "بلا خبرة",
+    "yearsExperience_one": "سنة خبرة",
+    "yearsExperience_two": "سنتا خبرة",
+    "yearsExperience_few": "{{count}} سنوات خبرة",
+    "yearsExperience_many": "{{count}} سنة خبرة",
+    "yearsExperience_other": "{{count}} سنة خبرة",
+    "stars_zero": "بلا نجوم",
+    "stars_one": "نجمة واحدة",
+    "stars_two": "نجمتان",
+    "stars_few": "{{count}} نجوم",
+    "stars_many": "{{count}} نجمة",
+    "stars_other": "{{count}} نجمة"
+  },
+  "journey": {
+    "active": "خط السير الحالي",
+    "days": "أيام الرحلة",
+    "dayTab": "اليوم {{number}}: {{label}}",
+    "stop": "المحطة {{number}}",
+    "guideAssigned": "المرشد: {{name}}",
+    "contactGuide": "تواصل مع المرشد",
+    "remove": "إزالة {{name}}",
+    "dayEmpty": "لا توجد محطات مخططة لهذا اليوم.",
+    "regenerate": {
+      "title": "تحتاج تعديلات؟ اطلب مراجعات سريعة:",
+      "placeholder": "مثال: استبدل متحف الأقصر برحلة فلوكة وقت الغروب، أو ابدأ بعد ساعة…",
+      "submit": "إعادة إنشاء خط السير",
+      "working": "جارٍ التعديل…",
+      "done": "تم تحديث خط السير."
+    },
+    "route": {
+      "title": "نظرة عامة على المسار",
+      "day": "اليوم {{number}}",
+      "distance": "المسافة",
+      "km": "{{value}} كم",
+      "transit": "وقت التنقل",
+      "minutes": "{{value}} دقيقة",
+      "start": "أول نقطة التقاء",
+      "budget": "الميزانية التقديرية"
+    },
+    "requests": {
+      "title": "طلباتي للمرشدين",
+      "find": "ابحث عن مرشد",
+      "empty": "لا توجد طلبات للمرشدين بعد. اختر خبيرًا محليًا لينضم إلى رحلتك.",
+      "chat": "فتح المحادثة",
+      "view": "عرض الطلب",
+      "another": "ابحث عن مرشد آخر"
+    },
+    "empty": {
+      "title": "لا توجد رحلة مخططة بعد",
+      "text": "تحدث مع المساعد الذكي لبناء خط سير مصري مخصص لك في ثوانٍ.",
+      "cta": "خطط بالذكاء الاصطناعي"
+    },
+    "guarantee": {
+      "title": "ضمان {{name}}",
+      "text": "تذاكر موثّقة، ومرشدو مصريات مسجّلون، ومواعيد نقل متزامنة."
+    },
+    "summary_zero": "{{days}} أيام · لا محطات",
+    "summary_one": "{{days}} أيام · محطة واحدة مخططة",
+    "summary_two": "{{days}} أيام · محطتان مخططتان",
+    "summary_few": "{{days}} أيام · {{count}} محطات مخططة",
+    "summary_many": "{{days}} أيام · {{count}} محطة مخططة",
+    "summary_other": "{{days}} أيام · {{count}} محطة مخططة"
+  },
+  "tourGuides": {
+    "title": "إدارة المرشدين السياحيين",
+    "subtitle": "اعتمادات النقابة ومسارات الترخيص ونطاقات العمل الميدانية في أنحاء مصر.",
+    "stats": {
+      "total": "إجمالي المرشدين",
+      "approved": "نشط ومعتمد",
+      "pending": "قيد التحقق",
+      "suspended": "موقوف"
+    },
+    "status": {
+      "approved": "معتمد",
+      "pending": "قيد الانتظار",
+      "suspended": "موقوف",
+      "rejected": "مرفوض"
+    },
+    "filters": {
+      "search": "ابحث بالاسم أو رقم الترخيص أو المنطقة",
+      "status": "الحالة",
+      "allStatuses": "الحالة: الكل",
+      "city": "المدينة",
+      "allCities": "المدينة: الكل",
+      "language": "اللغة",
+      "allLanguages": "اللغة: الكل",
+      "reset": "إعادة ضبط"
+    },
+    "table": {
+      "caption": "المرشدون السياحيون المسجلون",
+      "guide": "ملف المرشد",
+      "city": "المدينة والنطاق",
+      "languages": "اللغات",
+      "domain": "مجال الخبرة",
+      "record": "السجل",
+      "status": "حالة النقابة",
+      "actions": "الإجراءات",
+      "inspect": "فحص {{name}}",
+      "years_zero": "—",
+      "years_one": "سنة",
+      "years_two": "سنتان",
+      "years_few": "{{count}} سنوات",
+      "years_many": "{{count}} سنة",
+      "years_other": "{{count}} سنة"
+    },
+    "empty": "لا يوجد مرشدون مطابقون لهذه التصفية.",
+    "showing": "عرض {{count}} من {{total}} مشغّلًا مرخّصًا",
+    "dossier": {
+      "title": "ملف التحقق",
+      "summary": "نبذة",
+      "rate": "السعر المعتاد",
+      "perSession": "{{amount}} ج.م / الجلسة",
+      "coverage": "نطاق التغطية",
+      "languages": "اللغات",
+      "documents": "المستندات المقدّمة",
+      "open": "فتح",
+      "verified": "موثّق",
+      "notVerified": "يحتاج مراجعة",
+      "incidents": "سجل الإشراف والحوادث",
+      "noIncidents": "لا مخالفات سلامة",
+      "reason": "السبب: {{reason}}",
+      "tours_zero": "لا جولات",
+      "tours_one": "جولة مسجلة",
+      "tours_two": "جولتان مسجلتان",
+      "tours_few": "{{count}} جولات مسجلة",
+      "tours_many": "{{count}} جولة مسجلة",
+      "tours_other": "{{count}} جولة مسجلة"
+    },
+    "actions": {
+      "approve": "اعتماد المستندات",
+      "reject": "رفض الترخيص",
+      "suspend": "إيقاف حساب المرشد",
+      "reinstate": "إعادة تفعيل المرشد"
+    },
+    "confirm": {
+      "reject": "رفض ترخيص {{name}}؟",
+      "suspend": "إيقاف حساب {{name}}؟",
+      "reason": "السبب (اختياري، يُحفظ في السجل)",
+      "cancel": "إلغاء"
+    }
+  }
+}

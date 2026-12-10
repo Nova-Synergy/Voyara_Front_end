@@ -1,29 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { addDay, addStop, getActiveJourney, getJourney, moveStop, regenerateJourney, removeStop, updateStopTimes } from '../api/journey'
-import type { NewStop, StopTimes } from '../types'
+import { getJourney, regenerateJourney, removeStop } from '../api/journey'
 
-// Every journey query starts with 'journey', so one invalidation refreshes both pages
-const root = ['journey']
+export const journeyKey = ['journey']
 
-export const useActiveJourney = () => useQuery({ queryKey: [...root, 'active'], queryFn: getActiveJourney })
-export const useJourney = (id: string) => useQuery({ queryKey: [...root, id], queryFn: () => getJourney(id) })
+export const useJourney = () => useQuery({ queryKey: journeyKey, queryFn: getJourney })
 
-function useJourneyMutation<Variables>(mutationFn: (variables: Variables) => Promise<void>) {
+export function useRemoveStop() {
   const client = useQueryClient()
-  return useMutation({ mutationFn, onSuccess: () => client.invalidateQueries({ queryKey: root }) })
+  return useMutation({ mutationFn: removeStop, onSuccess: () => client.invalidateQueries({ queryKey: journeyKey }) })
 }
 
-export const useRemoveStop = (journeyId: string) => useJourneyMutation((stopId: string) => removeStop(journeyId, stopId))
-
-export const useUpdateStopTimes = (journeyId: string) =>
-  useJourneyMutation(({ stopId, times }: { stopId: string; times: StopTimes }) => updateStopTimes(journeyId, stopId, times))
-
-export const useAddStop = (journeyId: string) =>
-  useJourneyMutation(({ dayId, input }: { dayId: string; input: NewStop }) => addStop(journeyId, dayId, input))
-
-export const useMoveStop = (journeyId: string, dayId: string) =>
-  useJourneyMutation(({ stopId, direction }: { stopId: string; direction: -1 | 1 }) => moveStop(journeyId, dayId, stopId, direction))
-
-export const useAddDay = (journeyId: string) => useJourneyMutation(() => addDay(journeyId))
-
-export const useRegenerate = (journeyId: string) => useJourneyMutation((prompt: string) => regenerateJourney(journeyId, prompt))
+export function useRegenerateJourney() {
+  const client = useQueryClient()
+  return useMutation({ mutationFn: regenerateJourney, onSuccess: (journey) => client.setQueryData(journeyKey, journey) })
+}
