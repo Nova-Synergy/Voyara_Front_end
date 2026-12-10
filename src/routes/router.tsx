@@ -4,6 +4,7 @@ import { OnboardingPage } from '@/features/auth/pages/OnboardingPage'
 import { SignInPage } from '@/features/auth/pages/SignInPage'
 import { SignUpPage } from '@/features/auth/pages/SignUpPage'
 import { FavoritesPage } from '@/features/favorites/pages/FavoritesPage'
+import { AroundMePage } from '@/features/around-me/pages/AroundMePage'
 import { GuideChatPage } from '@/features/guides/pages/GuideChatPage'
 import { GuideDashboardPage } from '@/features/guides/pages/GuideDashboardPage'
 import { GuideRequestPage } from '@/features/guides/pages/GuideRequestPage'
@@ -31,6 +32,7 @@ export const router = createBrowserRouter([
       // Guides: browsing and a guide's profile are public, requesting and chatting need login
       { path: paths.guides, element: <GuideDashboardPage /> },
       { path: paths.guideDetails, element: <GuideRequestPage /> },
+      { path: paths.aroundMe, element: <AroundMePage /> },
       {
         element: <ProtectedRoute />,
         children: [
