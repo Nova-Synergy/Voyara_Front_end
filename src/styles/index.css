@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../features/admin/styles/admin.css";
 /* The Stitch exports in design/ are reference only: do not generate CSS from them */
 @source not "../../design";
 

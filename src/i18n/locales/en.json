@@ -69,6 +69,41 @@
     "tourGuides": "Tour Guides",
     "transportation": "Transportation",
     "cultureRules": "Culture & Rules",
-    "ai": "AI Management"
+    "ai": "AI Management",
+    "notifications": {
+      "title": "Notifications",
+      "markAllRead": "Mark all as read",
+      "unread": "Unread",
+      "unreadCount": "{{count}} unread notifications"
+    },
+    "account": {
+      "menu": "Account menu",
+      "profile": "My profile",
+      "signOut": "Sign out"
+    },
+    "settingsPage": {
+      "kicker": "Configuration",
+      "description": "Configure platform-wide regional localization defaults for travel inventory, pricing displays, and transit interfaces across Egypt.",
+      "language": {
+        "label": "Default Language",
+        "hint": "Primary display language for unauthenticated guests, system alerts, and notification dispatches.",
+        "options": {
+          "en": "English (EN) · Standard International",
+          "ar": "العربية (AR) · Modern Standard Arabic",
+          "fr": "Français (FR) · French European"
+        }
+      },
+      "currency": {
+        "label": "Default Currency",
+        "hint": "Baseline currency utilized for fare rate calculations, vendor payouts, and checkout balances.",
+        "options": {
+          "EGP": "Egyptian Pound (EGP) · E£",
+          "USD": "United States Dollar (USD) · $",
+          "EUR": "Euro (EUR) · €"
+        }
+      },
+      "save": "Save Settings",
+      "saved": "Settings saved successfully"
+    }
   }
 }

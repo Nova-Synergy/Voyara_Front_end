@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
-import { APP_NAME } from '@/lib/brand'
+import { useAuth } from '@/features/auth/context'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 import { Logo } from './Logo'
@@ -9,37 +9,79 @@ import { adminNav } from './navigation'
 
 export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { t } = useTranslation()
+  const { signOut } = useAuth()
+
   return (
-    <aside className={cn('fixed inset-y-0 start-0 z-50 w-72 flex-col overflow-y-auto bg-brand text-white lg:flex', isOpen ? 'flex' : 'hidden')}>
-      <div className="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
-        <Logo />
-        <div>
-          <p className="text-lg font-extrabold leading-none tracking-widest">{APP_NAME}</p>
-          <p className="mt-1 text-[10px] font-semibold uppercase text-gold-light">{t('admin.console')}</p>
+    <aside
+      className={cn(
+        'fixed inset-y-0 start-0 z-50 h-full w-72 flex-col justify-between border-r border-white/10 bg-[#0e696b] font-sans text-white shadow-[2px_0_16px_rgba(30,36,43,0.08)] lg:flex',
+        isOpen ? 'flex' : 'hidden',
+      )}
+    >
+      <div className="flex flex-1 flex-col overflow-y-auto">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+          <Link to={paths.adminDashboard} className="group flex items-center gap-3 focus:outline-none" onClick={onClose}>
+            <Logo framed className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
+            <div className="flex flex-col">
+              <span className="text-lg font-extrabold leading-none tracking-[0.14em] text-white">AMUN</span>
+              <span className="mt-1 text-[10px] font-semibold uppercase leading-none tracking-widest text-[#e5b95c]">Admin Console</span>
+            </div>
+          </Link>
+          <button
+            type="button"
+            aria-label="Close Sidebar"
+            onClick={onClose}
+            className="flex size-8 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+          >
+            <Icon name="close" className="text-[20px]!" />
+          </button>
         </div>
-        <button type="button" aria-label={t('nav.menu')} onClick={onClose} className="ms-auto lg:hidden"><Icon name="close" /></button>
+
+        <nav aria-label="Admin Navigation" className="flex flex-col gap-6 px-3 py-5">
+          {adminNav.map((group, index) => (
+            <div key={group.key} className={cn('flex flex-col gap-1', index > 0 && 'border-t border-white/10 pt-4')}>
+              <span className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-white/55">{t(group.key)}</span>
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === paths.adminDashboard}
+                  onClick={onClose}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-150',
+                      isActive ? 'bg-[#c9932e] font-semibold text-[#1e242b] shadow-sm' : 'font-medium text-white/85 hover:bg-white/10 hover:text-white',
+                    )
+                  }
+                >
+                  <Icon name={item.icon} className="text-[20px]!" />
+                  <span>{t(item.key)}</span>
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
       </div>
-      <nav className="flex flex-col gap-6 px-3 py-5">
-        {adminNav.map((group) => (
-          <div key={group.key} className="flex flex-col gap-1">
-            <span className="px-3 text-[11px] font-bold uppercase text-white/55">{t(group.key)}</span>
-            {group.items.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === paths.adminDashboard}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium', isActive ? 'bg-gold text-ink' : 'text-white/85 hover:bg-white/10')
-                }
-              >
-                <Icon name={item.icon} className="text-[20px]!" />
-                {t(item.key)}
-              </NavLink>
-            ))}
+
+      <div className="shrink-0 border-t border-white/10 bg-black/15 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c9932e] text-xs font-bold text-[#1e242b] ring-2 ring-white/20">ER</div>
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-sm font-semibold leading-tight text-white">Elena Rostova</span>
+              <span className="truncate text-xs leading-tight text-white/75">Lead Admin</span>
+            </div>
           </div>
-        ))}
-      </nav>
+          <Link
+            to={paths.signIn}
+            aria-label="Sign out"
+            onClick={() => signOut()}
+            className="flex size-8 shrink-0 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <Icon name="logout" className="text-[18px]!" />
+          </Link>
+        </div>
+      </div>
     </aside>
   )
 }

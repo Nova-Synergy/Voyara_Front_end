@@ -1,0 +1,188 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { Icon } from '@/components/ui/Icon'
+import { useAuth } from '@/features/auth/context'
+import { cn } from '@/lib/cn'
+import { formatRelative } from '@/lib/date'
+import { paths } from '@/routes/paths'
+import { initialAdminNotifications } from '../mock/adminMockData'
+import type { AdminNotification } from '../types'
+
+interface PopoverProps {
+  label: string
+  triggerClassName: string
+  panelClassName: string
+  trigger: ReactNode
+  children: (close: () => void) => ReactNode
+}
+
+/** Click to open. Closes on outside click, Escape or page change. */
+function HeaderPopover({ label, triggerClassName, panelClassName, trigger, children }: PopoverProps) {
+  const { key } = useLocation()
+  // Remember the page the menu was opened on, so navigating closes it
+  const [openedAt, setOpenedAt] = useState<string | null>(null)
+  const isOpen = openedAt === key
+  const ref = useRef<HTMLDivElement>(null)
+  const close = () => setOpenedAt(null)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const onPointer = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpenedAt(null)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenedAt(null)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [isOpen])
+
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" aria-label={label} aria-haspopup="true" aria-expanded={isOpen} onClick={() => setOpenedAt(isOpen ? null : key)} className={triggerClassName}>
+        {trigger}
+      </button>
+      {isOpen && <div className={cn('z-50 rounded-xl border border-[#e2e8f0] bg-white shadow-lg', panelClassName)}>{children(close)}</div>}
+    </div>
+  )
+}
+
+const toneStyles: Record<AdminNotification['tone'], string> = {
+  coral: 'bg-[#fde7e1] text-[#a03818]',
+  gold: 'bg-[#fff0cc] text-[#8c4a00]',
+  teal: 'bg-[#d8f1f1] text-[#0e696b]',
+}
+
+export function AdminNotificationsMenu() {
+  const { t, i18n } = useTranslation()
+  const [now] = useState(() => Date.now())
+  const [readIds, setReadIds] = useState<string[]>([])
+  const unread = initialAdminNotifications.filter((item) => !readIds.includes(item.id)).length
+
+  return (
+    <HeaderPopover
+      label={t('admin.notifications.title')}
+      triggerClassName="relative flex size-9 cursor-pointer items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-[#fff8f5] hover:text-[#c1502e]"
+      panelClassName="fixed inset-x-4 top-full mt-2 sm:absolute sm:inset-x-auto sm:end-0 sm:w-96"
+      trigger={
+        <>
+          <Icon name="notifications" className="text-[20px]!" />
+          {unread > 0 && <span aria-label={t('admin.notifications.unreadCount', { count: unread })} className="absolute end-2 top-2 size-2 rounded-full bg-[#c1502e] ring-2 ring-white" />}
+        </>
+      }
+    >
+      {(close) => (
+        <>
+          <div className="flex items-center justify-between gap-3 border-b border-[#f1f5f9] px-4 py-3">
+            <p className="text-sm font-bold text-[#0f172a]">
+              {t('admin.notifications.title')}
+              {unread > 0 && <span className="ms-2 rounded-full bg-[#fff0ea] px-2 py-0.5 text-[11px] font-bold text-[#a03818]">{unread}</span>}
+            </p>
+            <button
+              type="button"
+              disabled={unread === 0}
+              onClick={() => setReadIds(initialAdminNotifications.map((item) => item.id))}
+              className="cursor-pointer text-xs font-semibold text-[#0e696b] hover:text-[#c1502e] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {t('admin.notifications.markAllRead')}
+            </button>
+          </div>
+          <ul className="max-h-96 divide-y divide-[#f1f5f9] overflow-y-auto">
+            {initialAdminNotifications.map((item) => {
+              const isRead = readIds.includes(item.id)
+              return (
+                <li key={item.id}>
+                  <Link
+                    to={item.to}
+                    onClick={() => {
+                      setReadIds((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]))
+                      close()
+                    }}
+                    className={cn('flex gap-3 px-4 py-3 transition-colors hover:bg-[#fff8f5]', !isRead && 'bg-[#fffaf7]')}
+                  >
+                    <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg', toneStyles[item.tone])}>
+                      <Icon name={item.icon} className="text-[18px]!" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <b className="truncate text-[13px] text-[#0f172a]">{item.title}</b>
+                        {!isRead && <span aria-label={t('admin.notifications.unread')} className="size-1.5 shrink-0 rounded-full bg-[#c1502e]" />}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-[#475569]">{item.detail}</span>
+                      <time dateTime={new Date(now - item.minutesAgo * 60_000).toISOString()} className="mt-1 block text-[11px] text-[#8b716a]">
+                        {formatRelative(new Date(now - item.minutesAgo * 60_000).toISOString(), i18n.language, now)}
+                      </time>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </HeaderPopover>
+  )
+}
+
+const itemClass = 'flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#fff8f5] hover:text-[#a03818]'
+
+export function AdminAccountMenu() {
+  const { t } = useTranslation()
+  const { signOut } = useAuth()
+  const navigate = useNavigate()
+
+  return (
+    <HeaderPopover
+      label={t('admin.account.menu')}
+      triggerClassName="flex cursor-pointer items-center gap-2.5 rounded-full border-s border-[#e2e8f0] ps-2 transition-colors hover:opacity-80"
+      panelClassName="absolute end-0 top-full mt-2 w-64"
+      trigger={
+        <>
+          <span className="flex size-8 items-center justify-center rounded-full bg-[#0e696b] text-xs font-bold text-white">ER</span>
+          <span className="hidden flex-col text-start md:flex">
+            <span className="text-xs font-semibold leading-tight text-[#0f172a]">Elena Rostova</span>
+            <span className="text-[11px] leading-tight text-[#475569]">Super Admin</span>
+          </span>
+        </>
+      }
+    >
+      {(close) => (
+        <div role="menu">
+          <div className="flex items-center gap-3 border-b border-[#f1f5f9] px-4 py-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0e696b] text-sm font-bold text-white">ER</span>
+            <span className="min-w-0">
+              <b className="block truncate text-sm text-[#0f172a]">Elena Rostova</b>
+              <small className="block truncate text-xs text-[#475569]">Super Admin</small>
+            </span>
+          </div>
+          <div className="py-1.5">
+            <Link role="menuitem" to={paths.profile} onClick={close} className={itemClass}>
+              <Icon name="person" className="text-[18px]! text-[#0e696b]" />
+              {t('admin.account.profile')}
+            </Link>
+          </div>
+          <div className="border-t border-[#f1f5f9] py-1.5">
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                close()
+                signOut()
+                void navigate(paths.signIn)
+              }}
+              className={cn(itemClass, 'text-[#ba1a1a] hover:text-[#ba1a1a]')}
+            >
+              <Icon name="logout" className="text-[18px]!" />
+              {t('admin.account.signOut')}
+            </button>
+          </div>
+        </div>
+      )}
+    </HeaderPopover>
+  )
+}
