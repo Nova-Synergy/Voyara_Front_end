@@ -12,7 +12,7 @@
 | `destination_details_1` | `destinations` | `/destinations/:id` | عام | | |
 | `destination_details_2` | `places` | `/places/:id` | عام | | |
 | `around_me` | `places` | `/around-me` | عام | | |
-| `dining_stays` | `places` | `/dining-stays` | عام | | |
+| `dining_stays` | `places` | `/dining-stays` | عام | | تم تنفيذ الواجهة |
 | `suggest_a_new_place` | `places` | `/suggest-place` | يوزر | | |
 | `my_journey` | `journey` | `/journey` | يوزر | | |
 | `my_journey_trip_hub` | `journey` | `/journey/:id` | يوزر | | |
@@ -27,7 +27,7 @@
 | `notifications` | `notifications` | `/notifications` | يوزر | | |
 | `profile_preferences` | `profile` | `/profile` | يوزر | | |
 | `help_safety` | `help` | `/help` | عام | | |
-| `egyptian_cultural_identity` | `culture` | `/culture` | عام | | |
+| `egyptian_cultural_identity` | `culture` | `/culture` | عام | | تم تنفيذ الواجهة |
 | `404_not_found` | `(routes)` | `*` | عام | | |
 | `admin_dashboard_overview` | `admin` | `/admin` | أدمن | | |
 | `admin_user_management` | `admin` | `/admin/users` | أدمن | | |
