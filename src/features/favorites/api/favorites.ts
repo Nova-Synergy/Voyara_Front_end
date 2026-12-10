@@ -16,6 +16,14 @@ export async function getFavorites(): Promise<FavoritePlace[]> {
   return (await api.get<FavoritePlace[]>('/favorites')).data
 }
 
+export async function addFavorite(place: FavoritePlace): Promise<void> {
+  if (USE_MOCKS) {
+    if (!sample.some((favorite) => favorite.id === place.id)) sample = [...sample, place]
+    return mockResponse(undefined, 201)
+  }
+  await api.post('/favorites', { destinationId: place.id })
+}
+
 export async function removeFavorite(id: string): Promise<void> {
   if (USE_MOCKS) {
     sample = sample.filter((place) => place.id !== id)

@@ -4,6 +4,8 @@ import { OnboardingPage } from '@/features/auth/pages/OnboardingPage'
 import { SignInPage } from '@/features/auth/pages/SignInPage'
 import { SignUpPage } from '@/features/auth/pages/SignUpPage'
 import { FavoritesPage } from '@/features/favorites/pages/FavoritesPage'
+import { DestinationsPage } from '@/features/destinations/pages/DestinationsPage'
+import { AroundMePage } from '@/features/around-me/pages/AroundMePage'
 import { GuideChatPage } from '@/features/guides/pages/GuideChatPage'
 import { GuideDashboardPage } from '@/features/guides/pages/GuideDashboardPage'
 import { GuideRequestPage } from '@/features/guides/pages/GuideRequestPage'
@@ -13,6 +15,8 @@ import { DiningStaysPage } from '@/features/places/pages/DiningStaysPage'
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
 import { ProfilePage } from '@/features/profile/pages/ProfilePage'
 import { WriteReviewPage } from '@/features/reviews/pages/WriteReviewPage'
+import { DestinationDetailsPage } from '@/features/destinations/pages/DestinationDetailsPage'
+import { ReportPage } from '@/features/reports/pages/ReportPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
 import { HomePage } from './HomePage'
@@ -30,6 +34,8 @@ export const router = createBrowserRouter([
       { path: paths.signIn, element: <SignInPage /> },
       { path: paths.signUp, element: <SignUpPage /> },
       { path: paths.forgotPassword, element: <ForgotPasswordPage /> },
+      { path: paths.destinations, element: <DestinationsPage /> },
+      { path: paths.destinationDetails, element: <DestinationDetailsPage /> },
       // Guides: browsing and a guide's profile are public, requesting and chatting need login
       { path: paths.guides, element: <GuideDashboardPage /> },
       { path: paths.guideDetails, element: <GuideRequestPage /> },
@@ -46,6 +52,7 @@ export const router = createBrowserRouter([
           { path: paths.journey, element: <MyJourneyPage /> },
           { path: paths.guideChat, element: <GuideChatPage /> },
           { path: paths.writeReview, element: <WriteReviewPage /> },
+          { path: paths.report, element: <ReportPage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },
