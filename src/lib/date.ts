@@ -15,3 +15,15 @@ export function toIsoDate(date = new Date()) {
   const day = String(date.getDate()).padStart(2, '0')
   return `${date.getFullYear()}-${month}-${day}`
 }
+
+export const formatDate = (iso: string, language: string) =>
+  new Intl.DateTimeFormat(language, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso))
+
+export const formatDay = (iso: string, language: string) =>
+  new Intl.DateTimeFormat(language, { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(iso))
+
+export const formatTime = (iso: string, language: string) =>
+  new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
+
+/** Calendar day in the user's time zone, used to group chat messages */
+export const dayKey = (iso: string) => toIsoDate(new Date(iso))
