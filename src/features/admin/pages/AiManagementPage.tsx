@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Dialog, PageHeader, QueryBoundary, StatCard, TableCard, Tabs, tdClass, thClass } from '@/components/admin/AdminUi'
+import {
+  Badge, Button, Dialog, Icon, PageHeader, QueryBoundary, StatCard, TableCard, Tabs, tdClass, thClass,
+} from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { downloadFile } from '@/lib/download'
 import { formatDate, formatNumber } from '@/lib/format'
@@ -33,7 +32,7 @@ export function AiManagementPage() {
   const openErrors = errors.data?.filter((e) => !e.resolved).length
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminAi.eyebrow')}
         title={t('adminAi.title')}

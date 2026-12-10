@@ -28,6 +28,7 @@ function TripHubLoader({ id }: { id: string }) {
   const query = useJourney(id)
   if (query.isPending) return <LoadingState />
   if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />
+  if (!query.data) return <p className="text-center text-muted">404 - Journey not found</p>
   return <TripHub journey={query.data} />
 }
 

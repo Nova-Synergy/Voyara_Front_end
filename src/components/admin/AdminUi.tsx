@@ -1,19 +1,68 @@
-import { useEffect, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { UseQueryResult } from '@tanstack/react-query'
 import { EmptyState, ErrorState, LoadingState } from '@/components/feedback/States'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 
-/** Shared building blocks for the admin screens. */
+/** Shared building blocks for the admin screens, styled with src/features/admin/styles/admin.css. */
 
 export const thClass = 'whitespace-nowrap px-4 py-3 text-start text-[11px] font-bold uppercase tracking-wide text-muted'
 export const tdClass = 'px-4 py-3 align-middle text-sm'
 
+export function Icon({ name, className }: { name: string; className?: string }) {
+  return <span className={cn('material-symbols-outlined inline-block w-[1em] shrink-0 overflow-hidden', className)} aria-hidden="true">{name}</span>
+}
+
+export function Button({
+  children,
+  onClick,
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  isLoading,
+  className,
+  ...props
+}: {
+  children: ReactNode
+  onClick?: () => void
+  variant?: 'primary' | 'secondary' | 'outline' | 'danger'
+  type?: 'button' | 'submit'
+  disabled?: boolean
+  isLoading?: boolean
+  className?: string
+}) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || isLoading}
+      onClick={onClick}
+      className={cn(`admin-btn admin-btn--${variant === 'outline' ? 'ghost' : variant}`, className)}
+      {...props}
+    >
+      {isLoading ? '…' : children}
+    </button>
+  )
+}
+
+export function Badge({ children, tone = 'neutral', className }: { children: ReactNode; tone?: string; className?: string }) {
+  return <span className={cn(`admin-badge admin-badge--${tone.toLowerCase()}`, className)}>{children}</span>
+}
+
+export function Input({ label, error, className, id, ...props }: ComponentProps<'input'> & { label: string; error?: string }) {
+  const generatedId = useId()
+  const inputId = id ?? generatedId
+  return (
+    <div className="admin-form space-y-1">
+      <label htmlFor={inputId} className="block text-xs font-semibold text-muted">{label}</label>
+      <input id={inputId} aria-invalid={Boolean(error)} className={cn('w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-brand', error && 'border-danger', className)} {...props} />
+      {error && <p className="text-sm text-danger">{error}</p>}
+    </div>
+  )
+}
+
 export function PageHeader({ eyebrow, title, subtitle, actions }: { eyebrow?: string; title: string; subtitle?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="admin-page-header mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         {eyebrow && <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-brand">{eyebrow}</p>}
         <h1 className="text-2xl font-extrabold text-ink">{title}</h1>
@@ -68,10 +117,10 @@ export function FilterBar({ children }: { children: ReactNode }) {
 
 export function SearchBox({ label, className, ...props }: ComponentProps<'input'> & { label: string }) {
   return (
-    <label className={cn('relative block min-w-56 flex-1', className)}>
+    <label className={cn('admin-search relative flex items-center gap-2 w-full', className)}>
       <span className="sr-only">{label}</span>
-      <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[20px]! text-muted" />
-      <input type="search" placeholder={label} className="w-full rounded-lg border border-border bg-white py-2 pe-3 ps-10 text-sm outline-brand" {...props} />
+      <Icon name="search" className="pointer-events-none flex-shrink-0 text-[20px]! text-muted" />
+      <input type="search" placeholder={label} className="w-full rounded-lg border border-border bg-white py-2 flex-1 outline-brand" {...props} />
     </label>
   )
 }
@@ -80,7 +129,7 @@ const fieldClass = 'w-full rounded-lg border border-border bg-white px-3 py-2 te
 
 export function SelectField({ label, children, className, ...props }: ComponentProps<'select'> & { label: string }) {
   return (
-    <label className={cn('block space-y-1', className)}>
+    <label className={cn('admin-form block space-y-1', className)}>
       <span className="block text-xs font-semibold text-muted">{label}</span>
       <select className={fieldClass} {...props}>{children}</select>
     </label>
@@ -89,7 +138,7 @@ export function SelectField({ label, children, className, ...props }: ComponentP
 
 export function TextareaField({ label, error, className, ...props }: ComponentProps<'textarea'> & { label: string; error?: string }) {
   return (
-    <label className="block space-y-1">
+    <label className={cn('admin-form block space-y-1', className)}>
       <span className="block text-sm font-medium">{label}</span>
       <textarea aria-invalid={Boolean(error)} className={cn(fieldClass, 'min-h-24 resize-y', error && 'border-danger', className)} {...props} />
       {error && <span className="block text-sm text-danger">{error}</span>}
@@ -111,9 +160,9 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
 }
 
 export function IconButton({ icon, label, tone = 'default', className, ...props }: ComponentProps<'button'> & { icon: string; label: string; tone?: 'default' | 'danger' | 'success' }) {
-  const tones = { default: 'text-muted hover:bg-sand hover:text-ink', danger: 'text-danger hover:bg-danger/10', success: 'text-success hover:bg-success/10' }
+  const tones = { default: '', danger: 'danger', success: 'admin-icon-btn--success' }
   return (
-    <button type="button" title={label} aria-label={label} className={cn('inline-flex size-8 items-center justify-center rounded-lg transition disabled:opacity-40', tones[tone], className)} {...props}>
+    <button type="button" title={label} aria-label={label} className={cn('admin-icon-btn', tones[tone], className)} {...props}>
       <Icon name={icon} className="text-[20px]!" />
     </button>
   )
@@ -159,7 +208,7 @@ export function Dialog({ open, onClose, title, children, footer, side }: { open:
   }, [open, onClose])
   if (!open) return null
   return (
-    <div className={cn('fixed inset-0 z-[60] flex bg-ink/50', side ? 'justify-end' : 'items-center justify-center p-4')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={cn('admin-modal-backdrop', side ? 'justify-end' : 'items-center justify-center p-4')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-label={title} className={cn('flex max-h-full w-full flex-col bg-white shadow-xl', side ? 'max-w-xl' : 'max-w-2xl rounded-2xl')}>
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <h2 className="text-lg font-bold">{title}</h2>

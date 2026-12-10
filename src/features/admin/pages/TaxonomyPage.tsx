@@ -57,7 +57,7 @@ export function TaxonomyPage() {
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null)
   const [refreshing, setRefreshing] = useState(false)
 
-  useEffect(() => { document.title = 'Spatial Hierarchy — AMUN' }, [])
+  useEffect(() => { document.title = 'Spatial Hierarchy — VOYARA' }, [])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 2600)

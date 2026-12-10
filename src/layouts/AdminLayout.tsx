@@ -70,7 +70,7 @@ export function AdminLayout() {
         <main className="mx-auto w-full max-w-[1440px] flex-1 bg-[#faf6ef] px-5 pt-6 pb-10 sm:px-8 sm:pt-7 sm:pb-12">
           <Outlet />
         </main>
-        <Footer brand="AMUN" year={2025} contentClassName="py-10" />
+        <Footer brand="Voyara" year={2025} contentClassName="py-10" />
       </div>
     </div>
   )

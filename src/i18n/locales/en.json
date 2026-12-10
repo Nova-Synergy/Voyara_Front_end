@@ -18,7 +18,7 @@
     "userMenu": "User menu"
   },
   "home": {
-    "title": "Welcome to AMUN"
+    "title": "Welcome to Voyara"
   },
   "auth": {
     "email": "Email",
@@ -33,6 +33,8 @@
     "retry": "Try again",
     "empty": "Nothing to show",
     "notFound": "Page not found",
+    "notFoundDescription": "We couldn't find the page you're looking for at {{path}}. It may have been moved or deleted.",
+    "goBack": "Go back",
     "language": "العربية"
   },
   "footer": {

@@ -2,10 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Input } from '@/components/ui/Input'
-import { SelectField, Toggle } from '@/components/admin/AdminUi'
+import { Button, Icon, Input, SelectField, Toggle } from '@/components/admin/AdminUi'
 import type { AiConfig } from '../api/ai'
 
 const schema = z.object({

@@ -18,7 +18,7 @@
     "userMenu": "قائمة المستخدم"
   },
   "home": {
-    "title": "أهلاً بك في AMUN"
+    "title": "أهلاً بك في Voyara"
   },
   "auth": {
     "email": "البريد الإلكتروني",
@@ -33,6 +33,8 @@
     "retry": "حاول مرة أخرى",
     "empty": "لا توجد بيانات",
     "notFound": "الصفحة غير موجودة",
+    "notFoundDescription": "لا يمكننا العثور على الصفحة التي تبحث عنها عند {{path}}. ربما تم نقلها أو حذفها.",
+    "goBack": "العودة",
     "language": "English"
   },
   "footer": {
@@ -74,8 +76,9 @@
       "title": "الإشعارات",
       "markAllRead": "تعليم الكل كمقروء",
       "unread": "غير مقروء",
-      "unreadCount": "{{count}} إشعارات غير مقروءة"
-    },
+      "unreadCount": "{{count}} إشعارات غير مقروءة",
+      "readAll": "اقرأ الكل"
+},
     "account": {
       "menu": "قائمة الحساب",
       "profile": "ملفي الشخصي",

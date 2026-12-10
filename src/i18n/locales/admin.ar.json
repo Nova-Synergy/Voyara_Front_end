@@ -1,0 +1,426 @@
+{
+  "adminUi": {
+    "exportCsv": "تصدير إلى CSV",
+    "close": "إغلاق",
+    "selectAll": "تحديد الكل",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "delete": "حذف",
+    "cancel": "إلغاء",
+    "showing": "عرض من {{from}} إلى {{to}} من أصل {{total}}",
+    "previous": "السابق",
+    "pageOf": "الصفحة {{page}} من {{pages}}",
+    "next": "التالي"
+  },
+  "adminReviews": {
+    "eyebrow": "إشراف على المحتوى",
+    "title": "مراجعة التقييمات",
+    "subtitle": "مراجعة تقييمات المسافرين قبل نشرها على صفحات الوجهات.",
+    "search": "البحث في التقييمات",
+    "minRating": "الحد الأدنى للتقييم",
+    "anyRating": "أي تقييم",
+    "ratingAtLeast": "{{n}} نجوم فأكثر",
+    "col": {
+      "rating": "التقييم",
+      "review": "التقييم",
+      "author": "الكاتب",
+      "destination": "الوجهة",
+      "date": "التاريخ",
+      "userId": "معرف المستخدم"
+    },
+    "viewFull": "عرض التقييم الكامل",
+    "content": "المحتوى",
+    "auditRecord": "سجل التدقيق",
+    "auditNote": "ملاحظة الإشراف",
+    "reject": "رفض",
+    "approvePublish": "موافقة ونشر",
+    "deleteTitle": "حذف التقييم",
+    "deleteMessage": "سيتم حذف هذا التقييم نهائيًا ولا يمكن التراجع عن ذلك.",
+    "done": {
+      "approve": "تمت الموافقة على التقييم",
+      "reject": "تم رفض التقييم",
+      "hide": "تم إخفاء التقييم",
+      "restore": "تم استعادة التقييم",
+      "delete": "تم حذف التقييم"
+    },
+    "approveSelected": "الموافقة على {{count}} تقييمًا محددًا",
+    "autoClassify": "تصنيف تلقائي للمعلق",
+    "classified": "تم تصنيف {{count}} تقييمًا",
+    "status": {
+      "pending": "معلق",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض",
+      "reported": "مبلغ عنه",
+      "hidden": "مخفي"
+    },
+    "action": {
+      "approve": "موافقة",
+      "reject": "رفض",
+      "hide": "إخفاء",
+      "restore": "استعادة"
+    }
+  },
+  "adminPlaces": {
+    "eyebrow": "طلبات الأماكن",
+    "title": "مراجعة طلبات الأماكن",
+    "subtitle": "مراجعة الأماكن المقدمة من المسافرين والموافقة عليها أو رفضها أو طلب تعديل.",
+    "pendingCount": "{{count}} معلق",
+    "search": "البحث في الطلبات",
+    "status": {
+      "pending": "معلق",
+      "needsRevision": "يحتاج تعديل",
+      "approved": "موافق عليه",
+      "rejected": "مرفوض"
+    },
+    "tab": {
+      "all": "الكل",
+      "pending": "معلق",
+      "needsRevision": "يحتاج تعديل",
+      "approved": "موافق عليه"
+    },
+    "highPriority": "أولوية عالية",
+    "governorate": "المحافظة",
+    "assets": "{{count}} صورة",
+    "warning": {
+      "missingGeo": "إحداثيات ناقصة"
+    },
+    "requestRevision": "طلب تعديل",
+    "reject": "رفض",
+    "approveIndex": "موافقة وفهرسة",
+    "confirmNotify": "تأكيد وإخطار",
+    "category": "الفئة",
+    "summary": "ملخص",
+    "practicalNotes": "ملاحظات عملية",
+    "reasonLabel": "السبب",
+    "messageLabel": "رسالة للمساهم",
+    "reason": {
+      "duplicate": "مكرر",
+      "inaccurate": "تفاصيل غير دقيقة",
+      "lowQuality": "جودة منخفضة",
+      "outOfScope": "خارج النطاق",
+      "missingInfo": "معلومات ناقصة"
+    },
+    "messageRequired": "يجب كتابة رسالة عند الرفض أو طلب تعديل.",
+    "coordinates": "الإحداثيات",
+    "submittedBy": "أضاف",
+    "submittedOn": "تاريخ الإضافة"
+  },
+  "adminReports": {
+    "eyebrow": "الأمان والثقة",
+    "title": "قائمة البلاغات",
+    "subtitle": "مراجعة المحتوى المبلغ عنه واتخاذ اللازم للحفاظ على سلامة المنصة.",
+    "redacted": "تفاصيل المبلغ مخفية",
+    "resolveSelected": "إنهاء {{count}} بلاغًا محددًا",
+    "search": "البحث في البلاغات",
+    "type": "نوع الانتهاك",
+    "allTypes": "جميع الأنواع",
+    "allStatuses": "جميع الحالات",
+    "reset": "إعادة تعيين الفلاتر",
+    "col": {
+      "target": "الهدف",
+      "violation": "الانتهاك",
+      "reason": "السبب",
+      "reported": "تم الإبلاغ",
+      "actions": "الإجراءات"
+    },
+    "reporter": "المبلغ",
+    "confidential": "سري",
+    "violation": {
+      "inaccurateLogistics": "خدمات لوجستية غير دقيقة",
+      "guidelineBreach": "مخالفة الإرشادات",
+      "spam": "رسائل مزعجة",
+      "offensive": "محتوى مسيء"
+    },
+    "status": {
+      "pending": "معلق",
+      "actionTaken": "تم اتخاذ إجراء",
+      "resolved": "تم الحل",
+      "dismissed": "تم الرفض"
+    },
+    "action": {
+      "dismiss": "رفض",
+      "hide": "إخفاء المحتوى",
+      "warn": "إنذار المساهم",
+      "suspend": "إيقاف الحساب",
+      "resolve": "إنهاء"
+    },
+    "confirm": {
+      "dismiss": {
+        "title": "رفض البلاغ؟",
+        "message": "سيتم رفض البلاغ دون اتخاذ إجراء נוסף."
+      },
+      "hide": {
+        "title": "إخفاء المحتوى؟",
+        "message": "سيتم إخفاء المحتوى المبلغ عنه عن الظهور العام."
+      },
+      "warn": {
+        "title": "إنذار المساهم؟",
+        "message": "سيتم إرسال إنذار إلى المساهم."
+      },
+      "suspend": {
+        "title": "إيقاف الحساب؟",
+        "message": "سيتم إيقاف الحساب بانتظار المراجعة."
+      },
+      "resolve": {
+        "title": "إنهاء البلاغ؟",
+        "message": "سيتم تمييز البلاغ بأنه تم حله."
+      }
+    },
+    "stat": {
+      "pending": "معلق",
+      "actionTaken": "تم اتخاذ إجراء",
+      "logistics": "نزاعات لوجستية",
+      "resolved": "تم الحل",
+      "today": "{{count}} اليوم",
+      "past48": "خلال 48 ساعة",
+      "transit": "متعلق بالنقل",
+      "sla": "مستوى الخدمة {{value}}%"
+    },
+    "policyTitle": "سياسة المعالجة",
+    "policyBody": "تقوم فريق العمليات بمراجعة البلاغات. الإجراءات التدميرية تتطلب تأكيدًا وتسجل للتدقيق."
+  },
+  "adminTransport": {
+    "eyebrow": "النقل والمواصلات",
+    "title": "سجل النقل",
+    "subtitle": "إدارة خطوط النقل العام والتنظيمية، والتعريفات، والمناطق، والمواعيد.",
+    "new": "إضافة خط نقل",
+    "export": "تصدير إلى CSV",
+    "registry": "سجل النقل",
+    "entries": "{{count}} سجلًا",
+    "col": {
+      "system": "النظام",
+      "zone": "المنطقة",
+      "tariff": "التعرفة",
+      "schedule": "المواعيد"
+    },
+    "edit": "تعديل",
+    "configure": "تكوين سجل نقل",
+    "form": {
+      "city": "المدينة",
+      "type": "النوع",
+      "name": "الاسم",
+      "zoneDetail": "المنطقة / الحي",
+      "description": "الوصف",
+      "cost": "التسعير",
+      "min": "أدنى أجرة",
+      "max": "أعلى أجرة",
+      "unit": "الوحدة",
+      "hours": "ساعات التشغيل",
+      "nodes": "المحطات / العقد",
+      "notes": "ملاحظات",
+      "active": "نشط",
+      "activeHint": "يُعرض للمسافرين عند التفعيل",
+      "addNode": "إضافة محطة",
+      "save": "حفظ",
+      "node": "محطة {{n}}"
+    },
+    "nodesCount": "{{count}} محطة",
+    "allCities": "جميع المدن",
+    "allTypes": "جميع الأنواع",
+    "statusFilter": {
+      "all": "الكل",
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "search": "البحث في السجل",
+    "stat": {
+      "active": "خطوط نشطة",
+      "coverage": "المدن المغطاة",
+      "tariff": "تغطية التعرفات",
+      "nodes": "المحطات والعقد",
+      "registered": "{{count}} سجلًا مسجلاً",
+      "governorates": "في جميع المحافظات",
+      "regulated": "تعرفات منظمة رسميًا",
+      "docks": "أرصفة ومحطات"
+    },
+    "city": {
+      "cairo": "القاهرة",
+      "alexandria": "الإسكندرية",
+      "luxor": "الأقصر",
+      "aswan": "أسوان",
+      "redSea": "البحر الأحمر وسيناء"
+    },
+    "type": {
+      "metro": "مترو",
+      "bus": "حافلة",
+      "taxi": "تاكسي",
+      "rideHail": "تطبيقات التوصيل",
+      "boat": "قارب / فلوكة",
+      "private": "نقل خاص",
+      "tram": "ترام"
+    },
+    "maxRateError": "يجب أن تكون الأجرة الأكبر مساوية للأدنى أو أكبر منها"
+  },
+  "adminAi": {
+    "eyebrow": "عمليات الذكاء الاصطناعي",
+    "title": "إدارة الذكاء الاصطناعي",
+    "subtitle": "مراقبة الأخطاء والمحادثات، وضبط تكوين المساعد.",
+    "operational": "Working",
+    "ping": "استجابة في {{ms}} مللي ثانية",
+    "flush": "مسح ذاكرة التخزين المؤقت",
+    "flushed": "تم مسح الذاكرة المؤقتة",
+    "kpi": {
+      "conversations": "المحادثات",
+      "response": "متوسط وقت الاستجابة",
+      "errorRate": "معدل الخطأ",
+      "activeUsers": "المستخدمون النشطون اليوم",
+      "conversationsHint": "تغيير بنسبة {{value}}%",
+      "responseHint": "±{{ms}} مللي ثانية",
+      "errorHint": "مستوى الخدمة {{value}}%",
+      "concurrent": "{{count}} جلسة متزامنة"
+    },
+    "tab": {
+      "conversations": "المحادثات",
+      "errors": "الأخطاء",
+      "config": "التكوين"
+    },
+    "conversations": {
+      "title": "المحادثات",
+      "subtitle": "جلسات المساعد الأخيرة عبر قنوات المسافرين.",
+      "flaggedOnly": "المعلّمة فقط",
+      "yes": "معلّمة — {{reason}}",
+      "no": "غير معلّمة",
+      "view": "عرض",
+      "col": {
+        "session": "الجلسة",
+        "started": "البدء",
+        "messages": "الرسائل",
+        "intent": "النية",
+        "flagged": "علامة"
+      }
+    },
+    "errors": {
+      "title": "الأخطاء",
+      "subtitle": "أخطاء الذكاء الاصطناعي غير محلولة وأحداث حدود المعدل حسب العقدة.",
+      "open": "{{count}} مفتوح",
+      "col": {
+        "time": "الوقت",
+        "error": "الخطأ",
+        "node": "العقدة",
+        "severity": "الشدة",
+        "status": "الحالة"
+      },
+      "severity": {
+        "low": "منخفض",
+        "medium": "متوسط",
+        "high": "عالي"
+      },
+      "resolved": "محلول",
+      "investigating": "تحت التحقيق"
+    },
+    "config": {
+      "title": "تكوين المساعد",
+      "subtitle": "تغيير حدود التوليد، وحدود المعدل، ومفاتيح الأمان، ومدة الاحتفاظ بالبيانات.",
+      "maxMessages": "الحد الأقصى للرسائل لكل جلسة",
+      "maxMessagesHint": "حد أعلى لكل جلسة محادثة.",
+      "rateLimit": "حد المعدل لكل عنوان IP",
+      "rateLimitHint": "طلبات في الدقيقة لكل عنوان IP.",
+      "range": "يجب أن تكون القيمة بين {{min}} و{{max}}",
+      "switches": "مفاتيح الأمان",
+      "fairPriceVision": "رؤية السعر العادل",
+      "fairPriceVisionHint": "تمكين التحقق من أسعار التذكارات باستخدام الرؤية.",
+      "emergencyAutoEscalation": "التصعيد التلقائي للطوارئ",
+      "emergencyAutoEscalationHint": "تصعيد الاستفسارات الحرجة أمنًا إلى الموظفين.",
+      "multilingualFallback": "البديل متعدد اللغات",
+      "multilingualFallbackHint": "الرجوع إلى اللغات المدعومة عند عدم اليقين.",
+      "retention": "مدة الاحتفاظ بالبيانات (أيام)",
+      "retention30": "30 يومًا",
+      "retention60": "60 يومًا",
+      "retention90": "90 يومًا",
+      "apply": "تطبيق",
+      "saved": "تم حفظ التكوين"
+    },
+    "inspector": {
+      "title": "محادثة {{id}} · {{user}}",
+      "readOnly": "للقراءة فقط",
+      "prompt": "النص المطلوب",
+      "response": "الاستجابة",
+      "latency": "وقت الاستجابة",
+      "tokens": "الوحدات",
+      "safety": "السلامة",
+      "node": "العقدة: {{node}}",
+      "export": "تصدير JSON"
+    }
+  },
+  "adminCulture": {
+    "eyebrow": "الإرشاد الثقافي",
+    "title": "القواعد الثقافية",
+    "subtitle": "إدارة القواعد الثقافية ونصائح السفر للوجهات في جميع أنحاء مصر.",
+    "new": "إضافة قاعدة",
+    "editTitle": "تعديل القاعدة",
+    "activeDecrees": "{{count}} قرارًا ساريًا",
+    "search": "البحث في القواعد",
+    "col": {
+      "rule": "القاعدة",
+      "category": "الفئة",
+      "scope": "النطاق",
+      "reviewed": "آخر مراجعة",
+      "authority": "الجهة المصدرة"
+    },
+    "showing": "عرض {{count}} من أصل {{total}} قاعدة",
+    "stat": {
+      "total": "إجمالي القواعد",
+      "country": "على مستوى الدولة",
+      "local": "محلي / موقع محدد",
+      "pending": "قواعد مسودة",
+      "countryHint": "تسري على مستوى مصر",
+      "localHint": "مدينة أو موقع محدد",
+      "pendingHint": "في انتظار المراجعة"
+    },
+    "form": {
+      "title": "العنوان",
+      "reference": "رقم المرجع",
+      "lastReviewed": "آخر مراجعة",
+      "category": "الفئة",
+      "scope": "النطاق",
+      "scopeTarget": "هدف النطاق",
+      "fullText": "النص الكامل",
+      "authority": "الجهة المصدرة",
+      "source": "المصدر",
+      "summary": "ملخص المسافر",
+      "summaryHint": "نسخة بلغة بسيطة تُعرض للمسافرين.",
+      "publishing": "نشر القاعدة",
+      "live": "مفعل",
+      "notLive": "مسودة أو مؤرشف",
+      "save": "حفظ"
+    },
+    "allCategories": "جميع الفئات",
+    "allScopes": "جميع النطاقات",
+    "allStatuses": "جميع الحالات",
+    "category": {
+      "photography": "التصوير",
+      "dressCode": "كود اللباس",
+      "religious": "ديني",
+      "legal": "قانوني",
+      "behavioral": "سلوكي"
+    },
+    "scopeOption": {
+      "country": "الدولة",
+      "city": "المدينة",
+      "specific": "موقع محدد"
+    },
+    "status": {
+      "active": "نشط",
+      "draft": "مسودة",
+      "archived": "مؤرشف"
+    },
+    "edit": "تعديل",
+    "markReviewed": "علامة تمت المراجعة",
+    "archive": "أرشفة",
+    "restore": "استعادة",
+    "note": {
+      "verification": {
+        "title": "التحقق",
+        "body": "تسجيل تغييرات حالات القواعد وعرضها على فريق المحتوى."
+      },
+      "sync": {
+        "title": "المزامنة",
+        "body": "تُنشر القواعد المنشورة على الموقع الحي خلال ساعة واحدة."
+      },
+      "hotline": {
+        "title": "خط الساخن",
+        "body": "يمكن للسياح الاتصال بشرطة السياحة على الرقم 126 للمساعدة العاجلة."
+      }
+    }
+  }
+}

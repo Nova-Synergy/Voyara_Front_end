@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Icon } from '@/components/ui/Icon'
-import { Dialog, FilterBar, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, Tabs, TextareaField } from '@/components/admin/AdminUi'
+import {
+  Badge, Button, Dialog, FilterBar, Icon, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, Tabs, TextareaField,
+} from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { downloadCsv } from '@/lib/download'
 import { formatDate } from '@/lib/format'
@@ -47,7 +46,7 @@ export function PlaceRequestsPage() {
   }
 
   return (
-    <div>
+    <div className="admin-page">
       <PageHeader
         eyebrow={t('adminPlaces.eyebrow')}
         title={t('adminPlaces.title')}
