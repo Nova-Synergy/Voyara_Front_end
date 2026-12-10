@@ -3,9 +3,10 @@ import { addDay, addStop, getJourney, regenerateJourney, removeStop } from '../a
 
 export const journeyKey = ['journey']
 
-export const useJourney = (id?: string) => useQuery({
+export const useJourney = (id?: string, enabled = true) => useQuery({
   queryKey: id ? [...journeyKey, id] : journeyKey,
   queryFn: () => getJourney(id),
+  enabled,
 })
 
 export function useAddStop(journeyId: string) {
