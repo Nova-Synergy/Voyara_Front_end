@@ -1,0 +1,16 @@
+/** Token returned by the mock login for the sample admin account. */
+export const MOCK_ADMIN_TOKEN = 'mock-admin-token'
+
+const ROLE_CLAIMS = ['role', 'roles', 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role']
+
+/** True when the token belongs to an admin: the mock admin token, or a JWT whose role claim contains "Admin". */
+export function isAdminToken(token: string | null): boolean {
+  if (!token) return false
+  if (token === MOCK_ADMIN_TOKEN) return true
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1].replaceAll('-', '+').replaceAll('_', '/'))) as Record<string, unknown>
+    return ROLE_CLAIMS.some((claim) => [payload[claim]].flat().some((role) => String(role).toLowerCase() === 'admin'))
+  } catch {
+    return false
+  }
+}
