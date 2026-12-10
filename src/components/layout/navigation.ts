@@ -2,6 +2,7 @@ import { paths } from '@/routes/paths'
 
 export const mainNav = [
   { to: paths.destinations, key: 'nav.explore' },
+  { to: paths.aroundMe, key: 'nav.aroundMe' },
   { to: paths.guides, key: 'nav.experts' },
   { to: paths.journey, key: 'nav.journey' },
   { to: paths.favorites, key: 'nav.favorites' },

@@ -1,0 +1,86 @@
+{
+  "around": {
+    "breadcrumbLabel": "Breadcrumb",
+    "title": "Around Me",
+    "demoRadar": "Sample nearby guide",
+    "kicker": "YOUR LOCAL AREA",
+    "heading": "Places & services around you",
+    "description": "Find helpful services, local dining, landmarks, and transport close to your current location.",
+    "useLocation": "Use my location",
+    "locating": "Finding location...",
+    "radius": "Search radius",
+    "withinRadius": "Within {{radius}} km",
+    "locationUnsupported": "Location services are not available in this browser.",
+    "locationDenied": "Location permission was denied. Allow location access in your browser and try again.",
+    "locationTimeout": "Your location could not be found in time. Please try again.",
+    "locationFailed": "We couldn't get your location. Please try again.",
+    "sampleNotice": "Location access updates your coordinates, but the places shown are sample listings centered around Luxor and are not live search results.",
+    "categories": {
+      "all": "All ({{count}})",
+      "police": "Tourist Police",
+      "pharmacy": "Pharmacies",
+      "dining": "Dining",
+      "landmark": "Landmarks",
+      "transit": "Transit",
+      "money": "ATMs & exchange"
+    },
+    "mapLabel": "Illustrative map of Luxor",
+    "mapRegion": "Luxor East Bank · Sample map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "mapDisclaimer": "Illustrative map · not to scale",
+    "clearSelection": "Clear selected place",
+    "mapPin": "{{name}}, {{distance}} kilometres away",
+    "distance": "{{distance}} km",
+    "nearest": "Nearby places",
+    "results": "{{count}} results",
+    "sortedByWalk": "Sorted by walk time",
+    "emptyTitle": "No places in this radius",
+    "emptyDescription": "Try a larger radius or choose another category.",
+    "resetFilters": "Reset filters",
+    "walkDistance": "{{distance}} km away · {{minutes}} min walk",
+    "call": "Call 126",
+    "directions": "Directions",
+    "safetyTitle": "Explore with confidence",
+    "safetyDescription": "For urgent assistance in Egypt, contact the Tourist Police at 126.",
+    "safetyLink": "Call Tourist Police",
+    "places": {
+      "Tourist Police Desk": {
+        "name": "Tourist Police Desk",
+        "description": "Tourism assistance and multilingual support for visitors.",
+        "status": "Open 24/7",
+        "detail": "Emergency line 126"
+      },
+      "Al-Nile Pharmacy": {
+        "name": "Al-Nile Pharmacy",
+        "description": "A nearby pharmacy for everyday travel essentials.",
+        "status": "Open now",
+        "detail": "Accepts cards"
+      },
+      "The Terraces": {
+        "name": "The Terraces",
+        "description": "Relaxed dining with Nile views and Egyptian favourites.",
+        "status": "4.9 · 184 reviews",
+        "detail": "Egyptian cuisine"
+      },
+      "Luxor Temple": {
+        "name": "Luxor Temple",
+        "description": "Historic temple complex on the east bank of the Nile.",
+        "status": "Open until 21:00",
+        "detail": "Landmark"
+      },
+      "Corniche Felucca Dock": {
+        "name": "Corniche Felucca Dock",
+        "description": "River crossing point for trips to the west bank.",
+        "status": "Local transit",
+        "detail": "Ask about fares"
+      },
+      "Banque Misr ATM": {
+        "name": "Banque Misr ATM",
+        "description": "ATM and currency services near the city centre.",
+        "status": "ATM",
+        "detail": "Visa · Mastercard"
+      }
+    }
+  }
+}
