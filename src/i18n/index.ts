@@ -3,6 +3,8 @@ import { initReactI18next } from 'react-i18next'
 import accountAr from './locales/account.ar.json'
 import accountEn from './locales/account.en.json'
 import ar from './locales/ar.json'
+import guidesAr from './locales/guides.ar.json'
+import guidesEn from './locales/guides.en.json'
 import en from './locales/en.json'
 
 const LANGUAGE_KEY = 'voyara.lang'
@@ -18,7 +20,7 @@ i18n.on('languageChanged', (language) => {
 })
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: { ...en, ...accountEn } }, ar: { translation: { ...ar, ...accountAr } } },
+  resources: { en: { translation: { ...en, ...accountEn, ...guidesEn } }, ar: { translation: { ...ar, ...accountAr, ...guidesAr } } },
   lng: localStorage.getItem(LANGUAGE_KEY) ?? 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
