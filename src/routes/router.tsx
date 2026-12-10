@@ -13,6 +13,7 @@ import { HomePage } from './HomePage'
 import { NotFoundPage } from './NotFoundPage'
 import { paths } from './paths'
 import { ProtectedRoute } from './ProtectedRoute'
+import { adminRoutes } from './adminRoutes'
 
 export const router = createBrowserRouter([
   {
@@ -39,14 +40,7 @@ export const router = createBrowserRouter([
   },
   {
     // TODO: also check the admin role once the token format is known
-    element: <ProtectedRoute />,
-    children: [
-      {
-        element: <AdminLayout />,
-        children: [
-          // Admin pages, e.g. { path: paths.adminReports, element: <ReportsQueuePage /> }
-        ],
-      },
-    ],
+    element: <AdminLayout />,
+    children: adminRoutes,
   },
 ])
