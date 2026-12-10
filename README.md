@@ -2,59 +2,92 @@
 
 React + TypeScript + Tailwind CSS frontend for the Voyara .NET backend.
 
-## التشغيل
-مطلوب **Node.js 22.22 أو أحدث** (اتأكد بـ `node -v`).
+## Getting Started
+
+**Node.js 22.22 or later is required.** Verify your installed version using `node -v`.
+
 ```bash
 npm install
-cp .env.example .env     # في Windows CMD: copy .env.example .env
-npm run dev              # http://localhost:5173
+cp .env.example .env
+npm run dev
 ```
-عدّل `BACKEND_URL` في `.env` ليطابق عنوان الباك اند عندك، ثم أعد تشغيل `npm run dev`.
 
-| الأمر | الوظيفة |
+For Windows CMD, use:
+
+```cmd
+copy .env.example .env
+```
+
+The application will be available at:
+
+`http://localhost:5173`
+
+Update `BACKEND_URL` in your `.env` file to match your backend URL, then restart the development server using `npm run dev`.
+
+## Available Scripts
+
+| Command | Description |
 |---|---|
-| `npm run dev` | تشغيل المشروع |
-| `npm run build` | فحص الأنواع وعمل build |
-| `npm run lint` | فحص الكود |
-| `npm run api:types` | توليد أنواع TypeScript من Swagger (الباك لازم يكون شغال؛ عدّل البورت في package.json) |
+| `npm run dev` | Start the development server |
+| `npm run build` | Run type checking and generate the production build |
+| `npm run lint` | Run code quality checks |
+| `npm run api:types` | Generate TypeScript types from Swagger (the backend must be running; update the port in `package.json` if necessary) |
 
-## الاستراكشر
-```
+## Project Structure
+
+```text
 src/
-  api/          إعداد axios ومعالجة الأخطاء
-  app/          الـ providers
-  components/   مكونات مشتركة (ui و feedback و layout)
-  features/     فولدر لكل feature: api, components, hooks, pages
-  i18n/         الترجمة (en, ar)
-  layouts/      شكل الصفحات العام
-  lib/ hooks/ types/
-  routes/       الراوتس والصفحات العامة
-  styles/       Tailwind وألوان التصميم
+  api/          Axios configuration and error handling
+  app/          Application providers
+  components/   Shared components (ui, feedback, and layout)
+  features/     Feature-specific modules: api, components, hooks, pages
+  i18n/         Translations (en, ar)
+  layouts/      Shared application layouts
+  lib/          Shared utilities and configurations
+  hooks/        Shared React hooks
+  types/        Shared TypeScript types
+  routes/       Routing and public pages
+  styles/       Tailwind configuration and design colors
 ```
 
-## قواعد الفريق
-- كل feature داخل فولدرها، والمشترك فقط في `components`.
-- طلبات الـ API تتم من خلال `api` في `src/api/client.ts` ومع React Query.
-- أي نص ظاهر يُضاف في `en.json` و `ar.json`.
-- استخدم `ms-` `me-` `ps-` `pe-` `text-start` بدل left/right علشان الـ RTL.
-- استخدم ألوان `@theme` (مثل `bg-primary` و `bg-brand`) ولا تكتب أكواد ألوان في الصفحات.
-- كل شاشة بيانات تعرض حالات loading و error و empty.
-- كل مهمة في branch منفصل `feature/<name>` ثم Pull Request.
+## Team Guidelines
 
-## إضافة صفحة جديدة
-1. اعمل الدالة في `features/<name>/api`.
-2. اعمل hook بـ `useQuery` أو `useMutation` في `features/<name>/hooks`.
-3. اعمل الصفحة في `features/<name>/pages`.
-4. سجّلها في `src/routes/router.tsx` (داخل `ProtectedRoute` لو محتاجة تسجيل دخول).
+- Keep each feature inside its own folder. Only shared components should be placed in `components`.
+- All API requests must go through the API client in `src/api/client.ts` and use React Query.
+- Every user-facing text string must be added to both `en.json` and `ar.json`.
+- Use logical CSS properties such as `ms-`, `me-`, `ps-`, `pe-`, and `text-start` instead of `left` and `right` to ensure proper RTL support.
+- Use colors defined in `@theme` (such as `bg-primary` and `bg-brand`). Avoid hardcoding color values directly in pages.
+- Every data-driven screen must handle the following states:
+  - Loading
+  - Error
+  - Empty
+- Each task must be developed in a separate branch following the naming convention `feature/<name>`, then submitted through a Pull Request (PR).
 
-## لازم يتراجع مع الباك اند
-- endpoint وشكل الـ response للـ login (`features/auth/api/login.ts` و `types.ts`). المفترض حاليًا `POST /api/auth/login` ويرجع `{ token }`.
-- شكل الـ pagination في `types/common.ts`.
-- اسم المنتج في `src/lib/brand.ts` و `index.html` (التصميم مكتوب فيه AMUN).
+## Adding a New Page
 
-## التصميم
-- كود كل شاشة من Stitch في `design/` (مرجع فقط)، والتقسيمة في `PAGES.md`.
-- أسماء الألوان والخطوط والمسافات نفس Stitch، فالـ classes ممكن تتنسخ. غيّر `class` إلى `className` وقفّل التاجات المفتوحة.
-- لتغيير حجم أيقونة استخدم `!` مثل `text-[18px]!` لأن CSS خط الأيقونات بيغلب Tailwind.
-- متنسخش الـ navbar والـ footer والـ sidebar، موجودين جاهزين في الـ layouts.
-- في صفحات الأدمن وغيرها لو لقيت لون مكتوب كـ hex استبدله بالـ token (`#0e696b` = `brand`، `#c9932e` = `gold`، `#faf6ef` = `sand`).
+1. Create the API function inside `features/<name>/api`.
+2. Create a React Query hook using `useQuery` or `useMutation` inside `features/<name>/hooks`.
+3. Create the page inside `features/<name>/pages`.
+4. Register the new route in `src/routes/router.tsx`. Wrap it inside `ProtectedRoute` if authentication is required.
+
+## Items That Must Be Reviewed with the Backend Team
+
+- **Login endpoint and response structure** (`features/auth/api/login.ts` and `types.ts`).
+  - The currently expected endpoint is `POST /api/auth/login`.
+  - The expected response format is `{ token }`.
+- **Pagination response structure** in `types/common.ts`.
+- **Product branding:** Verify the product name in `src/lib/brand.ts` and `index.html`. The current design still uses the name `AMUN`.
+
+## Design Guidelines
+
+- The Stitch design code for each screen is available inside the `design/` directory for reference only. The overall page breakdown is documented in `PAGES.md`.
+- Colors, fonts, and spacing should match the original Stitch designs. You can reuse the existing CSS classes, but remember to:
+  - Change `class` to `className`.
+  - Close any unclosed JSX tags.
+- To override icon sizes, use `!` in Tailwind classes (e.g., `text-[18px]!`) because the icon font CSS may override Tailwind styles.
+- Do not copy the navbar, footer, or sidebar from the Stitch designs. These components are already implemented in the shared layouts.
+- In admin pages and other screens, replace any hardcoded hexadecimal colors with the corresponding theme tokens:
+  - `#0e696b` → `brand`
+  - `#c9932e` → `gold`
+  - `#faf6ef` → `sand`
+
