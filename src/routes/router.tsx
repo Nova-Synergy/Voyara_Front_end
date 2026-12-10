@@ -9,7 +9,9 @@ import { AroundMePage } from '@/features/around-me/pages/AroundMePage'
 import { GuideChatPage } from '@/features/guides/pages/GuideChatPage'
 import { GuideDashboardPage } from '@/features/guides/pages/GuideDashboardPage'
 import { GuideRequestPage } from '@/features/guides/pages/GuideRequestPage'
+import { CulturePage } from '@/features/culture/pages/CulturePage'
 import { MyJourneyPage } from '@/features/journey/pages/MyJourneyPage'
+import { DiningStaysPage } from '@/features/places/pages/DiningStaysPage'
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
 import { ProfilePage } from '@/features/profile/pages/ProfilePage'
 import { WriteReviewPage } from '@/features/reviews/pages/WriteReviewPage'
@@ -37,7 +39,8 @@ export const router = createBrowserRouter([
       // Guides: browsing and a guide's profile are public, requesting and chatting need login
       { path: paths.guides, element: <GuideDashboardPage /> },
       { path: paths.guideDetails, element: <GuideRequestPage /> },
-      { path: paths.aroundMe, element: <AroundMePage /> },
+      { path: paths.culture, element: <CulturePage /> },
+      { path: paths.diningStays, element: <DiningStaysPage /> },
       {
         element: <ProtectedRoute />,
         children: [
