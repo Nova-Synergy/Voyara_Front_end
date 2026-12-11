@@ -1,10 +1,10 @@
 import { api } from '@/api/client'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
-import type { LoginResponse, RegisterRequest, ResetPasswordRequest } from '../types'
+import type { LoginResponse, RegisteredUserResponse, RegisterRequest, ResetPasswordRequest } from '../types'
 
-export async function register(request: RegisterRequest): Promise<LoginResponse> {
+export async function register(request: RegisterRequest): Promise<LoginResponse | RegisteredUserResponse> {
   if (USE_MOCKS) return mockResponse({ token: 'mock-token' })
-  const { data } = await api.post<LoginResponse>('/auth/register', request)
+  const { data } = await api.post<RegisteredUserResponse>('/auth/register', request)
   return data
 }
 

@@ -193,7 +193,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
               </a>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Link to={`${paths.report}?type=place&id=${encodeURIComponent(destination.id)}`} aria-label="Report this destination or inaccurate information" className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-outline-variant/50 px-3 text-label-md text-on-surface-variant shadow-sm transition-colors hover:border-error hover:bg-error-container/40 hover:text-error">
+              <Link to={`${paths.report}?type=destination&id=${encodeURIComponent(destination.id)}`} aria-label="Report this destination or inaccurate information" className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-outline-variant/50 px-3 text-label-md text-on-surface-variant shadow-sm transition-colors hover:border-error hover:bg-error-container/40 hover:text-error">
                 <Icon name="flag" className="text-[18px]!" />
                 <span>Report</span>
               </Link>

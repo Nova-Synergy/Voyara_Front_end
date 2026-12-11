@@ -1,5 +1,5 @@
 // TODO: match with the backend (Swagger)
-export const REPORT_TYPES = ['review', 'place', 'tip'] as const
+export const REPORT_TYPES = ['review', 'destination', 'tip'] as const
 export type ReportTargetType = (typeof REPORT_TYPES)[number]
 
 export const REPORT_REASONS = ['inaccurate_logistics', 'spam_promotion', 'offensive_insensitive', 'other_issue'] as const

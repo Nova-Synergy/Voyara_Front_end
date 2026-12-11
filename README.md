@@ -70,12 +70,12 @@ src/
 3. Create the page inside `features/<name>/pages`.
 4. Register the new route in `src/routes/router.tsx`. Wrap it inside `ProtectedRoute` if authentication is required.
 
-## Items That Must Be Reviewed with the Backend Team
+## Backend Integration
 
-- **Login endpoint and response structure** (`features/auth/api/login.ts` and `types.ts`).
-  - The currently expected endpoint is `POST /api/auth/login`.
-  - The expected response format is `{ token }`.
-- **Pagination response structure** in `types/common.ts`.
+- The Axios client defaults to `/api/v1`; the Vite development proxy forwards `/api` to `BACKEND_URL`.
+- Login reads the backend's `accessToken`. Registration returns a user record and then directs the user to sign in.
+- Mock mode is enabled by default. Set `VITE_USE_MOCKS=false` to use the configured backend; mock-only success does not verify a live endpoint.
+- Several feature endpoints and DTOs still need backend reconciliation. See [PAGES.md](./PAGES.md#backend-integration-status) for the inspected route contracts and known limitations.
 - **Product branding:** Verify the product name in `src/lib/brand.ts` and `index.html`. The current design still uses the name `VOYARA`.
 
 ## Design Guidelines

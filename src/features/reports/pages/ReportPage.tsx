@@ -26,18 +26,18 @@ export function ReportPage() {
 function Report({ type, id }: { type: ReportTargetType; id: string }) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const target = useReportTarget(type, id)
+  const target = useReportTarget(type, id, USE_MOCKS)
   const [isSent, setSent] = useState(false)
   const goBack = () => void navigate(-1)
 
-  if (target.isPending) return <LoadingState />
-  if (target.isError) return <ErrorState onRetry={() => void target.refetch()} />
+  if (USE_MOCKS && target.isPending) return <LoadingState />
+  if (USE_MOCKS && target.isError) return <ErrorState onRetry={() => void target.refetch()} />
   const item = target.data
 
   return (
     <div className="mx-auto max-w-[520px] space-y-5">
       <PageBackground />
-      <article className="space-y-2 rounded-xl bg-surface-container-lowest p-5 shadow-sm">
+      {item && <article className="space-y-2 rounded-xl bg-surface-container-lowest p-5 shadow-sm">
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-tertiary-fixed text-headline-sm text-on-tertiary-fixed">{item.authorName.charAt(0)}</span>
@@ -50,7 +50,7 @@ function Report({ type, id }: { type: ReportTargetType; id: string }) {
         </header>
         <p dir="auto" className="line-clamp-4 text-body-md text-on-surface">{item.text}</p>
         {item.destinationName && <p className="flex items-center gap-1.5 text-label-md text-on-surface-variant"><Icon name="location_on" className="text-[16px]! text-brand" />{item.destinationName}</p>}
-      </article>
+      </article>}
 
       <section aria-labelledby="report-title" className="relative space-y-5 rounded-xl bg-surface-container-lowest p-6 shadow-lg sm:p-8">
         {isSent ? (
@@ -68,7 +68,7 @@ function Report({ type, id }: { type: ReportTargetType; id: string }) {
               <h1 id="report-title" className="text-headline-md tracking-tight text-on-surface">{t('report.title')}</h1>
               <p className="text-body-md text-on-surface-variant">{t('report.subtitle')}</p>
             </div>
-            <ReportForm targetType={item.type} targetId={item.id} onSent={() => setSent(true)} onCancel={goBack} />
+            <ReportForm targetType={type} targetId={id} onSent={() => setSent(true)} onCancel={goBack} />
           </>
         )}
       </section>

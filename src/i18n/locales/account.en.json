@@ -28,7 +28,10 @@
     "signIn": {
       "title": "Welcome back to {{name}}",
       "subtitle": "Enter your credentials to access your saved journeys.",
-      "failed": "Invalid email or password. Please verify and try again.",
+      "emailOrUsername": "Email or username",
+      "identifierPlaceholder": "Email or username",
+      "failed": "Invalid email, username, or password. Please verify and try again.",
+      "registered": "Your account was created. Sign in to continue setting up your profile.",
       "remember": "Remember me",
       "forgot": "Forgot password?",
       "submit": "Sign In",
@@ -124,7 +127,8 @@
         "hours": "Hours update",
         "transit": "Transit notification",
         "tip": "Discovery tip",
-        "advisory": "Travel advisory"
+        "advisory": "Travel advisory",
+        "general": "Notification"
       }
     },
     "favorites": {

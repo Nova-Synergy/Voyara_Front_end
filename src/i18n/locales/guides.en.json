@@ -225,7 +225,53 @@
       "text": "Verified tickets, registered Egyptologist guides, and synchronized shuttle timings."
     },
     "summary_one": "{{days}} days · {{count}} destination planned",
-    "summary_other": "{{days}} days · {{count}} destinations planned"
+    "summary_other": "{{days}} days · {{count}} destinations planned",
+    "daysCount_one": "{{count}} day",
+    "daysCount_other": "{{count}} days",
+    "stopNumber": "Stop {{number}}",
+    "stopsPlanned_one": "{{count}} stop planned",
+    "stopsPlanned_other": "{{count}} stops planned",
+    "travelers_one": "{{count}} traveler",
+    "travelers_other": "{{count}} travelers",
+    "removeStop": "Remove {{name}}",
+    "cancel": "Cancel",
+    "addStop": {
+      "title": "Add a stop",
+      "name": "Place name",
+      "namePlaceholder": "e.g. Luxor Temple",
+      "start": "Start time",
+      "end": "End time",
+      "submit": "Add stop"
+    },
+    "ideasTitle": "Quick ideas",
+    "ideas": {
+      "freeTime": "Leave more free time",
+      "riverside": "Add a riverside stop",
+      "shade": "Plan a shaded break"
+    },
+    "hub": {
+      "home": "Home",
+      "crumb": "Trip hub",
+      "kicker": "Your itinerary",
+      "title": "Your trip: {{name}}",
+      "exportPdf": "Print / save as PDF",
+      "share": "Copy trip link",
+      "addPlace": "Add a place",
+      "activeTrip": "Active trip",
+      "addDay": "Add day",
+      "addStop": "Add a stop",
+      "addStopToDay": "Add a stop to day {{number}}",
+      "adjustTitle": "Adjust your itinerary",
+      "adjustText": "Describe a change you would like to make.",
+      "instant": "Quick adjustment",
+      "dayLabel": "Day {{number}} · {{date}} — {{title}}",
+      "onSite": "{{hours}} hours on site",
+      "transitKm": "{{km}} km in transit",
+      "weather": "Weather: {{value}}",
+      "emptyTitle": "No stops planned for this day",
+      "emptyText": "Add a place to start building this day.",
+      "noDays": "This trip has no days yet."
+    }
   },
   "tourGuides": {
     "title": "Tour Guide Management",

@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { z } from 'zod'
 import { getErrorMessage } from '@/api/errors'
 import { Logo } from '@/components/layout/Logo'
@@ -10,6 +10,7 @@ import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { APP_NAME } from '@/lib/brand'
+import { USE_MOCKS } from '@/lib/mock'
 import { paths } from '@/routes/paths'
 import { login } from '../api/login'
 import { TextField } from '../components/fields'
@@ -17,7 +18,7 @@ import { useAuth } from '../context'
 import { emailField } from '../schemas'
 
 const schema = z.object({
-  email: emailField,
+  email: USE_MOCKS ? z.string().min(1, 'acc.errors.required') : emailField,
   password: z.string().min(1, 'acc.errors.required'),
   remember: z.boolean(),
 })
@@ -26,7 +27,17 @@ type FormValues = z.infer<typeof schema>
 export function SignInPage() {
   const { t } = useTranslation()
   const { signIn } = useAuth()
+  const location = useLocation()
   const navigate = useNavigate()
+  const navigationState = location.state as {
+    registrationComplete?: boolean
+    from?: { pathname?: string; search?: string; hash?: string }
+  } | null
+  const registrationComplete = navigationState?.registrationComplete === true
+  const returnPath = navigationState?.from?.pathname
+  const returnTo = returnPath?.startsWith('/') && !returnPath.startsWith('//') && returnPath !== paths.signIn
+    ? `${returnPath}${navigationState?.from?.search ?? ''}${navigationState?.from?.hash ?? ''}`
+    : paths.home
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { email: '', password: '', remember: true },
@@ -35,7 +46,7 @@ export function SignInPage() {
     mutationFn: ({ email, password }: FormValues) => login({ email, password }),
     onSuccess: ({ token }, values) => {
       signIn(token, values.remember)
-      void navigate(paths.home, { replace: true })
+      void navigate(registrationComplete ? paths.onboarding : returnTo, { replace: true })
     },
   })
 
@@ -56,8 +67,17 @@ export function SignInPage() {
               <button type="button" aria-label={t('acc.close')} onClick={() => mutation.reset()} className="flex"><Icon name="close" className="text-[18px]!" /></button>
             </div>
           )}
+          {registrationComplete && <p role="status" className="rounded-lg bg-secondary-fixed p-3 text-sm text-on-secondary-fixed">{t('acc.signIn.registered')}</p>}
           <form noValidate onSubmit={handleSubmit((values) => mutation.mutate(values))} className="space-y-4">
-            <TextField label={t('acc.email')} type="email" icon="mail" autoComplete="email" placeholder="name@example.com" error={errors.email?.message} {...register('email')} />
+            <TextField
+              label={t(USE_MOCKS ? 'acc.signIn.emailOrUsername' : 'acc.email')}
+              type={USE_MOCKS ? 'text' : 'email'}
+              icon="mail"
+              autoComplete={USE_MOCKS ? 'username' : 'email'}
+              placeholder={USE_MOCKS ? t('acc.signIn.identifierPlaceholder') : 'name@example.com'}
+              error={errors.email?.message}
+              {...register('email')}
+            />
             <TextField label={t('acc.password')} type="password" icon="lock" autoComplete="current-password" placeholder="••••••••" error={errors.password?.message} {...register('password')} />
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center gap-2 text-on-surface-variant">

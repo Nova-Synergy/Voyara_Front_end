@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 
 export interface AuthContextValue {
   isAuthenticated: boolean
+  isAdmin: boolean
   signIn: (token: string, remember?: boolean) => void
   signOut: () => void
 }

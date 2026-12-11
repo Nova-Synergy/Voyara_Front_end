@@ -2,7 +2,7 @@ import axios from 'axios'
 import i18n from '@/i18n'
 import { tokenStorage } from '@/lib/storage'
 
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? '/api' })
+export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? '/api/v1' })
 
 api.interceptors.request.use((config) => {
   const token = tokenStorage.get()

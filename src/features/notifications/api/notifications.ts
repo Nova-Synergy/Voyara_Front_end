@@ -2,6 +2,16 @@ import { api } from '@/api/client'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import type { AppNotification } from '../types'
 
+interface NotificationPage {
+  items: Array<{
+    id: string
+    title: string
+    body: string
+    isRead: boolean
+    createdAt: string
+  }>
+}
+
 const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString()
 
 let sample: AppNotification[] = [
@@ -14,7 +24,14 @@ let sample: AppNotification[] = [
 
 export async function getNotifications(): Promise<AppNotification[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  return (await api.get<AppNotification[]>('/notifications')).data
+  const { data } = await api.get<NotificationPage>('/notifications', { params: { page: 0, pageSize: 100 } })
+  return data.items.map(({ id, title, body, isRead, createdAt }) => ({
+    id,
+    type: 'general',
+    message: [title, body].filter(Boolean).join('\n'),
+    isRead,
+    createdAt,
+  }))
 }
 
 export async function markAllRead(): Promise<void> {
@@ -22,7 +39,7 @@ export async function markAllRead(): Promise<void> {
     sample = sample.map((item) => ({ ...item, isRead: true }))
     return mockResponse(undefined, 150)
   }
-  await api.post('/notifications/read-all')
+  await api.patch('/notifications/read-all')
 }
 
 export async function markRead(id: string): Promise<void> {
@@ -30,7 +47,7 @@ export async function markRead(id: string): Promise<void> {
     sample = sample.map((item) => (item.id === id ? { ...item, isRead: true } : item))
     return mockResponse(undefined, 150)
   }
-  await api.post(`/notifications/${id}/read`)
+  await api.patch(`/notifications/${id}/read`)
 }
 
 export async function dismissNotification(id: string): Promise<void> {
@@ -38,5 +55,5 @@ export async function dismissNotification(id: string): Promise<void> {
     sample = sample.filter((item) => item.id !== id)
     return mockResponse(undefined, 150)
   }
-  await api.delete(`/notifications/${id}`)
+  throw new Error('The backend does not support dismissing notifications.')
 }
