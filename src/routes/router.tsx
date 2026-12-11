@@ -1,4 +1,5 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router'
+import { AiVoyaraWidget } from '@/features/ai/components/AiVoyaraWidget'
 import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage'
 import { OnboardingPage } from '@/features/auth/pages/OnboardingPage'
 import { SignInPage } from '@/features/auth/pages/SignInPage'
@@ -19,6 +20,7 @@ import { DestinationDetailsPage } from '@/features/destinations/pages/Destinatio
 import { ReportPage } from '@/features/reports/pages/ReportPage'
 import { HelpSafetyPage } from '@/features/help/pages/HelpSafetyPage'
 import { FairPricePage } from '@/features/ai/pages/FairPricePage'
+import { AiVoyaraReviewPage } from '@/features/ai/pages/AiVoyaraReviewPage'
 import { SuggestPlacePage } from '@/features/places/pages/SuggestPlacePage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
@@ -29,44 +31,51 @@ import { adminRoutes } from './adminRoutes'
 
 export const router = createBrowserRouter([
   {
-    element: <MainLayout />,
+    path: '/',
+    element: <><Outlet /><AiVoyaraWidget /></>,
     children: [
-      { path: paths.home, element: <Navigate to={paths.destinations} replace /> },
-      // Public pages
-      { path: paths.signIn, element: <SignInPage /> },
-      { path: paths.signUp, element: <SignUpPage /> },
-      { path: paths.forgotPassword, element: <ForgotPasswordPage /> },
-      { path: paths.destinations, element: <DestinationsPage /> },
-      { path: paths.destinationDetails, element: <DestinationDetailsPage /> },
-      { path: paths.aroundMe, element: <AroundMePage /> },
-      // Guides: browsing and a guide's profile are public, requesting and chatting need login
-      { path: paths.guides, element: <GuideDashboardPage /> },
-      { path: paths.guideDetails, element: <GuideRequestPage /> },
-      { path: paths.culture, element: <CulturePage /> },
-      { path: paths.diningStays, element: <DiningStaysPage /> },
-      { path: paths.help, element: <HelpSafetyPage /> },
+      { path: paths.aiWidgetReview, element: <AiVoyaraReviewPage /> },
       {
-        element: <ProtectedRoute />,
+        element: <MainLayout />,
         children: [
-          // Pages that require login
-          { path: paths.onboarding, element: <OnboardingPage /> },
-          { path: paths.notifications, element: <NotificationsPage /> },
-          { path: paths.profile, element: <ProfilePage /> },
-          { path: paths.favorites, element: <FavoritesPage /> },
-          { path: paths.journey, element: <MyJourneyPage /> },
-          { path: paths.guideChat, element: <GuideChatPage /> },
-          { path: paths.writeReview, element: <WriteReviewPage /> },
-          { path: paths.report, element: <ReportPage /> },
-          { path: paths.suggestPlace, element: <SuggestPlacePage /> },
-          { path: paths.fairPrice, element: <FairPricePage /> },
+          { path: paths.home, element: <Navigate to={paths.destinations} replace /> },
+          // Public pages
+          { path: paths.signIn, element: <SignInPage /> },
+          { path: paths.signUp, element: <SignUpPage /> },
+          { path: paths.forgotPassword, element: <ForgotPasswordPage /> },
+          { path: paths.destinations, element: <DestinationsPage /> },
+          { path: paths.destinationDetails, element: <DestinationDetailsPage /> },
+          { path: paths.aroundMe, element: <AroundMePage /> },
+          // Guides: browsing and a guide's profile are public, requesting and chatting need login
+          { path: paths.guides, element: <GuideDashboardPage /> },
+          { path: paths.guideDetails, element: <GuideRequestPage /> },
+          { path: paths.culture, element: <CulturePage /> },
+          { path: paths.diningStays, element: <DiningStaysPage /> },
+          { path: paths.help, element: <HelpSafetyPage /> },
+          {
+            element: <ProtectedRoute />,
+            children: [
+              // Pages that require login
+              { path: paths.onboarding, element: <OnboardingPage /> },
+              { path: paths.notifications, element: <NotificationsPage /> },
+              { path: paths.profile, element: <ProfilePage /> },
+              { path: paths.favorites, element: <FavoritesPage /> },
+              { path: paths.journey, element: <MyJourneyPage /> },
+              { path: paths.guideChat, element: <GuideChatPage /> },
+              { path: paths.writeReview, element: <WriteReviewPage /> },
+              { path: paths.report, element: <ReportPage /> },
+              { path: paths.suggestPlace, element: <SuggestPlacePage /> },
+              { path: paths.fairPrice, element: <FairPricePage /> },
+            ],
+          },
+          { path: '*', element: <NotFoundPage /> },
         ],
       },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        // TODO: also check the admin role once the token format is known
+        element: <AdminLayout />,
+        children: adminRoutes,
+      },
     ],
-  },
-  {
-    // TODO: also check the admin role once the token format is known
-    element: <AdminLayout />,
-    children: adminRoutes,
   },
 ])
