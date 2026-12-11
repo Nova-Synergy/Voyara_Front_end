@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage'
 import { OnboardingPage } from '@/features/auth/pages/OnboardingPage'
 import { SignInPage } from '@/features/auth/pages/SignInPage'
@@ -22,7 +22,6 @@ import { FairPricePage } from '@/features/ai/pages/FairPricePage'
 import { SuggestPlacePage } from '@/features/places/pages/SuggestPlacePage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
-import { HomePage } from './HomePage'
 import { NotFoundPage } from './NotFoundPage'
 import { paths } from './paths'
 import { ProtectedRoute } from './ProtectedRoute'
@@ -32,7 +31,7 @@ export const router = createBrowserRouter([
   {
     element: <MainLayout />,
     children: [
-      { path: paths.home, element: <HomePage /> },
+      { path: paths.home, element: <Navigate to={paths.destinations} replace /> },
       // Public pages
       { path: paths.signIn, element: <SignInPage /> },
       { path: paths.signUp, element: <SignUpPage /> },

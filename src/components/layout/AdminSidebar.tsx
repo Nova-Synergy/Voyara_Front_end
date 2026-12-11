@@ -23,7 +23,18 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           <Link to={paths.adminDashboard} className="group flex items-center gap-3 focus:outline-none" onClick={onClose}>
             <Logo framed className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-105" />
             <div className="flex flex-col">
-              <span className="text-lg font-extrabold leading-none tracking-[0.14em] text-white">VOYARA</span>
+              <span className="relative inline-flex w-fit items-center">
+                <span className="font-serif text-xl font-semibold tracking-[0.04em] text-white">Voyara</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 28 10"
+                  fill="none"
+                  className="pointer-events-none absolute -top-2 left-1/2 h-2.5 w-7 -translate-x-1/2 text-gold"
+                >
+                  <path d="M14 8V4m0 0C11.8 1.3 8.7 1.3 6 3.4c2.4 2.6 5.2 2.9 8 1m0-1c2.2-2.7 5.3-2.7 8-.6-2.4 2.6-5.2 2.9-8 1" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="14" cy="3" r="1" fill="currentColor" />
+                </svg>
+              </span>
               <span className="mt-1 text-[10px] font-semibold uppercase leading-none tracking-widest text-[#e5b95c]">Admin Console</span>
             </div>
           </Link>
