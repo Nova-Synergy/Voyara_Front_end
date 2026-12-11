@@ -5,7 +5,6 @@ import { Icon } from '@/components/ui/Icon'
 import { useAuth } from '@/features/auth/context'
 import { useProfile } from '@/features/profile/hooks/useProfile'
 import { getInitials } from '@/features/profile/utils'
-import { APP_NAME } from '@/lib/brand'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 import { Dropdown } from './Dropdown'
@@ -40,7 +39,18 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to={paths.destinations} className="flex shrink-0 items-center gap-2.5">
           <Logo />
-          <span className="text-xl font-extrabold tracking-[0.12em]">{APP_NAME}</span>
+          <span className="relative inline-flex items-center">
+            <span className="font-serif text-xl font-semibold tracking-[0.04em] text-brand">Voyara</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 28 10"
+              fill="none"
+              className="pointer-events-none absolute -top-2 left-1/2 h-2.5 w-7 -translate-x-1/2 text-gold"
+            >
+              <path d="M14 8V4m0 0C11.8 1.3 8.7 1.3 6 3.4c2.4 2.6 5.2 2.9 8 1m0-1c2.2-2.7 5.3-2.7 8-.6-2.4 2.6-5.2 2.9-8 1" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="14" cy="3" r="1" fill="currentColor" />
+            </svg>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex">
