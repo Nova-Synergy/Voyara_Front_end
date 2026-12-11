@@ -95,15 +95,26 @@ export function AroundMePage() {
   const { t } = useTranslation()
   const [category, setCategory] = useState<PlaceCategory | 'all'>('all')
   const [radius, setRadius] = useState(2)
+  const [search, setSearch] = useState('')
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null)
   const [zoom, setZoom] = useState(1)
   const [isLocating, setIsLocating] = useState(false)
   const [coordinates, setCoordinates] = useState(defaultCoordinates)
   const [locationMessage, setLocationMessage] = useState('')
 
-  const visiblePlaces = places.filter((place) => (
-    place.distance <= radius && (category === 'all' || place.category === category)
-  ))
+  const query = search.trim().toLocaleLowerCase()
+  function matchesSearch(place: NearbyPlace) {
+    return !query || [
+      t(`around.places.${place.name}.name`),
+      t(`around.places.${place.name}.description`),
+      t(`around.places.${place.name}.status`),
+      t(`around.places.${place.name}.detail`),
+      t(`around.categories.${place.category}`),
+    ].some((value) => value.toLocaleLowerCase().includes(query))
+  }
+
+  const radiusPlaces = places.filter((place) => place.distance <= radius && matchesSearch(place))
+  const visiblePlaces = radiusPlaces.filter((place) => category === 'all' || place.category === category)
 
   function useMyLocation() {
     if (!navigator.geolocation) {
@@ -194,6 +205,18 @@ export function AroundMePage() {
         <p>{t('around.sampleNotice')}</p>
       </div>
 
+      <label className="relative block">
+        <span className="sr-only">{t('around.searchLabel')}</span>
+        <Icon name="search" className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[20px]! text-outline" />
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={t('around.searchPlaceholder')}
+          className="h-12 w-full rounded-xl bg-white ps-12 pe-4 text-body-md text-on-surface shadow-sm outline-none transition placeholder:text-outline focus:ring-2 focus:ring-primary/40"
+        />
+      </label>
+
       <div className="flex gap-2 overflow-x-auto py-1">
         <button
           type="button"
@@ -202,10 +225,10 @@ export function AroundMePage() {
           className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-label-md transition ${category === 'all' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:bg-surface-container'}`}
         >
           <Icon name="travel_explore" className="text-[16px]!" />
-          {t('around.categories.all', { count: places.filter((place) => place.distance <= radius).length })}
+          {t('around.categories.all', { count: radiusPlaces.length })}
         </button>
         {categoryKeys.map((key) => {
-          const count = places.filter((place) => place.category === key && place.distance <= radius).length
+          const count = radiusPlaces.filter((place) => place.category === key).length
           return (
             <button
               key={key}
@@ -228,10 +251,10 @@ export function AroundMePage() {
               <span className="me-1.5 inline-block size-2 rounded-full bg-secondary" />{t('around.mapRegion')}
             </div>
             <div className="flex gap-1 rounded-xl bg-white/90 p-1 shadow-md backdrop-blur">
-              <button type="button" aria-label={t('around.zoomIn')} disabled={zoom >= 1.3} onClick={() => setZoom((value) => Math.min(1.3, value + 0.1))} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-container disabled:opacity-40">
+              <button type="button" aria-label={t('around.zoomIn')} disabled={zoom >= 1.5} onClick={() => setZoom((value) => Math.min(1.5, value + 0.1))} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-container disabled:opacity-40">
                 <Icon name="add" />
               </button>
-              <button type="button" aria-label={t('around.zoomOut')} disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - 0.1))} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-container disabled:opacity-40">
+              <button type="button" aria-label={t('around.zoomOut')} disabled={zoom <= 0.8} onClick={() => setZoom((value) => Math.max(0.8, value - 0.1))} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-container disabled:opacity-40">
                 <Icon name="remove" />
               </button>
             </div>
@@ -312,7 +335,7 @@ export function AroundMePage() {
               <Icon name="location_off" className="text-[40px]! text-outline" />
               <h3 className="mt-2 text-headline-sm text-on-surface">{t('around.emptyTitle')}</h3>
               <p className="mt-1 text-body-md text-on-surface-variant">{t('around.emptyDescription')}</p>
-              <button type="button" onClick={() => { setCategory('all'); setRadius(2) }} className="mt-4 rounded-lg bg-primary-container px-4 py-2 text-label-md text-on-primary hover:bg-primary">{t('around.resetFilters')}</button>
+              <button type="button" onClick={() => { setCategory('all'); setRadius(2); setSearch('') }} className="mt-4 rounded-lg bg-primary-container px-4 py-2 text-label-md text-on-primary hover:bg-primary">{t('around.resetFilters')}</button>
             </div>
           ) : visiblePlaces.map((place) => (
             <article

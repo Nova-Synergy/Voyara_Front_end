@@ -38,7 +38,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to={paths.home} className="flex shrink-0 items-center gap-2.5">
+        <Link to={paths.destinations} className="flex shrink-0 items-center gap-2.5">
           <Logo />
           <span className="text-xl font-extrabold tracking-[0.12em]">{APP_NAME}</span>
         </Link>

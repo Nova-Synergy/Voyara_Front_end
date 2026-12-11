@@ -48,13 +48,20 @@ export function SuggestPlacePage() {
 
         <div className="flex flex-col gap-6 lg:col-span-5">
           <aside className="overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-            <div className="relative flex h-44 items-end justify-between gap-3 bg-linear-to-br from-secondary to-primary-container p-4 text-on-primary">
-              <Icon name="temple_hindu" className="absolute end-4 top-4 text-[72px]! opacity-20" />
-              <div className="flex flex-col">
-                <span className="text-label-sm uppercase tracking-wider text-secondary-fixed">{t('suggest.spotlight.kicker')}</span>
-                <span className="text-headline-sm">{t('suggest.spotlight.name')}</span>
+            <div className="relative h-44">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwHdeNuazPNn0vtar0h_5Ishd5zJ5TM9eXnRxPpOgKAmlURzfCzAPKQX6xiazeHnod54TZOUvCYLeHJYBALYlK2VrQQtrVwTbiI35R1UqWrOhZuIOT2dceHm0FOkYL_o7vJe8YzsSS_tSgCGTDKHy_k0vOj1yje9lIXIXgwBtPYo77xN4dntLd1lJNtGdRwLrrX7zwr-83EnuSsZ-PnunxbxzHxMBBJCrMR3vm27og_MxCM5hEPAe_"
+                alt=""
+                className="size-full object-cover"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-on-background/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-3 text-on-primary">
+                <div className="flex min-w-0 flex-col">
+                  <span className="text-label-sm uppercase tracking-wider text-secondary-fixed">{t('suggest.spotlight.kicker')}</span>
+                  <span className="truncate text-headline-sm">{t('suggest.spotlight.name')}</span>
+                </div>
+                <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-label-sm text-on-secondary">{t('suggest.spotlight.badge')}</span>
               </div>
-              <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-1 text-label-sm">{t('suggest.spotlight.badge')}</span>
             </div>
             <p className="p-4 text-body-md text-on-surface-variant">{t('suggest.spotlight.tip')}</p>
           </aside>

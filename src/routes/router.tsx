@@ -19,6 +19,7 @@ import { DestinationDetailsPage } from '@/features/destinations/pages/Destinatio
 import { ReportPage } from '@/features/reports/pages/ReportPage'
 import { HelpSafetyPage } from '@/features/help/pages/HelpSafetyPage'
 import { FairPricePage } from '@/features/ai/pages/FairPricePage'
+import { SuggestPlacePage } from '@/features/places/pages/SuggestPlacePage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
 import { HomePage } from './HomePage'
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
       { path: paths.forgotPassword, element: <ForgotPasswordPage /> },
       { path: paths.destinations, element: <DestinationsPage /> },
       { path: paths.destinationDetails, element: <DestinationDetailsPage /> },
+      { path: paths.aroundMe, element: <AroundMePage /> },
       // Guides: browsing and a guide's profile are public, requesting and chatting need login
       { path: paths.guides, element: <GuideDashboardPage /> },
       { path: paths.guideDetails, element: <GuideRequestPage /> },
@@ -56,6 +58,7 @@ export const router = createBrowserRouter([
           { path: paths.guideChat, element: <GuideChatPage /> },
           { path: paths.writeReview, element: <WriteReviewPage /> },
           { path: paths.report, element: <ReportPage /> },
+          { path: paths.suggestPlace, element: <SuggestPlacePage /> },
           { path: paths.fairPrice, element: <FairPricePage /> },
         ],
       },
