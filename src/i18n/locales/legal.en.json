@@ -1,0 +1,139 @@
+{
+  "legal": {
+    "eyebrow": "Voyara · Travel with confidence",
+    "terms": {
+      "title": "Terms & Conditions",
+      "intro": "These terms explain the basic rules for using Voyara. Please read them before using the platform. They are intended as clear service terms and do not replace any rights you have under applicable law.",
+      "sections": {
+        "acceptance": {
+          "title": "1. Acceptance of these terms",
+          "body": "By accessing or using Voyara, you agree to these Terms & Conditions. If you do not agree, please do not use the platform. If you use Voyara on behalf of another person or organization, you confirm that you are authorized to accept these terms for them."
+        },
+        "about": {
+          "title": "2. About Voyara",
+          "body": "Voyara is a travel discovery platform focused on Egypt. It provides destination information and tools such as local guide discovery and requests, trip planning, favorites, reviews, suggestions, and travel assistance. Features and information may change as the service develops."
+        },
+        "accounts": {
+          "title": "3. Accounts and your responsibilities",
+          "body": "Some features require an account. Provide accurate information, keep your sign-in details private, and use only accounts you are authorized to access. Tell us through an available platform channel if you believe your account has been used without permission. You are responsible for activity carried out through your account, subject to applicable law."
+        },
+        "tourists": {
+          "title": "4. Tourist responsibilities",
+          "body": "Use destination and travel information as a starting point, and confirm current opening hours, rules, prices, transport arrangements, and safety advice with the relevant official source. Respect local laws, people, communities, cultural sites, and the choices of any guide or service provider you engage."
+        },
+        "guides": {
+          "title": "5. Tour guide responsibilities",
+          "body": "Guides using Voyara must provide truthful profile and service information, communicate clearly, honor arrangements they accept, and comply with applicable laws and professional requirements. Do not misrepresent qualifications, request unlawful conduct, or misuse traveler information."
+        },
+        "bookings": {
+          "title": "6. Guide requests and arrangements",
+          "body": "A request or message sent through Voyara is a way to connect and discuss a possible arrangement; it is not a confirmed booking unless the parties clearly confirm it. Check the agreed date, scope, meeting details, and any conditions directly with the other party before relying on an arrangement."
+        },
+        "payments": {
+          "title": "7. Payments and cancellations",
+          "body": "Voyara does not currently provide a documented in-app payment or cancellation service for guide arrangements. Unless a feature expressly says otherwise, agree on fees, payment method, and cancellation terms directly with the provider before committing. Do not share payment-card details in public content or messages."
+        },
+        "content": {
+          "title": "8. Reviews, ratings, and content",
+          "body": "You keep responsibility for content you submit, including reviews, ratings, messages, profile details, and place suggestions. Share only information you are entitled to provide, make reviews honest and based on your experience, and avoid personal or confidential information. By submitting content, you allow Voyara to display and use it to operate and present the relevant platform feature, subject to applicable law."
+        },
+        "prohibited": {
+          "title": "9. Prohibited activities",
+          "body": "Do not break the law, threaten or harass others, impersonate someone, post false or misleading material, infringe another person's rights, distribute spam or malicious code, interfere with the service, or attempt to access accounts or systems without authorization."
+        },
+        "termination": {
+          "title": "10. Suspension and termination",
+          "body": "Voyara may restrict, suspend, or end access where reasonably necessary to protect users, investigate suspected misuse, comply with law, or maintain the service. Where appropriate and permitted, we will provide notice. You may stop using Voyara at any time; account-management options depend on the features currently available."
+        },
+        "liability": {
+          "title": "11. Limitation of liability",
+          "body": "Voyara provides travel information and connection tools, not a guarantee of a particular trip outcome, provider, or third-party service. Information can be incomplete or change, so verify important details independently. To the extent permitted by law, Voyara is not responsible for indirect loss or arrangements between users and independent providers. Nothing in these terms excludes liability that cannot lawfully be excluded."
+        },
+        "changes": {
+          "title": "12. Changes to these terms",
+          "body": "We may update these terms as Voyara or applicable requirements change. The current version will appear on this page. Continued use after an update takes effect means you accept the revised terms, to the extent permitted by law."
+        },
+        "contact": {
+          "title": "13. Contact",
+          "body": "No verified customer-support email, phone number, or postal address is currently published in the application. The Contact Us form is a frontend-only preview and does not send messages. Please do not rely on it to deliver a request."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This policy describes the information Voyara's application uses to provide its travel features. The frontend does not define every backend or hosting practice, so deployment-specific details should be confirmed by the service operator.",
+      "sections": {
+        "collected": {
+          "title": "1. Information we collect",
+          "body": "Depending on the features you use, information may include details you enter, content you submit, trip and destination choices, guide requests or messages, and technical information needed to make service requests. You can choose not to provide optional information, though some features may then be unavailable."
+        },
+        "personal": {
+          "title": "2. Personal information",
+          "body": "Information you provide may include your name, email address, profile details, preferences, and the contents of reviews, reports, suggestions, or messages. Avoid including sensitive personal information unless a feature specifically requires it."
+        },
+        "account": {
+          "title": "3. Account and profile information",
+          "body": "When you register or use profile features, the application handles account and profile information needed for sign-in and the features you choose. The browser stores your language preference and may store an authentication token in local storage or session storage, depending on your sign-in choice."
+        },
+        "location": {
+          "title": "4. Location and destination information",
+          "body": "The Around Me feature can request your device location through the browser when you choose to use it and grant permission. The application also handles destination searches and trip, favorite, or guide-request details you choose to enter. You can deny location permission; location-dependent features may not work as intended."
+        },
+        "use": {
+          "title": "5. How information is used",
+          "body": "Information is used to provide and maintain the feature you request: for example, signing in, showing a profile, planning a journey, finding destinations or guides, processing a request, displaying community contributions, and responding to reports. The frontend code does not establish additional advertising or analytics purposes."
+        },
+        "sharing": {
+          "title": "6. Information sharing and disclosure",
+          "body": "Feature-related information is sent to the API configured for the application. Content intended for community features, such as reviews or place suggestions, may be displayed to other users. Guide requests and messages are shared as needed for those features. The frontend alone does not establish the backend's full disclosure practices or its service providers."
+        },
+        "storage": {
+          "title": "7. Data storage and security",
+          "body": "The application uses browser storage for language preference and authentication state, and sends feature requests to its configured backend. Hosting location, server-side storage, access controls, encryption, backups, and other operational safeguards are determined by the deployed backend and hosting environment; they cannot be verified from the frontend code. Do not assume a particular security measure based on this page."
+        },
+        "retention": {
+          "title": "8. Data retention",
+          "body": "A server-side retention schedule is not defined by the frontend. The authentication token may remain in local storage until removed or in session storage for the browser session; the language preference remains in local storage. Retention and deletion of information held by the backend depend on the deployed service and applicable requirements."
+        },
+        "rights": {
+          "title": "9. Your rights and privacy choices",
+          "body": "You can decline browser location permission and can remove local browser data through your browser settings; doing so may sign you out or reset your language preference. Applicable law may give you additional rights to access, correct, or delete personal information. The application does not currently publish a verified privacy contact or a complete self-service deletion flow."
+        },
+        "cookies": {
+          "title": "10. Cookies and similar technologies",
+          "body": "The frontend code does not currently show app-managed cookies; it uses local and session browser storage for the purposes described above. Hosting or backend services may use technologies not controlled by this frontend, so check the relevant deployment information for details."
+        },
+        "updates": {
+          "title": "11. Policy updates",
+          "body": "We may revise this policy when the application or its practices change. Updates will be posted on this page. Please review it periodically."
+        },
+        "contact": {
+          "title": "12. Contact",
+          "body": "No verified privacy email, phone number, or postal address is currently published in the application. The Contact Us form is not connected to a messaging service, so it cannot deliver privacy requests."
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact Us",
+      "intro": "We want your experience exploring Egypt with Voyara to be a good one. Find out how to reach us and use the form below to check your message details.",
+      "informationTitle": "Contact information",
+      "information": "The application does not currently publish a verified customer-support email address, phone number, or office address.",
+      "formNotice": "This form is a frontend-only preview. It does not send or save your information, and no support channel is connected.",
+      "formTitle": "Message details",
+      "fields": {
+        "name": "Full Name",
+        "email": "Email Address",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "validate": "Validate message",
+      "notSent": "Your details passed validation, but your message was not sent or saved. Contact form submission is not connected yet.",
+      "errors": {
+        "name": "Enter a name between 2 and 100 characters.",
+        "email": "Enter a valid email address.",
+        "subject": "Enter a subject between 3 and 120 characters.",
+        "message": "Enter a message between 10 and 2,000 characters."
+      }
+    }
+  }
+}

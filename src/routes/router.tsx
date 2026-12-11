@@ -22,6 +22,9 @@ import { HelpSafetyPage } from '@/features/help/pages/HelpSafetyPage'
 import { FairPricePage } from '@/features/ai/pages/FairPricePage'
 import { AiVoyaraReviewPage } from '@/features/ai/pages/AiVoyaraReviewPage'
 import { SuggestPlacePage } from '@/features/places/pages/SuggestPlacePage'
+import { ContactPage } from '@/features/legal/pages/ContactPage'
+import { PrivacyPage } from '@/features/legal/pages/PrivacyPage'
+import { TermsPage } from '@/features/legal/pages/TermsPage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
 import { NotFoundPage } from './NotFoundPage'
@@ -52,6 +55,9 @@ export const router = createBrowserRouter([
           { path: paths.culture, element: <CulturePage /> },
           { path: paths.diningStays, element: <DiningStaysPage /> },
           { path: paths.help, element: <HelpSafetyPage /> },
+          { path: paths.terms, element: <TermsPage /> },
+          { path: paths.privacy, element: <PrivacyPage /> },
+          { path: paths.contact, element: <ContactPage /> },
           {
             element: <ProtectedRoute />,
             children: [
