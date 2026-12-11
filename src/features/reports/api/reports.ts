@@ -15,10 +15,16 @@ export async function getReportTarget(type: ReportTargetType, id: string): Promi
       helpfulCount: 14,
     })
   }
-  return (await api.get<ReportTarget>('/reports/target', { params: { type, id } })).data
+  throw new Error(`The backend does not provide report-target details for ${type} ${id}.`)
 }
 
 export async function submitReport(input: ReportInput): Promise<void> {
   if (USE_MOCKS) return mockResponse(undefined, 600)
-  await api.post('/reports', input)
+  const targetType = { review: 0, destination: 3, tip: 4 }[input.targetType]
+  await api.post('/reports', {
+    targetType,
+    targetId: input.targetId,
+    reason: input.reason,
+    comment: input.comments,
+  })
 }

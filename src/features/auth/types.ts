@@ -12,8 +12,12 @@ export interface RegisterRequest {
   fullName: string
   email: string
   password: string
-  country: string
-  language: string
+}
+
+export interface RegisteredUserResponse {
+  id: string
+  fullName: string
+  email: string
 }
 
 export interface ResetPasswordRequest {

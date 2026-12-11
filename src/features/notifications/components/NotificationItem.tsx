@@ -11,6 +11,7 @@ const styles: Record<NotificationType, { icon: string; accent: string; edge: str
   transit: { icon: 'train', accent: 'text-on-surface-variant', edge: 'border-s-outline' },
   tip: { icon: 'bookmark', accent: 'text-on-surface-variant', edge: 'border-s-outline' },
   advisory: { icon: 'local_police', accent: 'text-on-surface-variant', edge: 'border-s-outline' },
+  general: { icon: 'notifications', accent: 'text-on-surface-variant', edge: 'border-s-outline' },
 }
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
   /** A request for this notification is running */
   isBusy: boolean
   onRead: () => void
-  onDismiss: () => void
+  onDismiss?: () => void
 }
 
 export function NotificationItem({ item, isBusy, onRead, onDismiss }: Props) {
@@ -44,7 +45,7 @@ export function NotificationItem({ item, isBusy, onRead, onDismiss }: Props) {
           )}
           {item.tag && <bdi className="rounded bg-surface-container px-2 py-0.5 text-on-surface-variant">{item.tag}</bdi>}
           {!item.isRead && <button type="button" disabled={isBusy} onClick={onRead} className="text-brand disabled:cursor-not-allowed">{t('acc.notifications.markRead')}</button>}
-          <button type="button" disabled={isBusy} onClick={onDismiss} className="text-outline hover:text-danger disabled:cursor-not-allowed">{t('acc.notifications.dismiss')}</button>
+          {onDismiss && <button type="button" disabled={isBusy} onClick={onDismiss} className="text-outline hover:text-danger disabled:cursor-not-allowed">{t('acc.notifications.dismiss')}</button>}
         </div>
       </div>
     </li>

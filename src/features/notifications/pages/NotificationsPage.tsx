@@ -4,6 +4,7 @@ import { EmptyState, ErrorState, LoadingState } from '@/components/feedback/Stat
 import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import { cn } from '@/lib/cn'
+import { USE_MOCKS } from '@/lib/mock'
 import { NotificationItem } from '../components/NotificationItem'
 import { useNotifications } from '../hooks/useNotifications'
 import type { AppNotification } from '../types'
@@ -48,7 +49,15 @@ export function NotificationsPage() {
       {(readAll.isError || read.isError || dismiss.isError) && <p role="alert" className="text-sm text-danger">{t('common.error')}</p>}
       {query.isPending ? <LoadingState /> : query.isError ? <ErrorState onRetry={() => void query.refetch()} /> : visible.length === 0 ? <EmptyState /> : (
         <ul className="space-y-2">
-          {visible.map((item) => <NotificationItem key={item.id} item={item} isBusy={isBusy(item.id)} onRead={() => read.mutate(item.id)} onDismiss={() => dismiss.mutate(item.id)} />)}
+          {visible.map((item) => (
+            <NotificationItem
+              key={item.id}
+              item={item}
+              isBusy={isBusy(item.id)}
+              onRead={() => read.mutate(item.id)}
+              onDismiss={USE_MOCKS ? () => dismiss.mutate(item.id) : undefined}
+            />
+          ))}
         </ul>
       )}
     </div>

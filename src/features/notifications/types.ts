@@ -1,5 +1,5 @@
 // TODO: match with the backend (Swagger)
-export type NotificationType = 'booking' | 'hours' | 'transit' | 'tip' | 'advisory'
+export type NotificationType = 'booking' | 'hours' | 'transit' | 'tip' | 'advisory' | 'general'
 
 export interface AppNotification {
   id: string

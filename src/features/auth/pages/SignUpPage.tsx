@@ -13,9 +13,8 @@ import { APP_NAME } from '@/lib/brand'
 import { paths } from '@/routes/paths'
 import { register as registerAccount } from '../api/account'
 import hero from '../assets/signup-hero.jpg'
-import { SelectField, TextField } from '../components/fields'
+import { TextField } from '../components/fields'
 import { useAuth } from '../context'
-import { countryOptions, languageOptions } from '../options'
 import { emailField, newPasswordField } from '../schemas'
 
 const schema = z
@@ -24,27 +23,29 @@ const schema = z
     email: emailField,
     password: newPasswordField,
     confirmPassword: z.string().min(1, 'acc.errors.required'),
-    country: z.string(),
-    language: z.string(),
     terms: z.boolean().refine(Boolean, 'acc.errors.terms'),
   })
   .refine((values) => values.password === values.confirmPassword, { path: ['confirmPassword'], message: 'acc.errors.match' })
 type FormValues = z.infer<typeof schema>
 
 export function SignUpPage() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { signIn } = useAuth()
   const navigate = useNavigate()
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { fullName: '', email: '', password: '', confirmPassword: '', country: 'EG', language: i18n.language, terms: false },
+    defaultValues: { fullName: '', email: '', password: '', confirmPassword: '', terms: false },
   })
   const mutation = useMutation({
-    mutationFn: ({ fullName, email, password, country, language }: FormValues) =>
-      registerAccount({ fullName, email, password, country, language }),
-    onSuccess: ({ token }) => {
-      signIn(token)
-      void navigate(paths.onboarding, { replace: true })
+    mutationFn: ({ fullName, email, password }: FormValues) =>
+      registerAccount({ fullName, email, password }),
+    onSuccess: (response) => {
+      if ('token' in response) {
+        signIn(response.token)
+        void navigate(paths.onboarding, { replace: true })
+        return
+      }
+      void navigate(paths.signIn, { replace: true, state: { registrationComplete: true } })
     },
   })
 
@@ -87,10 +88,6 @@ export function SignUpPage() {
             <TextField label={t('acc.confirmPassword')} type="password" autoComplete="new-password" placeholder="••••••••" error={errors.confirmPassword?.message} {...register('confirmPassword')} />
           </div>
           <p className="flex items-center gap-1.5 text-xs text-on-surface-variant"><Icon name="info" className="text-[14px]! text-primary" />{t('acc.errors.passwordRules')}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <SelectField label={t('acc.country')} options={countryOptions(i18n.language)} {...register('country')} />
-            <SelectField label={t('acc.language')} options={languageOptions} {...register('language')} />
-          </div>
           <div>
             <label className="flex items-center gap-2.5 text-sm text-on-surface-variant">
               <input type="checkbox" className="size-4 accent-primary" {...register('terms')} />

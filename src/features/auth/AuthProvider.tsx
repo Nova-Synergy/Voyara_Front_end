@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { isAdminToken } from '@/lib/auth'
 import { tokenStorage } from '@/lib/storage'
 import { AuthContext } from './context'
 
@@ -14,5 +15,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(null)
   }
 
-  return <AuthContext value={{ isAuthenticated: Boolean(token), signIn, signOut }}>{children}</AuthContext>
+  return <AuthContext value={{ isAuthenticated: Boolean(token), isAdmin: isAdminToken(token), signIn, signOut }}>{children}</AuthContext>
 }

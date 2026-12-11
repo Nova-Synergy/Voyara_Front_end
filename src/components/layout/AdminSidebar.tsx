@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { useAuth } from '@/features/auth/context'
+import { MOCK_ADMIN_ACCOUNT } from '@/features/auth/mockAdmin'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 import { Logo } from './Logo'
@@ -77,9 +78,9 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
       <div className="shrink-0 border-t border-white/10 bg-black/15 p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c9932e] text-xs font-bold text-[#1e242b] ring-2 ring-white/20">ER</div>
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c9932e] text-xs font-bold text-[#1e242b] ring-2 ring-white/20">{MOCK_ADMIN_ACCOUNT.initials}</div>
             <div className="flex min-w-0 flex-col">
-              <span className="truncate text-sm font-semibold leading-tight text-white">Elena Rostova</span>
+              <span className="truncate text-sm font-semibold leading-tight text-white">{MOCK_ADMIN_ACCOUNT.displayName}</span>
               <span className="truncate text-xs leading-tight text-white/75">Lead Admin</span>
             </div>
           </div>

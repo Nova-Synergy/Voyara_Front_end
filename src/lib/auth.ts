@@ -1,4 +1,4 @@
-/** Token returned by the mock login for the sample admin account. */
+/** Client-side role marker returned by the mock login for the sample admin account. */
 export const MOCK_ADMIN_TOKEN = 'mock-admin-token'
 
 const ROLE_CLAIMS = ['role', 'roles', 'http://schemas.microsoft.com/ws/2008/06/identity/claims/role']

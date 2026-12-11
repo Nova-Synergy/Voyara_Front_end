@@ -21,6 +21,97 @@
   "home": {
     "title": "Welcome to Voyara"
   },
+  "assistant": {
+    "title": "Voyara Travel Assistant",
+    "subtitle": "Build an itinerary around the way you want to explore.",
+    "online": "Ready to plan",
+    "chat": "Travel planning conversation",
+    "banner": "Answer a few questions to shape your itinerary.",
+    "continue": "Continue",
+    "typing": "Thinking...",
+    "inputLabel": "Your answer",
+    "placeholder": "Type your answer...",
+    "send": "Send answer",
+    "tip": "You can update any choice from the itinerary preview.",
+    "preview": "Itinerary preview",
+    "livePreview": "Your trip so far",
+    "blueprint": "Itinerary outline",
+    "blueprintHint": "Your choices appear here as you go.",
+    "daysValue_one": "{{count}} day",
+    "daysValue_other": "{{count}} days",
+    "notSet": "Not set yet",
+    "edit": "Edit {{field}}",
+    "corridor": "Planning route for {{name}}",
+    "generate": "Create itinerary",
+    "generateHint": "Create an itinerary with these preferences.",
+    "generateLocked": "Complete the questions to continue.",
+    "verifiedTitle": "Travel information note",
+    "verifiedText": "Check current details with official sources. This preview does not verify availability or prices.",
+    "fields": {
+      "destination": "Destination",
+      "duration": "Duration",
+      "interests": "Interests",
+      "pace": "Travel pace",
+      "transit": "Transport",
+      "budget": "Budget"
+    },
+    "groups": {
+      "interests": "Choose your interests",
+      "pace": "Choose a pace",
+      "transit": "Preferred transport",
+      "budget": "Choose a budget level"
+    },
+    "chips": {
+      "history": "History",
+      "ancientTemples": "Ancient temples",
+      "nileCruise": "Nile cruise",
+      "localFood": "Local food",
+      "photography": "Photography",
+      "adventure": "Adventure",
+      "relaxed": "Relaxed",
+      "fast": "Full days",
+      "privateDriver": "Private driver",
+      "sleeperTrain": "Sleeper train",
+      "felucca": "Felucca",
+      "budget": "Budget",
+      "moderate": "Moderate",
+      "premium": "Premium"
+    },
+    "q": {
+      "destination": "Where would you like to explore?",
+      "days": "How many days do you have for this trip?",
+      "daysRetry": "Enter a number of days from 1 to 30.",
+      "interests": "What would you most like to experience?",
+      "style": "What pace and transport would suit you?",
+      "budget": "What budget level should I keep in mind?",
+      "done": "Your itinerary preferences are ready.",
+      "noted": "I added that note to your preferences.",
+      "useChips": "Choose one or more options below, then continue."
+    }
+  },
+  "report": {
+    "title": "Report this content",
+    "subtitle": "Tell us why this item should be reviewed.",
+    "id": "Item {{id}}",
+    "sentTitle": "Report submitted",
+    "sentText": "Your report was submitted for review.",
+    "back": "Go back",
+    "legend": "Choose a reason for your report",
+    "details": "Additional details (optional)",
+    "placeholder": "Share any context that may help us review this report.",
+    "cancel": "Cancel",
+    "submit": "Submit report",
+    "privacy": "Please do not include sensitive personal information.",
+    "reasons": {
+      "inaccurate_logistics": "The information is inaccurate",
+      "spam_promotion": "Spam or unwanted promotion",
+      "offensive_insensitive": "Offensive or insensitive content",
+      "other_issue": "Another concern"
+    },
+    "errors": {
+      "comments": "Keep additional details to 280 characters or fewer."
+    }
+  },
   "suggest": {
     "kicker": "Community Curator Network",
     "title": "Suggest a New Destination",

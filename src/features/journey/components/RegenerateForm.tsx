@@ -33,17 +33,17 @@ export function RegenerateForm({ journeyId, showIdeas = false, inputId }: Props)
   return (
     <div className="space-y-3">
       <form onSubmit={submit} className="flex flex-col items-stretch gap-2 sm:flex-row">
-        <label htmlFor={inputId} className="sr-only">{t('journey.regenerateLabel')}</label>
+        <label htmlFor={inputId} className="sr-only">{t('journey.regenerate.title')}</label>
         <input
           id={inputId}
           type="text"
           dir="auto"
           value={prompt}
           onChange={(event) => change(event.target.value)}
-          placeholder={t('journey.regeneratePlaceholder')}
+          placeholder={t('journey.regenerate.placeholder')}
           className="h-11 flex-1 rounded-lg bg-surface-container-low px-4 text-body-md text-on-surface outline-none placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20"
         />
-        <SubmitButton icon="sync" className="h-11 shrink-0 px-6 py-0 text-label-md" isLoading={regenerate.isPending} disabled={!prompt.trim()}>{t('journey.regenerate')}</SubmitButton>
+        <SubmitButton icon="sync" className="h-11 shrink-0 px-6 py-0 text-label-md" isLoading={regenerate.isPending} disabled={!prompt.trim()}>{t('journey.regenerate.submit')}</SubmitButton>
       </form>
       {showIdeas && (
         <div className="flex flex-wrap items-center gap-2">
@@ -53,7 +53,7 @@ export function RegenerateForm({ journeyId, showIdeas = false, inputId }: Props)
           ))}
         </div>
       )}
-      {regenerate.isSuccess && <p role="status" className="flex items-center gap-2 text-sm text-secondary"><Icon name="check_circle" className="text-[18px]!" />{t('journey.regenerated')}</p>}
+      {regenerate.isSuccess && <p role="status" className="flex items-center gap-2 text-sm text-secondary"><Icon name="check_circle" className="text-[18px]!" />{t('journey.regenerate.done')}</p>}
       {regenerate.isError && <p role="alert" className="text-sm text-danger">{getErrorMessage(regenerate.error, t('common.error'))}</p>}
     </div>
   )
