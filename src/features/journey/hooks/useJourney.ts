@@ -13,7 +13,10 @@ export function useAddStop(journeyId: string) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: ({ dayId, input }: { dayId: string; input: { name: string; startTime: string; endTime: string } }) => addStop(journeyId, dayId, input),
-    onSuccess: (journey) => client.setQueryData(journeyId ? [...journeyKey, journeyId] : journeyKey, journey),
+    onSuccess: (journey) => {
+      client.setQueryData(journeyKey, journey)
+      if (journeyId) client.setQueryData([...journeyKey, journeyId], journey)
+    },
   })
 }
 
