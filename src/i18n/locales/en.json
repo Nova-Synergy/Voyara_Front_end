@@ -21,6 +21,225 @@
   "home": {
     "title": "Welcome to Voyara"
   },
+  "helpSafety": {
+    "home": "Home",
+    "breadcrumb": "Help & Safety",
+    "kicker": "Traveler care and practical guidance",
+    "title": "Help & Traveler Safety",
+    "intro": "Emergency numbers, consular contacts, and practical guidance for your time in Egypt. In an emergency, call the relevant local service directly.",
+    "getHelp": "Call Tourist Police",
+    "dispatch": "Emergency number · 126",
+    "phoneNotice": "Phone calls require mobile or landline service.",
+    "directDial": "Emergency number",
+    "dial": "Call",
+    "actions": {
+      "copied": "Embassy contact details copied.",
+      "copyFailed": "Could not copy contacts. Select and copy the details manually.",
+      "downloaded": "Your offline emergency kit was downloaded."
+    },
+    "hotlines": {
+      "kicker": "Emergency contacts",
+      "title": "Emergency Telephone Network",
+      "note": "Use your phone's dialer to call",
+      "police": {
+        "title": "Tourist Police",
+        "badge": "Tourist support",
+        "description": "For tourist assistance, safety concerns, or help with an incident."
+      },
+      "ambulance": {
+        "title": "Ambulance",
+        "badge": "Medical emergency",
+        "description": "Call for urgent medical assistance or ambulance dispatch."
+      },
+      "fire": {
+        "title": "Fire & Rescue",
+        "badge": "Fire and rescue",
+        "description": "Contact civil protection for fires and rescue emergencies."
+      }
+    },
+    "embassy": {
+      "title": "Embassy contacts",
+      "badge": "Consular",
+      "selectLabel": "Choose your passport country",
+      "address": "Address",
+      "phone": "Phone",
+      "copy": "Copy embassy contacts",
+      "options": {
+        "us": "United States",
+        "uk": "United Kingdom",
+        "de": "Germany",
+        "fr": "France",
+        "au": "Australia"
+      }
+    },
+    "passport": {
+      "kicker": "If your passport is lost or stolen",
+      "title": "Lost Passport: What to Do",
+      "intro": "Contact your country's embassy or consulate for current requirements. Keep copies of your report and any temporary travel documents.",
+      "steps": {
+        "police": {
+          "title": "Report the loss",
+          "description": "Contact Tourist Police or the nearest police station and ask how to obtain an official incident report.",
+          "note": "Keep a copy of the report."
+        },
+        "embassy": {
+          "title": "Contact your embassy",
+          "description": "Ask about emergency travel documents, appointment availability, fees, and the documents you need to bring.",
+          "note": "Requirements vary by nationality."
+        },
+        "immigration": {
+          "title": "Check exit requirements",
+          "description": "Ask your embassy and Egyptian authorities whether an exit or visa record update is required before travel.",
+          "note": "Confirm the current process before going."
+        },
+        "airline": {
+          "title": "Contact your airline",
+          "description": "Tell the airline about your replacement travel document and confirm it is accepted for your itinerary.",
+          "note": "Allow extra time at the airport."
+        }
+      }
+    },
+    "tips": {
+      "kicker": "Field guidance",
+      "title": "Essential Egypt Safety Principles",
+      "intro": "Simple steps can help you make informed choices, protect your belongings, and travel with confidence.",
+      "items": {
+        "solicitations": {
+          "title": "Unsolicited offers",
+          "description": "At busy sights and markets, you may be approached with offers of rides, photos, or souvenirs. A polite, clear \"La, Shukran\" (No, thank you) is enough; walk away if you feel uncomfortable.",
+          "noteTitle": "Useful phrase",
+          "note": "\"La, Shukran\" — No, thank you."
+        },
+        "transport": {
+          "title": "Transit & taxi fares",
+          "description": "Agree on a fare before a trip if there is no meter, or use a reputable ride service. Confirm the price is for the whole ride and check the route before setting off.",
+          "noteTitle": "Before you depart",
+          "note": "Confirm the fare, destination, and whether it is per person or for the group."
+        },
+        "tickets": {
+          "title": "Official ticket desks",
+          "description": "Buy attraction tickets at official ticket offices or verified online channels. Check opening hours and accepted payment methods with the venue before visiting.",
+          "noteTitle": "Keep in mind",
+          "note": "Use official sources and keep your ticket until you leave."
+        }
+      }
+    },
+    "map": {
+      "title": "Help points around central Luxor",
+      "notice": "Illustrative locations · not live GPS",
+      "landmark": "Luxor",
+      "illustration": "Illustrative map",
+      "directions": "Open directions"
+    },
+    "points": {
+      "kicker": "Help point directory",
+      "title": "Nearby Help Points",
+      "disclaimer": "Locations and distances are examples, not verified live listings. Check the map for current locations, hours, and directions.",
+      "police": { "name": "Tourist Police", "address": "Luxor Temple area", "distance": "350 m" },
+      "hospital": { "name": "Luxor International Hospital", "address": "Luxor city centre", "distance": "1.2 km" },
+      "clinic": { "name": "Nile Walk Medical Clinic", "address": "Luxor Corniche", "distance": "600 m" }
+    },
+    "offlineKit": {
+      "title": "Egypt Offline Emergency Kit",
+      "description": "Download a small text file with emergency numbers, embassy contacts, and a lost-passport checklist so you can keep the information available offline.",
+      "download": "Download offline kit",
+      "notice": "Emergency contacts and procedures can change. Confirm current details with local authorities and your embassy."
+    }
+  },
+  "fairPrice": {
+    "breadcrumbs": "Breadcrumbs",
+    "breadcrumb": "Fair Price AI",
+    "marketStatus": "Sample market data · no live feed connected",
+    "kicker": "Intelligent Bazaar Compass",
+    "title": "Instant Bazaar Fair Price AI",
+    "description": "Upload a photo of an Egyptian souvenir, alabaster craft, spice, or papyrus to explore an example benchmark valuation. Image analysis and live market pricing are not connected in this demo.",
+    "visualAppraisal": "Visual Appraisal",
+    "demoBadge": "Demo preview",
+    "photoPreview": "Selected souvenir preview",
+    "dropTitle": "Drop your souvenir photo here",
+    "dropSubtitle": "or browse files directly",
+    "fileLimit": "JPG, PNG or HEIC up to 15MB",
+    "scanCamera": "Scan With Camera",
+    "browseGallery": "Browse Gallery",
+    "analysisNotice": "Photo preview only: image recognition and personalized pricing are not available yet. The example estimate is not based on your photo.",
+    "photoSelected": "{{name}} selected. This demo does not analyze images.",
+    "errors": {
+      "fileType": "Choose a JPG, PNG, or HEIC image.",
+      "fileSize": "Choose an image smaller than 15MB."
+    },
+    "hagglingTitle": "Haggling Margin Norm",
+    "hagglingDescription": "Typical merchant ask vs fair price",
+    "exampleBadge": "Example estimate",
+    "matchBadge": "Illustrative match",
+    "sampleOrigin": "Luxor artisan example",
+    "sampleItem": "Handcrafted Alabaster Scarab",
+    "sampleValue": "Illustrative fair market range",
+    "sourceAuthority": "Example source",
+    "sampleSource": "Sample market reference",
+    "attributes": "Example attributes",
+    "attributesList": {
+      "material": "Material: Solid alabaster",
+      "size": "Size: Medium (12cm)",
+      "craftsmanship": "Craftsmanship: Hand-carved",
+      "origin": "Origin: West Bank, Luxor"
+    },
+    "cautionTitle": "Illustrative example — not a guaranteed price.",
+    "caution": "Real souvenir prices vary by seller, quality, size, and location. The uploaded photo is not analyzed.",
+    "breakdownTitle": "Example valuation breakdown",
+    "medianTarget": "Example midpoint: 520 EGP",
+    "breakdown": {
+      "material": "Raw Material",
+      "materialValue": "~180 EGP",
+      "materialDetail": "Quarry alabaster",
+      "labor": "Artisan Labor",
+      "laborValue": "~240 EGP",
+      "laborDetail": "Carving and polishing",
+      "margin": "Merchant Margin",
+      "marginValue": "~100 EGP",
+      "marginDetail": "Stall and packaging"
+    },
+    "saving": "Saving...",
+    "save": "Save to My Journey",
+    "share": "Share Example",
+    "sampleUpdated": "Example data",
+    "noJourney": "Create a journey before saving this price reference.",
+    "noJourneyDay": "Your journey has no day to save this price reference to.",
+    "savedStopName": "Fair price reference: Alabaster Scarab (450–620 EGP)",
+    "saved": "Price reference saved to the first day of your journey.",
+    "shareText": "Example price range for a handcrafted alabaster scarab: 450–620 EGP. This is illustrative only.",
+    "shared": "Share sheet opened.",
+    "copied": "Example valuation copied to clipboard.",
+    "shareFailed": "Could not share this example valuation.",
+    "journeyLoadError": "Couldn't load your journey. Try again before saving this reference.",
+    "recentScans": "Recent Examples",
+    "sampleCount_one": "{{count}} example",
+    "sampleCount_other": "{{count}} examples",
+    "clearHistory": "Clear Examples",
+    "match": "{{match}} example",
+    "history": {
+      "scarab": "Alabaster Scarab",
+      "fanous": "Hammered Brass Fanous",
+      "papyrus": "Hand-painted Papyrus",
+      "Luxor Market": "Luxor Market",
+      "Khan el-Khalili": "Khan el-Khalili",
+      "Giza Plateau": "Giza Plateau",
+      "10m ago": "10m ago",
+      "2h ago": "2h ago",
+      "Yesterday": "Yesterday"
+    },
+    "historyEmpty": "No example references to show.",
+    "negotiationTitle": "Need help negotiating in Arabic?",
+    "negotiationDescription": "Copy a polite phrase to help start a conversation with a local seller.",
+    "openNegotiation": "Open Negotiation Assistant",
+    "negotiationKicker": "Helpful phrases",
+    "negotiationNote": "These phrases are examples. Ask the seller to confirm the final price and what is included.",
+    "phraseOne": "ممكن آخر سعر؟",
+    "phraseTwo": "هل هذا السعر مناسب؟",
+    "copyPhrase": "Copy phrase",
+    "phraseCopied": "Phrase copied to clipboard.",
+    "phraseCopyFailed": "Could not copy the phrase. Please select and copy it manually.",
+    "close": "Close"
+  },
   "auth": {
     "email": "Email",
     "password": "Password",

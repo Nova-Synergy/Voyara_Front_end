@@ -4,8 +4,10 @@ export function downloadFile(filename: string, content: string, type: string) {
   const link = document.createElement('a')
   link.href = url
   link.download = filename
+  document.body.append(link)
   link.click()
-  URL.revokeObjectURL(url)
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 const escapeCell = (value: unknown) => `"${String(value ?? '').replaceAll('"', '""')}"`

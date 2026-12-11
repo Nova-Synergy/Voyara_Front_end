@@ -17,6 +17,8 @@ import { ProfilePage } from '@/features/profile/pages/ProfilePage'
 import { WriteReviewPage } from '@/features/reviews/pages/WriteReviewPage'
 import { DestinationDetailsPage } from '@/features/destinations/pages/DestinationDetailsPage'
 import { ReportPage } from '@/features/reports/pages/ReportPage'
+import { HelpSafetyPage } from '@/features/help/pages/HelpSafetyPage'
+import { FairPricePage } from '@/features/ai/pages/FairPricePage'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { MainLayout } from '@/layouts/MainLayout'
 import { HomePage } from './HomePage'
@@ -41,6 +43,7 @@ export const router = createBrowserRouter([
       { path: paths.guideDetails, element: <GuideRequestPage /> },
       { path: paths.culture, element: <CulturePage /> },
       { path: paths.diningStays, element: <DiningStaysPage /> },
+      { path: paths.help, element: <HelpSafetyPage /> },
       {
         element: <ProtectedRoute />,
         children: [
@@ -53,6 +56,7 @@ export const router = createBrowserRouter([
           { path: paths.guideChat, element: <GuideChatPage /> },
           { path: paths.writeReview, element: <WriteReviewPage /> },
           { path: paths.report, element: <ReportPage /> },
+          { path: paths.fairPrice, element: <FairPricePage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

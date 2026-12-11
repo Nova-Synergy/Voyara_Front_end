@@ -21,7 +21,7 @@
 | `guide_requests` | `guides` | `/guides/:id` | عام | | |
 | `guide_chat` | `guides` | `/guides/:id/chat` | يوزر | | |
 | `ai_travel_assistant` | `ai` | `/assistant` | يوزر | | |
-| `fair_price_ai` | `ai` | `/fair-price` | يوزر | | |
+| `fair_price_ai` | `ai` | `/fair-price` | يوزر | | تم تنفيذ الواجهة |
 | `write_edit_a_review` | `reviews` | `/destinations/:id/review` | يوزر | | |
 | `report_content` | `reports` | `/report` | يوزر | | |
 | `notifications` | `notifications` | `/notifications` | يوزر | | |
