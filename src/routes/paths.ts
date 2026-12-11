@@ -18,6 +18,7 @@ export const paths = {
   guideDetails: '/guides/:id',
   guideChat: '/guides/:id/chat',
   assistant: '/assistant',
+  aiWidgetReview: '/ai-widget-review',
   fairPrice: '/fair-price',
   writeReview: '/destinations/:id/review',
   report: '/report',
