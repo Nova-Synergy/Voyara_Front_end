@@ -1,5 +1,5 @@
-/** Pages use sample data until the backend is connected. Set VITE_USE_MOCKS=false in .env to call the real API. */
-export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS !== 'false'
+/** Set VITE_USE_MOCKS=true to use sample data; API mode is the default. */
+export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true'
 
 import type { PagedResult } from '@/types/common'
 

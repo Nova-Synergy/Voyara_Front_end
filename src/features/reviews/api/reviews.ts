@@ -28,7 +28,8 @@ export async function getReviewTarget(id: string): Promise<ReviewTarget> {
 
 export async function getMyReviews(): Promise<Review[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  return (await api.get<Review[]>('/reviews/mine')).data
+  // The supplied contract has no endpoint for the signed-in user's review list.
+  return []
 }
 
 export async function saveReview({ id, photo, ...input }: ReviewInput): Promise<void> {
@@ -44,11 +45,9 @@ export async function saveReview({ id, photo, ...input }: ReviewInput): Promise<
     sample = id ? sample.map((item) => (item.id === id ? review : item)) : [review, ...sample]
     return mockResponse(undefined)
   }
-  const form = new FormData()
-  Object.entries(input).forEach(([key, value]) => form.append(key, String(value)))
-  if (photo) form.append('photo', photo)
-  if (id) await api.put(`/reviews/${id}`, form)
-  else await api.post('/reviews', form)
+  // Review DTOs in Swagger are JSON and do not accept an attached photo.
+  if (id) await api.put(`/reviews/${id}`, { rating: input.rating, text: input.text, visitDate: input.visitDate })
+  else await api.post('/reviews', { destinationId: input.destinationId, rating: input.rating, text: input.text, visitDate: input.visitDate })
 }
 
 export async function deleteReview(id: string): Promise<void> {

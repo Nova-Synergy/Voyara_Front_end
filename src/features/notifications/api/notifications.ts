@@ -55,5 +55,5 @@ export async function dismissNotification(id: string): Promise<void> {
     sample = sample.filter((item) => item.id !== id)
     return mockResponse(undefined, 150)
   }
-  throw new Error('The backend does not support dismissing notifications.')
+  throw new Error('The supplied API does not provide a notification dismiss endpoint.')
 }

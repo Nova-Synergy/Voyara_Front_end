@@ -17,9 +17,39 @@ const sampleVisits: Visit[] = [
   { id: '2', name: 'Philae Island Temple', location: 'Aswan', visitedAt: '2024-11-03' },
 ]
 
+interface TouristProfileResponse {
+  userId: string
+  fullName: string | null
+  email: string | null
+  nationalityCode: string | null
+  preferredLanguage: string | null
+  budget: string | null
+  photoUrl: string | null
+  interests: Array<{ code: string; name?: string | null }> | null
+}
+
+let profileLanguage = 'en'
+
+function mapProfile(dto: TouristProfileResponse): Profile {
+  profileLanguage = dto.preferredLanguage || 'en'
+  const budget = dto.budget?.toLowerCase()
+  return {
+    fullName: dto.fullName || '',
+    email: dto.email || '',
+    country: dto.nationalityCode || '',
+    language: profileLanguage,
+    avatarUrl: dto.photoUrl,
+    memberId: dto.userId,
+    preferences: {
+      interests: (dto.interests ?? []).map((item) => item.code),
+      budget: budget === 'economy' ? 'budget' : budget === 'premium' ? 'luxury' : 'moderate',
+    },
+  }
+}
+
 export async function getProfile(): Promise<Profile> {
   if (USE_MOCKS) return mockResponse(sample)
-  return (await api.get<Profile>('/profile')).data
+  return mapProfile((await api.get<TouristProfileResponse>('/profile')).data)
 }
 
 export async function updateProfile(update: ProfileUpdate): Promise<void> {
@@ -28,9 +58,12 @@ export async function updateProfile(update: ProfileUpdate): Promise<void> {
     sample = { ...sample, ...fields, avatarUrl: photo ? URL.createObjectURL(photo) : sample.avatarUrl }
     return mockResponse(undefined)
   }
-  const form = new FormData()
-  Object.entries(update).forEach(([key, value]) => value && form.append(key, value))
-  await api.put('/profile', form)
+  await api.put('/profile', { fullName: update.fullName, nationalityCode: update.country })
+  if (update.photo) {
+    const form = new FormData()
+    form.append('photo', update.photo)
+    await api.put('/profile/photo', form)
+  }
 }
 
 export async function savePreferences(preferences: Preferences): Promise<void> {
@@ -38,10 +71,16 @@ export async function savePreferences(preferences: Preferences): Promise<void> {
     sample = { ...sample, preferences }
     return mockResponse(undefined)
   }
-  await api.put('/profile/preferences', preferences)
+  const budget = { budget: 'Economy', moderate: 'Standard', luxury: 'Premium' }[preferences.budget]
+  await api.put('/profile/preferences', {
+    preferredLanguage: profileLanguage,
+    budget,
+    interestCodes: preferences.interests,
+  })
 }
 
 export async function getVisits(): Promise<Visit[]> {
   if (USE_MOCKS) return mockResponse(sampleVisits)
-  return (await api.get<Visit[]>('/profile/visits')).data
+  // The API has no visit-history resource. Keep the activity panel usable without issuing a dead request.
+  return []
 }

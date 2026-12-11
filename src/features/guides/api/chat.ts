@@ -10,7 +10,7 @@ export async function getMessages(guideId: string): Promise<ChatMessage[]> {
     // Replies from the sample guide are scheduled in the future, so only show the ones that have arrived
     return mockResponse((messageStore[guideId] ?? []).filter((message) => Date.parse(message.createdAt) <= now), 200)
   }
-  return (await api.get<ChatMessage[]>(`/guides/${guideId}/messages`)).data
+  return (await api.get<ChatMessage[]>(`/chat-threads/${guideId}/messages`)).data
 }
 
 export async function sendMessage({ guideId, text }: { guideId: string; text: string }): Promise<ChatMessage> {
@@ -22,5 +22,5 @@ export async function sendMessage({ guideId, text }: { guideId: string; text: st
     list.push({ id: `m-${Date.now()}-reply`, sender: 'guide', text: 'Thank you! I received your message and will reply in detail shortly.', createdAt: new Date(Date.now() + 3500).toISOString() })
     return mockResponse(message, 300)
   }
-  return (await api.post<ChatMessage>(`/guides/${guideId}/messages`, { text })).data
+  return (await api.post<ChatMessage>(`/chat-threads/${guideId}/messages`, { text })).data
 }

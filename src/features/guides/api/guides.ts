@@ -70,12 +70,15 @@ export async function getRequestForGuide(guideId: string): Promise<GuideRequest 
     return mockResponse(latest ? settleSample(latest) : null)
   }
   // The backend answers 204 or an empty body when there is no request
-  return (await api.get<GuideRequest | ''>(`/guides/${guideId}/request`)).data || null
+  const { data } = await api.get<GuideRequest[] | { items: GuideRequest[] }>('/guide-requests', { params: { page: 1, pageSize: 100 } })
+  const requests = Array.isArray(data) ? data : data.items
+  return requests.filter((request) => request.guideId === guideId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null
 }
 
 export async function getMyRequests(): Promise<GuideRequest[]> {
   if (USE_MOCKS) return mockResponse([...requestStore].map(settleSample).sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
-  return (await api.get<GuideRequest[]>('/guide-requests')).data
+  const { data } = await api.get<GuideRequest[] | { items: GuideRequest[] }>('/guide-requests', { params: { page: 1, pageSize: 100 } })
+  return Array.isArray(data) ? data : data.items
 }
 
 export async function createRequest(payload: CreateGuideRequest): Promise<GuideRequest> {
@@ -103,7 +106,16 @@ export async function createRequest(payload: CreateGuideRequest): Promise<GuideR
     requestStore.push(request)
     return mockResponse(request)
   }
-  return (await api.post<GuideRequest>('/guide-requests', payload)).data
+  const startHour = slotHour[payload.timeSlot]
+  return (await api.post<GuideRequest>('/guide-requests', {
+    guideProfileId: payload.guideId,
+    date: payload.date,
+    startTime: `${String(startHour).padStart(2, '0')}:00:00`,
+    durationHours: 2,
+    partySize: payload.groupSize,
+    preferredLanguage: null,
+    specialRequirements: [payload.tourTitle, payload.note].filter(Boolean).join('\n'),
+  })).data
 }
 
 export async function cancelRequest(id: string): Promise<void> {
@@ -112,5 +124,5 @@ export async function cancelRequest(id: string): Promise<void> {
     if (request) request.status = 'cancelled'
     return mockResponse(undefined, 300)
   }
-  await api.post(`/guide-requests/${id}/cancel`)
+  await api.put(`/guide-requests/${id}/cancel`)
 }

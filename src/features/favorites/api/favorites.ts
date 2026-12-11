@@ -13,7 +13,19 @@ let sample: FavoritePlace[] = [
 
 export async function getFavorites(): Promise<FavoritePlace[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  return (await api.get<FavoritePlace[]>('/favorites')).data
+  const { data } = await api.get<{ items: Array<{ destinationId: string }> }>('/favorites', { params: { page: 1, pageSize: 100 } })
+  return Promise.all(data.items.map(async ({ destinationId }) => {
+    const { data: destination } = await api.get<{ id: string; name: string | null; description: string | null; latitude: number; longitude: number }>(`/Destinations/${destinationId}`)
+    return {
+      id: destinationId,
+      name: destination.name || '',
+      location: `${destination.latitude.toFixed(3)}, ${destination.longitude.toFixed(3)}`,
+      imageUrl: null,
+      rating: 0,
+      priceFrom: 0,
+      isOpen: false,
+    }
+  }))
 }
 
 export async function addFavorite(place: FavoritePlace): Promise<void> {
@@ -21,7 +33,7 @@ export async function addFavorite(place: FavoritePlace): Promise<void> {
     if (!sample.some((favorite) => favorite.id === place.id)) sample = [...sample, place]
     return mockResponse(undefined, 201)
   }
-  await api.post('/favorites', { destinationId: place.id })
+  await api.post(`/favorites/${place.id}`)
 }
 
 export async function removeFavorite(id: string): Promise<void> {

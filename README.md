@@ -76,6 +76,7 @@ src/
 - Login reads the backend's `accessToken`. Registration returns a user record and then directs the user to sign in.
 - Mock mode is enabled by default. Set `VITE_USE_MOCKS=false` to use the configured backend; mock-only success does not verify a live endpoint.
 - Several feature endpoints and DTOs still need backend reconciliation. See [PAGES.md](./PAGES.md#backend-integration-status) for the inspected route contracts and known limitations.
+- See [API_INTEGRATION.md](./API_INTEGRATION.md) for the supplied Swagger contract mapping, configuration, and remaining page-level work.
 - **Product branding:** Verify the product name in `src/lib/brand.ts` and `index.html`. The current design still uses the name `VOYARA`.
 
 ## Design Guidelines

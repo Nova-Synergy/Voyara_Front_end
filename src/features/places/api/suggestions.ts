@@ -14,7 +14,7 @@ let sample: PlaceSuggestion[] = [
 
 export async function getMySuggestions(): Promise<PlaceSuggestion[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  return (await api.get<PlaceSuggestion[]>('/places/suggestions/mine')).data
+  return (await api.get<PlaceSuggestion[]>('/place-suggestions')).data
 }
 
 export async function submitSuggestion({ photo, ...input }: SuggestionInput): Promise<void> {
@@ -22,8 +22,5 @@ export async function submitSuggestion({ photo, ...input }: SuggestionInput): Pr
     sample = [{ id: crypto.randomUUID(), name: input.name, region: input.region, status: 'pending', submittedAt: new Date().toISOString() }, ...sample]
     return mockResponse(undefined, 700)
   }
-  const form = new FormData()
-  Object.entries(input).forEach(([key, value]) => form.append(key, value))
-  form.append('photo', photo)
-  await api.post('/places/suggestions', form)
+  await api.post('/place-suggestions', { ...input, photo })
 }
