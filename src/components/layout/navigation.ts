@@ -11,7 +11,6 @@ export const mainNav = [
 
 /** Items of the "Local Experts" dropdown */
 export const expertsMenu = [
-  { to: paths.travelTips, key: 'nav.travelTips', icon: 'tips_and_updates' },
   { to: paths.help, key: 'nav.safetyGuide', icon: 'verified_user' },
   { to: paths.culture, key: 'nav.culture', icon: 'diversity_3' },
 ] as const

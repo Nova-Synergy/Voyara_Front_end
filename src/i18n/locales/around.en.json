@@ -15,6 +15,8 @@
     "locationTimeout": "Your location could not be found in time. Please try again.",
     "locationFailed": "We couldn't get your location. Please try again.",
     "sampleNotice": "Location access updates your coordinates, but the places shown are sample listings centered around Luxor and are not live search results.",
+    "searchLabel": "Search nearby places",
+    "searchPlaceholder": "Search nearby places, services, or landmarks...",
     "categories": {
       "all": "All ({{count}})",
       "police": "Tourist Police",

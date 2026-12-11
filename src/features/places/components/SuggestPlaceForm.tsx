@@ -84,7 +84,7 @@ export function SuggestPlaceForm() {
       <Controller control={formControl} name="photo" render={({ field }) => {
         const choose = (file?: File) => {
           if (!file) return
-          const problem = imageError(file)
+          const problem = imageError(file, 10 * 1024 * 1024, 'suggest.errors.photoSize')
           if (problem) {
             setError('photo', { message: problem })
             return
