@@ -1,7 +1,8 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, extractCollection, isRecord, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore, requestStore, sampleAvailability, sampleReviews } from '../data/sample'
-import type { CreateGuideRequest, Guide, GuideDetails, GuideFilters, GuideListResult, GuideRequest, TimeSlot } from '../types'
+import type { AvailabilityDay, CreateGuideRequest, Guide, GuideDetails, GuideFilters, GuideLanguage, GuideListResult, GuideRequest, GuideReview, LanguageLevel, TimeSlot } from '../types'
 import { GUIDES_PAGE_SIZE, toParams } from './params'
 
 const priceMatches = (rate: number, price: GuideFilters['price']) =>
@@ -36,9 +37,126 @@ function filterSample(filters: GuideFilters): GuideListResult {
   }
 }
 
+interface BackendGuidePricingDto {
+  unit: number | string
+  amount: number
+  currency: string
+}
+
+interface BackendGuideListItemDto {
+  id: string
+  fullName?: string
+  name?: string
+  photoUrl?: string | null
+  avatarUrl?: string | null
+  yearsOfExperience?: number
+  yearsExperience?: number
+  averageRating?: number
+  rating?: number
+  reviewCount?: number
+  cityId?: string
+  city?: string
+  languages?: Array<string | { languageCode?: string; proficiency?: string; code?: string; level?: LanguageLevel }>
+  pricing?: BackendGuidePricingDto[]
+  rate?: number
+  rateHours?: number
+  bio?: string
+  title?: string
+  licenseNo?: string
+  area?: string
+  specialties?: string[]
+  status?: number | string
+}
+
+interface BackendGuideDetailsDto extends BackendGuideListItemDto {
+  reviews?: GuideReview[]
+  availability?: unknown[]
+}
+
+const GUIDE_STATUSES = ['pending', 'approved', 'rejected', 'suspended'] as const
+const LANGUAGE_LEVELS: readonly LanguageLevel[] = ['native', 'fluent', 'conversational']
+
+function normalizeLanguageLevel(value: unknown): LanguageLevel {
+  return mapEnumValue(value, LANGUAGE_LEVELS) ?? 'fluent'
+}
+
+function normalizeGuideLanguages(languages: BackendGuideListItemDto['languages']): GuideLanguage[] {
+  if (!Array.isArray(languages)) return []
+  return languages
+    .map((entry): GuideLanguage | null => {
+      if (typeof entry === 'string') return { code: entry, level: 'fluent' }
+      if (isRecord(entry)) {
+        const code = typeof entry.code === 'string'
+          ? entry.code
+          : typeof entry.languageCode === 'string'
+            ? entry.languageCode
+            : ''
+        if (!code) return null
+        return { code, level: normalizeLanguageLevel(entry.level ?? entry.proficiency) }
+      }
+      return null
+    })
+    .filter((entry): entry is GuideLanguage => entry !== null)
+}
+
+function pricingUnitHours(unit: unknown): number {
+  const mapped = mapEnumValue(unit, ['perhour', 'halfday', 'fullday'] as const)
+  if (mapped === 'halfday') return 4
+  if (mapped === 'fullday') return 8
+  return 1
+}
+
+function toGuide(dto: BackendGuideListItemDto): Guide {
+  const primaryPricing = Array.isArray(dto.pricing) ? dto.pricing[0] : undefined
+  return {
+    id: dto.id,
+    name: dto.name ?? dto.fullName ?? '',
+    title: dto.title ?? '',
+    category: 'guide',
+    licenseNo: dto.licenseNo ?? '',
+    city: dto.city ?? dto.cityId ?? '',
+    area: dto.area ?? '',
+    bio: dto.bio ?? '',
+    specialties: Array.isArray(dto.specialties) ? dto.specialties : [],
+    languages: normalizeGuideLanguages(dto.languages),
+    rating: typeof dto.rating === 'number' ? dto.rating : (dto.averageRating ?? 0),
+    reviewCount: dto.reviewCount ?? 0,
+    yearsExperience: dto.yearsExperience ?? dto.yearsOfExperience ?? 0,
+    toursCount: 0,
+    responseRate: 100,
+    rate: typeof dto.rate === 'number' ? dto.rate : (primaryPricing?.amount ?? 0),
+    rateHours: typeof dto.rateHours === 'number' ? dto.rateHours : pricingUnitHours(primaryPricing?.unit),
+    availableToday: false,
+    avatarUrl: dto.avatarUrl !== undefined ? dto.avatarUrl : (dto.photoUrl ?? null),
+    status: mapEnumValue(dto.status, GUIDE_STATUSES) ?? 'approved',
+  }
+}
+
+function isFrontendAvailabilityDay(value: unknown): value is AvailabilityDay {
+  return isRecord(value)
+    && typeof value.date === 'string'
+    && (value.state === 'available' || value.state === 'partial' || value.state === 'booked')
+}
+
+function toGuideDetails(dto: BackendGuideDetailsDto): GuideDetails {
+  const base = toGuide(dto)
+  return {
+    ...base,
+    reviews: Array.isArray(dto.reviews) ? dto.reviews : [],
+    availability: Array.isArray(dto.availability) ? dto.availability.filter(isFrontendAvailabilityDay) : [],
+  }
+}
+
 export async function getGuides(filters: GuideFilters): Promise<GuideListResult> {
   if (USE_MOCKS) return mockResponse(filterSample(filters))
-  return (await api.get<GuideListResult>('/guides', { params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE } })).data
+  const { data } = await api.get<BackendPagedResult<BackendGuideListItemDto> & { availableCount?: number }>('/guides', {
+    params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE },
+  })
+  const page = normalizePagedResult<BackendGuideListItemDto, Guide>(data, '/guides', toGuide)
+  return {
+    ...page,
+    availableCount: typeof data?.availableCount === 'number' ? data.availableCount : page.totalCount,
+  }
 }
 
 export async function getGuide(id: string): Promise<GuideDetails> {
@@ -47,7 +165,11 @@ export async function getGuide(id: string): Promise<GuideDetails> {
     if (!guide) throw new Error('Guide not found')
     return mockResponse({ ...toPublicGuide(guide), reviews: sampleReviews(id), availability: sampleAvailability(id) })
   }
-  return (await api.get<GuideDetails>(`/guides/${id}`)).data
+  const { data } = await api.get<BackendGuideDetailsDto>(`/guides/${id}`)
+  if (!isRecord(data) || typeof data.id !== 'string') {
+    throw new Error(`Unexpected response structure from /guides/${id}`)
+  }
+  return toGuideDetails(data)
 }
 
 // ---- Requests -------------------------------------------------------------------------------
@@ -65,21 +187,28 @@ const slotHour: Record<TimeSlot, number> = { morning: 9, afternoon: 14, evening:
 
 interface GuideRequestSummaryDto {
   id: string; guideProfileId: string; guideName: string; date: string; startTime: string
-  durationHours: number; partySize: number; preferredLanguage: string; status: string; createdAt: string | null
+  durationHours: number; partySize: number; preferredLanguage: string; status: number | string; createdAt: string | null
 }
 interface GuideRequestDetailsDto extends GuideRequestSummaryDto {
   specialRequirements: string | null; chatThreadId: string | null
   session: { meetingLocation: string } | null
 }
-interface Paged<T> { items: T[] }
 
-const requestStatus = (status: string): GuideRequest['status'] => {
-  switch (status.toLowerCase()) {
-    case 'accepted': return 'accepted'
-    case 'rejected': return 'declined'
-    case 'cancelled': return 'cancelled'
-    default: return 'pending'
+const REQUEST_STATUSES = ['pending', 'accepted', 'declined', 'cancelled', 'expired', 'completed'] as const
+const REQUEST_STATUS_ALIASES: Record<string, GuideRequest['status']> = {
+  pending: 'pending',
+  accepted: 'accepted',
+  rejected: 'declined',
+  declined: 'declined',
+  cancelled: 'cancelled',
+}
+
+const requestStatus = (status: number | string): GuideRequest['status'] => {
+  const mapped = mapEnumValue(status, REQUEST_STATUSES, REQUEST_STATUS_ALIASES)
+  if (mapped === 'accepted' || mapped === 'declined' || mapped === 'cancelled' || mapped === 'pending') {
+    return mapped
   }
+  return 'pending'
 }
 
 function toGuideRequest(dto: GuideRequestSummaryDto, details?: GuideRequestDetailsDto): GuideRequest {
@@ -93,8 +222,11 @@ function toGuideRequest(dto: GuideRequestSummaryDto, details?: GuideRequestDetai
 }
 
 async function getRequestSummaries(): Promise<GuideRequestSummaryDto[]> {
-  const { data } = await api.get<Paged<GuideRequestSummaryDto>>('/guide-requests', { params: { page: 1, pageSize: 100 } })
-  return data.items
+  const { data } = await api.get<BackendPagedResult<GuideRequestSummaryDto> | GuideRequestSummaryDto[]>(
+    '/guide-requests',
+    { params: { page: 1, pageSize: 100 } },
+  )
+  return extractCollection<GuideRequestSummaryDto>(data, '/guide-requests')
 }
 
 /** The latest request the signed-in user made to this guide, or null. */

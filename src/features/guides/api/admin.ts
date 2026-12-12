@@ -1,15 +1,25 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore } from '../data/sample'
 import type { AdminGuide, AdminGuideFilters, AdminGuideListResult, UpdateGuideStatus } from '../types'
 import { GUIDES_PAGE_SIZE } from './params'
 
-interface GuideApplicationDto { id: string; userId: string; fullName: string; cityId: string; status: string; submittedAt: string | null }
-interface BackendPage<T> { items: T[]; page: number; pageSize: number; totalCount: number }
-const guideStatus = (value: string): AdminGuide['status'] => {
-  const status = value.toLowerCase()
-  if (status === 'pending' || status === 'approved' || status === 'rejected' || status === 'suspended') return status
-  throw new Error(`Unsupported guide status: ${value}`)
+interface GuideApplicationDto {
+  id: string
+  userId: string
+  fullName: string
+  cityId: string
+  status: number | string
+  submittedAt: string | null
+}
+
+const GUIDE_STATUSES: readonly AdminGuide['status'][] = ['pending', 'approved', 'rejected', 'suspended']
+
+const guideStatus = (value: number | string): AdminGuide['status'] => {
+  const status = mapEnumValue(value, GUIDE_STATUSES)
+  if (!status) throw new Error(`Unsupported guide status: ${String(value)}`)
+  return status
 }
 
 export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminGuideListResult> {
@@ -30,14 +40,17 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
       stats: { total: guideStore.length, approved: count('approved'), pending: count('pending'), suspended: count('suspended') },
     })
   }
-  const { data } = await api.get<BackendPage<GuideApplicationDto>>('/admin/guides', {
+  const { data } = await api.get<BackendPagedResult<GuideApplicationDto>>('/admin/guides', {
     params: { status: filters.status === 'all' ? undefined : filters.status, search: filters.q || undefined, page: filters.page, pageSize: GUIDES_PAGE_SIZE },
   })
-  const items = data.items.map((item): AdminGuide => ({
-    id: item.id, userId: item.userId, name: item.fullName, cityId: item.cityId,
-    status: guideStatus(item.status), submittedAt: item.submittedAt,
+  return normalizePagedResult<GuideApplicationDto, AdminGuide>(data, '/admin/guides', (item) => ({
+    id: item.id,
+    userId: item.userId,
+    name: item.fullName,
+    cityId: item.cityId,
+    status: guideStatus(item.status),
+    submittedAt: item.submittedAt,
   }))
-  return { items, pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount }
 }
 
 /** Approve, reject, suspend or reinstate a guide */

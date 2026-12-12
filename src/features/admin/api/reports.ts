@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
@@ -12,16 +13,60 @@ export interface AdminReport {
   availableActions?: string[]
 }
 export interface ReportFilters { search: string; violation: ReportViolation | ''; status: ReportStatus | ''; page: number; pageSize: number }
-interface BackendReport { id: string; targetType: string; targetId: string; reason: string; comment: string | null; status: string; createdAt: string | null; availableActions: string[] }
-interface BackendPage<T> { items: T[]; page: number; pageSize: number; totalCount: number }
-const toTarget = (v: string): ReportTarget => v.toLowerCase()
-const toStatus = (v: string): ReportStatus => ({ reported: 'pending', investigation: 'investigating', actiontaken: 'actionTaken', resolved: 'resolved' })[v.toLowerCase()] as ReportStatus ?? 'pending'
+interface BackendReport {
+  id: string
+  targetType: number | string
+  targetId: string
+  reason: string
+  comment: string | null
+  status: number | string
+  createdAt: string | null
+  availableActions: Array<number | string> | null
+}
+
+const TARGET_TYPES = ['review', 'user', 'guide', 'destination', 'content'] as const
+const REPORT_STATUSES: readonly ReportStatus[] = ['pending', 'investigating', 'actionTaken', 'resolved']
+const REPORT_STATUS_ALIASES: Record<string, ReportStatus> = {
+  reported: 'pending',
+  pending: 'pending',
+  investigation: 'investigating',
+  investigating: 'investigating',
+  actiontaken: 'actionTaken',
+  resolved: 'resolved',
+}
+const MODERATION_ACTIONS = ['hide', 'delete', 'warn', 'suspend'] as const
+
+const toTarget = (v: number | string): ReportTarget =>
+  mapEnumValue(v, TARGET_TYPES) ?? String(v).toLowerCase()
+const toStatus = (v: number | string): ReportStatus =>
+  mapEnumValue(v, REPORT_STATUSES, REPORT_STATUS_ALIASES) ?? 'pending'
+const toAction = (v: number | string): string =>
+  mapEnumValue(v, MODERATION_ACTIONS) ?? String(v).toLowerCase()
 const fromStatus = (v: ReportStatus | '') => v === 'pending' ? 'Reported' : v === 'investigating' ? 'Investigation' : v === 'actionTaken' ? 'ActionTaken' : v === 'resolved' ? 'Resolved' : undefined
-const map = (r: BackendReport): AdminReport => ({ id: r.id, targetType: toTarget(r.targetType), targetTitle: r.targetType, targetRef: r.targetId, region: '', reason: [r.reason, r.comment].filter(Boolean).join(': '), reportedAt: r.createdAt ?? '', status: toStatus(r.status), availableActions: r.availableActions })
+
+const map = (r: BackendReport): AdminReport => {
+  const targetType = toTarget(r.targetType)
+  const targetTitle = targetType ? targetType[0].toUpperCase() + targetType.slice(1) : ''
+  const availableActions = Array.isArray(r.availableActions) ? r.availableActions.map(toAction) : []
+  return {
+    id: r.id,
+    targetType,
+    targetTitle,
+    targetRef: r.targetId,
+    region: '',
+    reason: [r.reason, r.comment].filter(Boolean).join(': '),
+    reportedAt: r.createdAt ?? '',
+    status: toStatus(r.status),
+    availableActions,
+  }
+}
+
 const real = {
   list: async (f: ReportFilters): Promise<PagedResult<AdminReport>> => {
-    const { data } = await api.get<BackendPage<BackendReport>>('/admin/reports', { params: { status: fromStatus(f.status), reason: f.search || undefined, page: f.page, pageSize: f.pageSize } })
-    return { items: data.items.map(map), pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount }
+    const { data } = await api.get<BackendPagedResult<BackendReport>>('/admin/reports', {
+      params: { status: fromStatus(f.status), reason: f.search || undefined, page: f.page, pageSize: f.pageSize },
+    })
+    return normalizePagedResult<BackendReport, AdminReport>(data, '/admin/reports', map)
   },
   act: async (id: string, action: ReportAction) => {
     if (action === 'investigate') await api.post(`/admin/reports/${id}/investigate`)

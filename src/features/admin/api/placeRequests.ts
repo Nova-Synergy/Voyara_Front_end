@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, isRecord, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
@@ -42,31 +43,56 @@ export interface PlaceDecisionInput {
 }
 
 interface SuggestionDto {
-  id: string; userId: string; name: string; description: string; latitude: number; longitude: number
-  reason: string; status: string; createdAt: string | null; photos: Array<{ id: string; url: string }>
+  id: string
+  userId: string
+  name: string
+  description: string
+  latitude: number
+  longitude: number
+  reason: string
+  status: number | string
+  createdAt: string | null
+  photos: Array<{ id: string; url: string }> | null
 }
-interface BackendPage<T> { items: T[]; page: number; pageSize: number; totalCount: number }
+
+const REQUEST_STATUSES: readonly PlaceRequestStatus[] = ['pending', 'approved', 'rejected']
+
 const mapSuggestion = (row: SuggestionDto): PlaceRequest => {
-  const status = row.status.toLowerCase()
-  if (status !== 'pending' && status !== 'approved' && status !== 'rejected') throw new Error(`Unsupported suggestion status: ${row.status}`)
+  const status = mapEnumValue(row.status, REQUEST_STATUSES)
+  if (!status) throw new Error(`Unsupported suggestion status: ${String(row.status)}`)
+  const photos = Array.isArray(row.photos) ? row.photos.map((photo) => photo.url) : []
   return {
-    id: row.id, name: row.name, summary: row.description, practicalNotes: row.reason,
-    latitude: row.latitude, longitude: row.longitude, photos: row.photos.map((photo) => photo.url), photoCount: row.photos.length,
-    contributorName: row.userId, contributorId: row.userId, submittedAt: row.createdAt, status,
+    id: row.id,
+    name: row.name,
+    summary: row.description,
+    practicalNotes: row.reason,
+    latitude: row.latitude,
+    longitude: row.longitude,
+    photos,
+    photoCount: photos.length,
+    contributorName: row.userId,
+    contributorId: row.userId,
+    submittedAt: row.createdAt,
+    status,
   }
 }
 
 const real = {
-  list: async (f: PlaceRequestFilters) => {
-    const { data } = await api.get<BackendPage<SuggestionDto>>('/admin/place-suggestions', {
+  list: async (f: PlaceRequestFilters): Promise<PagedResult<PlaceRequest>> => {
+    const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
       params: { status: f.status === 'all' ? undefined : f.status, search: f.search || undefined, page: f.page, pageSize: f.pageSize },
     })
-    return { items: data.items.map(mapSuggestion), pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount } satisfies PagedResult<PlaceRequest>
+    return normalizePagedResult<SuggestionDto, PlaceRequest>(data, '/admin/place-suggestions', mapSuggestion)
   },
   counts: async () => {
     const statuses: Array<PlaceRequestStatus | 'all'> = ['pending', 'approved', 'rejected', 'all']
     const entries = await Promise.all(statuses.map(async (status) => {
-      const { data } = await api.get<BackendPage<SuggestionDto>>('/admin/place-suggestions', { params: { status: status === 'all' ? undefined : status, page: 1, pageSize: 1 } })
+      const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
+        params: { status: status === 'all' ? undefined : status, page: 1, pageSize: 1 },
+      })
+      if (!isRecord(data) || typeof data.totalCount !== 'number') {
+        throw new Error('Unexpected response structure from /admin/place-suggestions')
+      }
       return [status, data.totalCount] as const
     }))
     return Object.fromEntries(entries) as PlaceRequestCounts
