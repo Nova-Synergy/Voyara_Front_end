@@ -19,6 +19,8 @@ const schema = z.object({
   name: z.string().trim().min(1, 'acc.errors.required').max(80, 'suggest.errors.nameLength'),
   region: z.enum(REGIONS, 'acc.errors.required'),
   description: z.string().trim().min(1, 'acc.errors.required').refine((text) => sentenceCount(text) <= MAX_SENTENCES, 'suggest.errors.sentences'),
+  latitude: z.number({ error: 'suggest.errors.latitude' }).min(-90, 'suggest.errors.latitudeRange').max(90, 'suggest.errors.latitudeRange'),
+  longitude: z.number({ error: 'suggest.errors.longitude' }).min(-180, 'suggest.errors.longitudeRange').max(180, 'suggest.errors.longitudeRange'),
   reason: z.string().trim().min(1, 'acc.errors.required').max(MAX_REASON, 'suggest.errors.reasonLength'),
   photo: z.instanceof(File, { error: 'suggest.errors.photo' }),
 })
@@ -76,6 +78,21 @@ export function SuggestPlaceForm() {
           <Icon name="expand_more" className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[20px]! text-on-surface-variant" />
         </div>
       </Field>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field id="place-latitude" label={t('suggest.form.latitude')} hint={t('suggest.form.latitudeHint')} error={errors.latitude?.message}>
+          <div className="relative">
+            {icon('my_location')}
+            <input id="place-latitude" type="number" min="-90" max="90" step="any" inputMode="decimal" aria-invalid={Boolean(errors.latitude)} placeholder={t('suggest.form.latitudePlaceholder')} className={cn(control, 'h-11 ps-10 pe-3')} {...register('latitude', { valueAsNumber: true })} />
+          </div>
+        </Field>
+        <Field id="place-longitude" label={t('suggest.form.longitude')} hint={t('suggest.form.longitudeHint')} error={errors.longitude?.message}>
+          <div className="relative">
+            {icon('explore')}
+            <input id="place-longitude" type="number" min="-180" max="180" step="any" inputMode="decimal" aria-invalid={Boolean(errors.longitude)} placeholder={t('suggest.form.longitudePlaceholder')} className={cn(control, 'h-11 ps-10 pe-3')} {...register('longitude', { valueAsNumber: true })} />
+          </div>
+        </Field>
+      </div>
 
       <Field id="place-description" label={t('suggest.form.description')} hint={t('suggest.form.descriptionHint')} error={errors.description?.message}>
         <textarea id="place-description" rows={3} dir="auto" aria-invalid={Boolean(errors.description)} placeholder={t('suggest.form.descriptionPlaceholder')} className={cn(control, 'resize-none p-3')} {...register('description')} />

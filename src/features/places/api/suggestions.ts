@@ -68,10 +68,16 @@ export async function getMySuggestions(): Promise<PlaceSuggestion[]> {
   return extractCollection<PlaceSuggestionDto>(data, '/place-suggestions').map(mapSuggestion)
 }
 
-export async function submitSuggestion({ photo, ...input }: SuggestionInput): Promise<void> {
+export async function submitSuggestion(input: SuggestionInput): Promise<void> {
   if (USE_MOCKS) {
     sample = [{ id: crypto.randomUUID(), name: input.name, region: input.region, status: 'pending', submittedAt: new Date().toISOString() }, ...sample]
     return mockResponse(undefined, 700)
   }
-  await api.post('/place-suggestions', { ...input, photo })
+  await api.post('/place-suggestions', {
+    name: input.name,
+    description: input.description,
+    latitude: input.latitude,
+    longitude: input.longitude,
+    reason: input.reason,
+  })
 }

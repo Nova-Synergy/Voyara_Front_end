@@ -47,6 +47,8 @@ export interface SuggestionInput {
   name: string
   region: Region
   description: string
+  latitude: number
+  longitude: number
   reason: string
   photo: File
 }
