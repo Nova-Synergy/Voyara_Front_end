@@ -2,6 +2,29 @@ import { api } from '@/api/client'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import type { Journey } from '../types'
 
+interface JourneyDto {
+  id: string; title: string; totalDays: number
+  days: Array<{ id: string; dayNumber: number; date: string | null; items: Array<{
+    id: string; destinationId: string; startTime: string | null; endTime: string | null
+    destinationName: string | null; imageUrl: string | null
+  }> }>
+}
+
+const clock = (value: string | null) => value?.slice(0, 5) ?? '09:00'
+function toJourney(dto: JourneyDto): Journey {
+  return {
+    id: dto.id, title: dto.title, travelers: 1,
+    days: dto.days.map((day) => ({
+      id: day.id, label: `Day ${day.dayNumber}`, title: `Day ${day.dayNumber}`, icon: 'map',
+      distanceKm: 0, transitMinutes: 0, budget: 0, date: day.date ?? '', startTime: clock(day.items[0]?.startTime ?? null),
+      stops: day.items.map((item) => ({
+        id: item.id, name: item.destinationName ?? 'Destination', location: '', imageUrl: item.imageUrl,
+        time: clock(item.startTime), startTime: clock(item.startTime), endTime: clock(item.endTime), note: '', guide: null,
+      })),
+    })),
+  }
+}
+
 let sample: Journey | null = {
   id: 'luxor-nile-odyssey',
   title: 'Luxor & Aswan Journey',
@@ -34,13 +57,13 @@ let sample: Journey | null = {
 }
 
 /** The user's active itinerary, or null when none is planned yet */
-export async function getJourney(_id?: string): Promise<Journey | null> {
+export async function getJourney(id?: string): Promise<Journey | null> {
   if (USE_MOCKS) return mockResponse(sample)
-  // The backend answers 204 or an empty body when there is no journey
-  return (await api.get<Journey | ''>('/journey')).data || null
+  const { data } = await api.get<JourneyDto | null>(id ? `/journeys/${id}` : '/journeys/mine')
+  return data ? toJourney(data) : null
 }
 
-export async function addStop(_journeyId: string, dayId: string, input: { name: string; startTime: string; endTime: string }): Promise<Journey | null> {
+export async function addStop(journeyId: string, dayId: string, dayNumber: number, input: { destinationId: string; name: string; startTime: string; endTime: string }): Promise<Journey | null> {
   if (USE_MOCKS) {
     if (sample) {
       sample = {
@@ -52,7 +75,8 @@ export async function addStop(_journeyId: string, dayId: string, input: { name: 
     }
     return mockResponse(sample)
   }
-  return (await api.post<Journey>(`/journey/${_journeyId}/days/${dayId}/stops`, input)).data
+  await api.post(`/journeys/${journeyId}/items`, { dayNumber, destinationId: input.destinationId, startTime: input.startTime, endTime: input.endTime, transport: 'Walking' })
+  return getJourney(journeyId)
 }
 
 export async function addDay(_journeyId: string): Promise<Journey | null> {
@@ -63,20 +87,22 @@ export async function addDay(_journeyId: string): Promise<Journey | null> {
     }
     return mockResponse(sample)
   }
-  return (await api.post<Journey>(`/journey/${_journeyId}/days`)).data
+  await api.post(`/journeys/${_journeyId}/days`)
+  return getJourney(_journeyId)
 }
 
-export async function removeStop(stopId: string): Promise<void> {
+export async function removeStop(journeyId: string, stopId: string): Promise<void> {
   if (USE_MOCKS) {
     if (sample) sample = { ...sample, days: sample.days.map((day) => ({ ...day, stops: day.stops.filter((stop) => stop.id !== stopId) })) }
     return mockResponse(undefined, 250)
   }
-  await api.delete(`/journey/stops/${stopId}`)
+  await api.delete(`/journeys/${journeyId}/items/${stopId}`)
 }
 
 /** Asks the AI to adjust the itinerary, e.g. "start one hour later". Returns the updated journey. */
-export async function regenerateJourney(prompt: string): Promise<Journey | null> {
+export async function regenerateJourney(journeyId: string, prompt: string): Promise<Journey | null> {
   // Sample mode has no AI, so the itinerary comes back unchanged
   if (USE_MOCKS) return mockResponse(sample, 1000)
-  return (await api.post<Journey>('/journey/regenerate', { prompt })).data
+  await api.post(`/journeys/${journeyId}/customize`, { instruction: prompt })
+  return getJourney(journeyId)
 }

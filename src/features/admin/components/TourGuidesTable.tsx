@@ -37,29 +37,29 @@ export function TourGuidesTable({ guides, selectedId, onSelect }: Props) {
               <tr key={guide.id} onClick={() => onSelect(guide.id)} className={cn('cursor-pointer transition-colors hover:bg-surface-container-low/70', selected && 'bg-surface-container-low/40')}>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <GuideAvatar name={guide.name} src={guide.avatarUrl} className={cn('size-10 rounded-full text-xs', guide.status === 'suspended' && 'opacity-70 grayscale', selected && 'ring-2 ring-primary-container/30')} />
+                    <GuideAvatar name={guide.name} src={guide.avatarUrl ?? null} className={cn('size-10 rounded-full text-xs', guide.status === 'suspended' && 'opacity-70 grayscale', selected && 'ring-2 ring-primary-container/30')} />
                     <div className="min-w-0">
                       <button type="button" aria-pressed={selected} onClick={() => onSelect(guide.id)} className="block max-w-full truncate text-start font-semibold hover:text-primary">{guide.name}</button>
-                      <span className="text-code-sm text-on-surface-variant">#{guide.licenseNo}</span>
+                      {guide.licenseNo && <span className="text-code-sm text-on-surface-variant">#{guide.licenseNo}</span>}
                     </div>
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="block font-medium">{cityName(t, guide.city)}</span>
-                  <span className="text-label-sm text-on-surface-variant">{guide.area}</span>
+                  <span className="block font-medium">{guide.city ? cityName(t, guide.city) : '—'}</span>
+                  {guide.area && <span className="text-label-sm text-on-surface-variant">{guide.area}</span>}
                 </td>
                 <td className="px-4 py-3">
                   <ul className="flex max-w-[170px] flex-wrap gap-1">
-                    {guide.languages.map((language) => <li key={language.code} className="rounded bg-surface-container-high px-2 py-0.5 text-label-sm">{language.code.toUpperCase()}</li>)}
+                    {(guide.languages ?? []).map((language) => <li key={language.code} className="rounded bg-surface-container-high px-2 py-0.5 text-label-sm">{language.code.toUpperCase()}</li>)}
                   </ul>
                 </td>
-                <td className="px-4 py-3"><span className="line-clamp-1">{guide.title}</span></td>
+                <td className="px-4 py-3"><span className="line-clamp-1">{guide.title || '—'}</span></td>
                 <td className="px-4 py-3">
-                  {guide.reviewCount > 0 ? (
+                  {guide.reviewCount && guide.reviewCount > 0 && guide.rating !== undefined ? (
                     <span className="flex items-center gap-1.5">
                       <span className="font-bold">{guide.rating.toFixed(2)}</span>
                       <Icon name="star" className="text-[16px]! text-tertiary [font-variation-settings:'FILL'_1]" />
-                      <span className="text-label-sm text-on-surface-variant">· {t('tourGuides.table.years', { count: guide.yearsExperience })}</span>
+                      {guide.yearsExperience !== undefined && <span className="text-label-sm text-on-surface-variant">· {t('tourGuides.table.years', { count: guide.yearsExperience })}</span>}
                     </span>
                   ) : <span className="text-on-surface-variant">—</span>}
                 </td>

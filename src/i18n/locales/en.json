@@ -176,6 +176,7 @@
     "status": {
       "pending": "Pending Verification",
       "approved": "Approved & Listed",
+      "rejected": "Rejected",
       "revision": "Needs Revision"
     }
   },

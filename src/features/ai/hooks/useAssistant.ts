@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { generateJourney, sendAssistantMessage } from '../api/assistant'
 import type { Blueprint, ChatMessage, Step } from '../assistantTypes'
 import { emptyBlueprint, isStepReady, toggleChip, type ChipGroupId } from '../flow'
@@ -11,7 +11,8 @@ export function useAssistantChat() {
   const [blueprint, setBlueprint] = useState<Blueprint>(emptyBlueprint)
   const [step, setStep] = useState<Step>('destination')
   const [messages, setMessages] = useState<ChatMessage[]>([welcome])
-  const chat = useMutation({ mutationFn: sendAssistantMessage })
+  const conversationId = useRef<string | undefined>(undefined)
+  const chat = useMutation({ mutationFn: (request: Parameters<typeof sendAssistantMessage>[0]) => sendAssistantMessage(request, conversationId.current) })
 
   const send = (text: string) => {
     const value = text.trim()
@@ -21,6 +22,7 @@ export function useAssistantChat() {
       { step, blueprint, text: value },
       {
         onSuccess: (reply) => {
+          conversationId.current = reply.conversationId ?? conversationId.current
           setBlueprint(reply.blueprint)
           setStep(reply.step)
           setMessages((list) => [...list, { id: crypto.randomUUID(), role: 'assistant', ...reply.message, step: reply.step }])

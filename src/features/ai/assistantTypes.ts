@@ -1,4 +1,3 @@
-// TODO: match with the backend (Swagger)
 export type Step = 'destination' | 'days' | 'interests' | 'style' | 'budget' | 'done'
 export type Pace = 'relaxed' | 'fast'
 export type Budget = 'budget' | 'moderate' | 'premium'
@@ -40,4 +39,8 @@ export interface AssistantReply {
 
 export interface GeneratedJourney {
   journeyId: string
+}
+
+export interface AssistantReplyWithConversation extends AssistantReply {
+  conversationId?: string
 }

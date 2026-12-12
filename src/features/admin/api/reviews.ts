@@ -3,7 +3,7 @@ import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
 export type ReviewStatus = 'pending' | 'approved' | 'rejected' | 'reported' | 'hidden'
-export type ReviewAction = 'approve' | 'reject' | 'hide' | 'restore'
+export type ReviewAction = 'approve' | 'reject'
 
 export interface AdminReview {
   id: string
@@ -11,11 +11,11 @@ export interface AdminReview {
   snippet: string
   body: string
   authorName: string
-  authorHandle: string
+  authorHandle?: string
   authorId: string
   destination: string
   region: string
-  createdAt: string
+  createdAt: string | null
   status: ReviewStatus
   flags?: string
 }
@@ -30,14 +30,15 @@ export interface ReviewFilters {
 
 export type ReviewCounts = Record<ReviewStatus, number>
 
-/** Assumed backend contract: adjust the URLs/shapes here once the .NET endpoints are final. */
 const real = {
-  list: (f: ReviewFilters) => api.get<PagedResult<AdminReview>>('/admin/reviews', { params: f }).then((r) => r.data),
+  list: async (f: ReviewFilters) => {
+    const { data } = await api.get<{ items: AdminReview[]; page: number; pageSize: number; totalCount: number }>('/admin/reviews', { params: { status: f.status, search: f.search, rating: f.rating || undefined, page: f.page, pageSize: f.pageSize } })
+    return { items: data.items, pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount } satisfies PagedResult<AdminReview>
+  },
   counts: () => api.get<ReviewCounts>('/admin/reviews/counts').then((r) => r.data),
-  decide: (id: string, action: ReviewAction, note: string) => api.post(`/admin/reviews/${id}/decision`, { action, note }).then(() => undefined),
-  approveMany: (ids: string[]) => api.post('/admin/reviews/approve-batch', { ids }).then(() => undefined),
-  remove: (id: string) => api.delete(`/admin/reviews/${id}`).then(() => undefined),
-  autoClassify: () => api.post<{ processed: number }>('/admin/reviews/auto-classify').then((r) => r.data),
+  decide: (id: string, action: ReviewAction, note: string) => action === 'approve'
+    ? api.post(`/admin/reviews/${id}/approve`).then(() => undefined)
+    : api.post(`/admin/reviews/${id}/reject`, { reason: note }).then(() => undefined),
 }
 
 const seed: AdminReview[] = [
@@ -75,7 +76,7 @@ const mock = {
     const q = f.search.trim().toLowerCase()
     const min = Number(f.rating) || 0
     const rows = mockReviews.filter(
-      (r) => r.status === f.status && r.rating >= min && (!q || [r.body, r.authorName, r.authorHandle, r.authorId, r.destination].some((v) => v.toLowerCase().includes(q))),
+      (r) => r.status === f.status && r.rating >= min && (!q || [r.body, r.authorName, r.authorHandle ?? '', r.authorId, r.destination].some((v) => v.toLowerCase().includes(q))),
     )
     return delay(paginate(rows, f.page, f.pageSize))
   },
@@ -85,19 +86,10 @@ const mock = {
     return delay(counts)
   },
   decide: (id: string, action: ReviewAction) => {
-    const next: Record<ReviewAction, ReviewStatus> = { approve: 'approved', reject: 'rejected', hide: 'hidden', restore: 'pending' }
-    mockReviews = mockReviews.map((r) => (r.id === id ? { ...r, status: action === 'restore' && r.status === 'hidden' ? 'approved' : next[action] } : r))
+    const next: Record<ReviewAction, ReviewStatus> = { approve: 'approved', reject: 'rejected' }
+    mockReviews = mockReviews.map((r) => (r.id === id ? { ...r, status: next[action] } : r))
     return delay(undefined)
   },
-  approveMany: (ids: string[]) => {
-    mockReviews = mockReviews.map((r) => (ids.includes(r.id) ? { ...r, status: 'approved' } : r))
-    return delay(undefined)
-  },
-  remove: (id: string) => {
-    mockReviews = mockReviews.filter((r) => r.id !== id)
-    return delay(undefined)
-  },
-  autoClassify: () => delay({ processed: mockReviews.filter((r) => r.status === 'pending').length }, 600),
 }
 
 export const reviewsApi = USE_MOCKS ? mock : real

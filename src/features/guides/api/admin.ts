@@ -1,8 +1,26 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore } from '../data/sample'
 import type { AdminGuide, AdminGuideFilters, AdminGuideListResult, UpdateGuideStatus } from '../types'
-import { GUIDES_PAGE_SIZE, toParams } from './params'
+import { GUIDES_PAGE_SIZE } from './params'
+
+interface GuideApplicationDto {
+  id: string
+  userId: string
+  fullName: string
+  cityId: string
+  status: number | string
+  submittedAt: string | null
+}
+
+const GUIDE_STATUSES: readonly AdminGuide['status'][] = ['pending', 'approved', 'rejected', 'suspended']
+
+const guideStatus = (value: number | string): AdminGuide['status'] => {
+  const status = mapEnumValue(value, GUIDE_STATUSES)
+  if (!status) throw new Error(`Unsupported guide status: ${String(value)}`)
+  return status
+}
 
 export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminGuideListResult> {
   if (USE_MOCKS) {
@@ -10,8 +28,8 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
     const matches = guideStore
       .filter((guide) => filters.status === 'all' || guide.status === filters.status)
       .filter((guide) => filters.city === 'all' || guide.city === filters.city)
-      .filter((guide) => filters.language === 'all' || guide.languages.some((language) => language.code === filters.language))
-      .filter((guide) => !query || [guide.name, guide.licenseNo, guide.area].some((value) => value.toLowerCase().includes(query)))
+      .filter((guide) => filters.language === 'all' || (guide.languages ?? []).some((language) => language.code === filters.language))
+      .filter((guide) => !query || [guide.name, guide.licenseNo, guide.area].some((value) => value?.toLowerCase().includes(query)))
     const start = (filters.page - 1) * GUIDES_PAGE_SIZE
     const count = (status: AdminGuide['status']) => guideStore.filter((guide) => guide.status === status).length
     return mockResponse({
@@ -22,7 +40,17 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
       stats: { total: guideStore.length, approved: count('approved'), pending: count('pending'), suspended: count('suspended') },
     })
   }
-  return (await api.get<AdminGuideListResult>('/admin/tour-guides', { params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE } })).data
+  const { data } = await api.get<BackendPagedResult<GuideApplicationDto>>('/admin/guides', {
+    params: { status: filters.status === 'all' ? undefined : filters.status, search: filters.q || undefined, page: filters.page, pageSize: GUIDES_PAGE_SIZE },
+  })
+  return normalizePagedResult<GuideApplicationDto, AdminGuide>(data, '/admin/guides', (item) => ({
+    id: item.id,
+    userId: item.userId,
+    name: item.fullName,
+    cityId: item.cityId,
+    status: guideStatus(item.status),
+    submittedAt: item.submittedAt,
+  }))
 }
 
 /** Approve, reject, suspend or reinstate a guide */
@@ -35,5 +63,8 @@ export async function updateGuideStatus({ id, status, reason }: UpdateGuideStatu
     }
     return mockResponse(undefined, 500)
   }
-  await api.patch(`/admin/tour-guides/${id}/status`, { status, reason })
+  if (status === 'approved') await api.post(`/admin/guides/${id}/approve`)
+  else if (status === 'rejected') await api.post(`/admin/guides/${id}/reject`, { reason: reason ?? '' })
+  else if (status === 'suspended') await api.post(`/admin/guides/${id}/suspend`)
+  else throw new Error(`Unsupported guide status transition: ${status}`)
 }

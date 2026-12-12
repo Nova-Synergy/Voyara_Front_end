@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  Badge, Button, ConfirmDialog, Dialog, FilterBar, Icon, IconButton, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StarRating, TableCard, Tabs, TextareaField, tdClass, thClass,
+  Badge, Button, Dialog, FilterBar, Icon, IconButton, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StarRating, TableCard, Tabs, TextareaField, tdClass, thClass,
 } from '@/components/admin/AdminUi'
 import { downloadCsv } from '@/lib/download'
 import { formatDate } from '@/lib/format'
 import { getErrorMessage } from '@/api/errors'
 import type { AdminReview, ReviewAction, ReviewStatus } from '../api/reviews'
-import { useApproveReviews, useAutoClassify, useDeleteReview, useReviewCounts, useReviewDecision, useReviews } from '../hooks/useReviews'
+import { useReviewCounts, useReviewDecision, useReviews } from '../hooks/useReviews'
 
 const STATUSES: ReviewStatus[] = ['pending', 'approved', 'rejected', 'reported', 'hidden']
 const tones = { pending: 'gold', approved: 'success', rejected: 'danger', reported: 'danger', hidden: 'neutral' } as const
 const PAGE_SIZE = 10
 
 /** Row actions available for each status. */
-const rowActions: Record<ReviewStatus, Array<{ action: ReviewAction; icon: string; tone?: 'danger' | 'success' }>> = {
-  pending: [{ action: 'approve', icon: 'check_circle', tone: 'success' }, { action: 'reject', icon: 'cancel', tone: 'danger' }, { action: 'hide', icon: 'visibility_off' }],
-  reported: [{ action: 'approve', icon: 'check_circle', tone: 'success' }, { action: 'reject', icon: 'cancel', tone: 'danger' }, { action: 'hide', icon: 'visibility_off' }],
-  approved: [{ action: 'restore', icon: 'undo' }, { action: 'hide', icon: 'visibility_off' }],
-  rejected: [{ action: 'restore', icon: 'undo' }],
-  hidden: [{ action: 'restore', icon: 'visibility' }],
+const rowActions: Partial<Record<ReviewStatus, Array<{ action: ReviewAction; icon: string; tone?: 'danger' | 'success' }>>> = {
+  pending: [{ action: 'approve', icon: 'check_circle', tone: 'success' }, { action: 'reject', icon: 'cancel', tone: 'danger' }],
+  reported: [{ action: 'approve', icon: 'check_circle', tone: 'success' }, { action: 'reject', icon: 'cancel', tone: 'danger' }],
 }
 
 export function ReviewModerationPage() {
@@ -29,10 +26,8 @@ export function ReviewModerationPage() {
   const [debounced, setDebounced] = useState('')
   const [rating, setRating] = useState('')
   const [page, setPage] = useState(1)
-  const [selected, setSelected] = useState<string[]>([])
   const [active, setActive] = useState<AdminReview | null>(null)
   const [note, setNote] = useState('')
-  const [toDelete, setToDelete] = useState<AdminReview | null>(null)
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
 
   useEffect(() => {
@@ -43,24 +38,18 @@ export function ReviewModerationPage() {
   const reviews = useReviews({ status, search: debounced, rating, page, pageSize: PAGE_SIZE })
   const counts = useReviewCounts()
   const decision = useReviewDecision()
-  const approveMany = useApproveReviews()
-  const remove = useDeleteReview()
-  const classify = useAutoClassify()
 
   const fail = (error: unknown) => setMessage({ tone: 'error', text: getErrorMessage(error, t('common.error')) })
   const decide = (review: AdminReview, action: ReviewAction, reviewNote = '') =>
     decision.mutate({ id: review.id, action, note: reviewNote }, {
-      onSuccess: () => { setActive(null); setNote(''); setSelected((s) => s.filter((id) => id !== review.id)); setMessage({ tone: 'ok', text: t(`adminReviews.done.${action}`) }) },
+      onSuccess: () => { setActive(null); setNote(''); setMessage({ tone: 'ok', text: t(`adminReviews.done.${action}`) }) },
       onError: fail,
     })
 
   const rows = reviews.data?.items ?? []
-  const allSelected = rows.length > 0 && rows.every((r) => selected.includes(r.id))
-  const canApproveSelected = status === 'pending' || status === 'reported'
-
-  const changeStatus = (next: ReviewStatus) => { setStatus(next); setPage(1); setSelected([]) }
+  const changeStatus = (next: ReviewStatus) => { setStatus(next); setPage(1) }
   const exportCsv = () =>
-    downloadCsv(`reviews-${status}.csv`, rows.map((r) => ({ id: r.id, rating: r.rating, author: r.authorHandle, destination: r.destination, date: r.createdAt, status: r.status, review: r.body })))
+    downloadCsv(`reviews-${status}.csv`, rows.map((r) => ({ id: r.id, rating: r.rating, author: r.authorName, destination: r.destination, date: r.createdAt, status: r.status, review: r.body })))
 
   return (
     <div className="admin-page">
@@ -70,19 +59,6 @@ export function ReviewModerationPage() {
         subtitle={t('adminReviews.subtitle')}
         actions={
           <>
-            <Button
-              variant="secondary"
-              disabled={!canApproveSelected || selected.length === 0}
-              isLoading={approveMany.isPending}
-              onClick={() => approveMany.mutate(selected, { onSuccess: () => { setSelected([]); setMessage({ tone: 'ok', text: t('adminReviews.done.approve') }) }, onError: fail })}
-            >
-              <Icon name="verified" className="me-1 align-middle text-[18px]!" />
-              {t('adminReviews.approveSelected', { count: selected.length })}
-            </Button>
-            <Button variant="outline" isLoading={classify.isPending} onClick={() => classify.mutate(undefined, { onSuccess: (r) => setMessage({ tone: 'ok', text: t('adminReviews.classified', { count: (r as { processed: number }).processed }) }), onError: fail })}>
-              <Icon name="auto_fix_high" className="me-1 align-middle text-[18px]!" />
-              {t('adminReviews.autoClassify')}
-            </Button>
             <IconButton icon="download" label={t('adminUi.exportCsv')} onClick={exportCsv} />
           </>
         }
@@ -114,9 +90,6 @@ export function ReviewModerationPage() {
               <table className="w-full min-w-[56rem]">
                 <thead className="border-b border-border bg-sand">
                   <tr>
-                    <th className={thClass}>
-                      <input type="checkbox" aria-label={t('adminUi.selectAll')} checked={allSelected} onChange={(e) => setSelected(e.target.checked ? data.items.map((r) => r.id) : [])} />
-                    </th>
                     <th className={thClass}>{t('adminReviews.col.rating')}</th>
                     <th className={thClass}>{t('adminReviews.col.review')}</th>
                     <th className={thClass}>{t('adminReviews.col.author')}</th>
@@ -129,9 +102,6 @@ export function ReviewModerationPage() {
                 <tbody className="divide-y divide-border">
                   {data.items.map((review) => (
                     <tr key={review.id} className="hover:bg-sand/60">
-                      <td className={tdClass}>
-                        <input type="checkbox" aria-label={review.id} checked={selected.includes(review.id)} onChange={(e) => setSelected((s) => (e.target.checked ? [...s, review.id] : s.filter((id) => id !== review.id)))} />
-                      </td>
                       <td className={tdClass}><StarRating value={review.rating} /></td>
                       <td className={`${tdClass} max-w-sm`}>
                         <p className="line-clamp-2">{review.snippet}</p>
@@ -139,20 +109,18 @@ export function ReviewModerationPage() {
                       </td>
                       <td className={tdClass}>
                         <p className="font-medium">{review.authorName}</p>
-                        <p className="text-xs text-muted">@{review.authorHandle}</p>
                       </td>
                       <td className={tdClass}>
                         <p className="font-medium">{review.destination}</p>
                         <p className="text-xs text-muted">{review.region}</p>
                       </td>
-                      <td className={`${tdClass} whitespace-nowrap`}>{formatDate(review.createdAt)}</td>
+                      <td className={`${tdClass} whitespace-nowrap`}>{review.createdAt ? formatDate(review.createdAt) : '—'}</td>
                       <td className={tdClass}><Badge tone={tones[review.status]}>{t(`adminReviews.status.${review.status}`)}</Badge></td>
                       <td className={tdClass}>
                         <div className="flex gap-1">
-                          {rowActions[review.status].map((a) => (
-                            <IconButton key={a.action} icon={a.icon} tone={a.tone} label={t(`adminReviews.action.${a.action}`)} disabled={decision.isPending} onClick={() => decide(review, a.action)} />
+                          {(rowActions[review.status] ?? []).map((a) => (
+                            <IconButton key={a.action} icon={a.icon} tone={a.tone} label={t(`adminReviews.action.${a.action}`)} disabled={decision.isPending} onClick={() => a.action === 'reject' ? (setActive(review), setNote('')) : decide(review, a.action)} />
                           ))}
-                          <IconButton icon="delete" tone="danger" label={t('adminUi.delete')} onClick={() => setToDelete(review)} />
                         </div>
                       </td>
                     </tr>
@@ -172,8 +140,10 @@ export function ReviewModerationPage() {
         footer={active && (
           <>
             <Button variant="outline" onClick={() => setActive(null)}>{t('adminUi.cancel')}</Button>
-            <Button variant="danger" isLoading={decision.isPending} onClick={() => decide(active, 'reject', note)}>{t('adminReviews.reject')}</Button>
-            <Button variant="secondary" isLoading={decision.isPending} onClick={() => decide(active, 'approve', note)}>{t('adminReviews.approvePublish')}</Button>
+            {(active.status === 'pending' || active.status === 'reported') && <>
+              <Button variant="danger" disabled={!note.trim()} isLoading={decision.isPending} onClick={() => decide(active, 'reject', note)}>{t('adminReviews.reject')}</Button>
+              <Button variant="secondary" isLoading={decision.isPending} onClick={() => decide(active, 'approve', note)}>{t('adminReviews.approvePublish')}</Button>
+            </>}
           </>
         )}
       >
@@ -188,8 +158,8 @@ export function ReviewModerationPage() {
             </div>
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-xs text-muted">{t('adminReviews.col.rating')}</dt><dd><StarRating value={active.rating} /></dd></div>
-              <div><dt className="text-xs text-muted">{t('adminReviews.col.date')}</dt><dd>{formatDate(active.createdAt, true)}</dd></div>
-              <div><dt className="text-xs text-muted">{t('adminReviews.col.author')}</dt><dd>@{active.authorHandle}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminReviews.col.date')}</dt><dd>{active.createdAt ? formatDate(active.createdAt, true) : '—'}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminReviews.col.author')}</dt><dd>{active.authorName}</dd></div>
               <div><dt className="text-xs text-muted">{t('adminReviews.userId')}</dt><dd>{active.authorId}</dd></div>
             </dl>
             {active.flags && (
@@ -204,15 +174,6 @@ export function ReviewModerationPage() {
         )}
       </Dialog>
 
-      <ConfirmDialog
-        open={toDelete !== null}
-        title={t('adminReviews.deleteTitle')}
-        message={t('adminReviews.deleteMessage')}
-        confirmLabel={t('adminUi.delete')}
-        isLoading={remove.isPending}
-        onClose={() => setToDelete(null)}
-        onConfirm={() => toDelete && remove.mutate(toDelete.id, { onSuccess: () => { setToDelete(null); setMessage({ tone: 'ok', text: t('adminReviews.done.delete') }) }, onError: fail })}
-      />
     </div>
   )
 }

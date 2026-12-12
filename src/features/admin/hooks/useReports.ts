@@ -6,12 +6,10 @@ const KEY = ['admin', 'reports'] as const
 export const useReports = (filters: ReportFilters) =>
   useQuery({ queryKey: [...KEY, 'list', filters], queryFn: () => reportsApi.list(filters), placeholderData: keepPreviousData })
 
-export const useReportSummary = () => useQuery({ queryKey: [...KEY, 'summary'], queryFn: reportsApi.summary })
-
 export function useReportAction() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (v: { ids: string[]; action: ReportAction }) => reportsApi.act(v.ids, v.action),
+    mutationFn: (v: { id: string; action: ReportAction }) => reportsApi.act(v.id, v.action),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }),
   })
 }

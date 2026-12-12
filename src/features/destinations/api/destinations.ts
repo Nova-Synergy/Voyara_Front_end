@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, normalizePagedResult } from '@/api/responses'
 import type { PagedResult } from '@/types/common'
 
 export interface DestinationFilters {
@@ -32,8 +33,8 @@ export interface BackendDestination {
 }
 
 export async function getDestinations(filters: DestinationFilters = {}): Promise<PagedResult<BackendDestination>> {
-  const { data } = await api.get<PagedResult<BackendDestination>>('/Destinations', { params: filters })
-  return data
+  const { data } = await api.get<BackendPagedResult<BackendDestination>>('/Destinations', { params: filters })
+  return normalizePagedResult<BackendDestination>(data, '/Destinations')
 }
 
 export async function getDestination(id: string, lang?: string): Promise<BackendDestination> {

@@ -1,7 +1,8 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, extractCollection, isRecord, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore, requestStore, sampleAvailability, sampleReviews } from '../data/sample'
-import type { CreateGuideRequest, Guide, GuideDetails, GuideFilters, GuideListResult, GuideRequest, TimeSlot } from '../types'
+import type { AvailabilityDay, CreateGuideRequest, Guide, GuideDetails, GuideFilters, GuideLanguage, GuideListResult, GuideRequest, GuideReview, LanguageLevel, TimeSlot } from '../types'
 import { GUIDES_PAGE_SIZE, toParams } from './params'
 
 const priceMatches = (rate: number, price: GuideFilters['price']) =>
@@ -10,25 +11,25 @@ const priceMatches = (rate: number, price: GuideFilters['price']) =>
 const ratingMatches = (guide: Guide, rating: GuideFilters['rating']) =>
   rating === 'all' || (rating === 'top' ? guide.reviewCount >= 50 : guide.rating >= Number(rating))
 
-const toPublicGuide = ({ documents: _documents, incidentNote: _incidentNote, statusReason: _statusReason, ...guide }: (typeof guideStore)[number]): Guide => guide
+const toPublicGuide = (guide: (typeof guideStore)[number]): Guide => guide as Guide
 
 function filterSample(filters: GuideFilters): GuideListResult {
   const approved = guideStore.filter((guide) => guide.status === 'approved')
   const matches = approved
     .filter((guide) => filters.category === 'all' || guide.category === filters.category)
     .filter((guide) => filters.city === 'all' || guide.city === filters.city)
-    .filter((guide) => filters.language === 'any' || guide.languages.some((language) => language.code === filters.language))
-    .filter((guide) => priceMatches(guide.rate, filters.price) && ratingMatches(guide, filters.rating))
+    .filter((guide) => filters.language === 'any' || (guide.languages ?? []).some((language) => language.code === filters.language))
+    .filter((guide) => guide.rate !== undefined && guide.rating !== undefined && guide.reviewCount !== undefined && priceMatches(guide.rate, filters.price) && ratingMatches(toPublicGuide(guide), filters.rating))
   const sorters: Record<GuideFilters['sort'], (a: Guide, b: Guide) => number> = {
     recommended: (a, b) => b.reviewCount * b.rating - a.reviewCount * a.rating,
     rating: (a, b) => b.rating - a.rating,
     priceLow: (a, b) => a.rate - b.rate,
     priceHigh: (a, b) => b.rate - a.rate,
   }
-  const sorted = [...matches].sort(sorters[filters.sort])
+  const sorted = matches.map(toPublicGuide).sort(sorters[filters.sort])
   const start = (filters.page - 1) * GUIDES_PAGE_SIZE
   return {
-    items: sorted.slice(start, start + GUIDES_PAGE_SIZE).map(toPublicGuide),
+    items: sorted.slice(start, start + GUIDES_PAGE_SIZE),
     pageNumber: filters.page,
     pageSize: GUIDES_PAGE_SIZE,
     totalCount: sorted.length,
@@ -36,9 +37,126 @@ function filterSample(filters: GuideFilters): GuideListResult {
   }
 }
 
+interface BackendGuidePricingDto {
+  unit: number | string
+  amount: number
+  currency: string
+}
+
+interface BackendGuideListItemDto {
+  id: string
+  fullName?: string
+  name?: string
+  photoUrl?: string | null
+  avatarUrl?: string | null
+  yearsOfExperience?: number
+  yearsExperience?: number
+  averageRating?: number
+  rating?: number
+  reviewCount?: number
+  cityId?: string
+  city?: string
+  languages?: Array<string | { languageCode?: string; proficiency?: string; code?: string; level?: LanguageLevel }>
+  pricing?: BackendGuidePricingDto[]
+  rate?: number
+  rateHours?: number
+  bio?: string
+  title?: string
+  licenseNo?: string
+  area?: string
+  specialties?: string[]
+  status?: number | string
+}
+
+interface BackendGuideDetailsDto extends BackendGuideListItemDto {
+  reviews?: GuideReview[]
+  availability?: unknown[]
+}
+
+const GUIDE_STATUSES = ['pending', 'approved', 'rejected', 'suspended'] as const
+const LANGUAGE_LEVELS: readonly LanguageLevel[] = ['native', 'fluent', 'conversational']
+
+function normalizeLanguageLevel(value: unknown): LanguageLevel {
+  return mapEnumValue(value, LANGUAGE_LEVELS) ?? 'fluent'
+}
+
+function normalizeGuideLanguages(languages: BackendGuideListItemDto['languages']): GuideLanguage[] {
+  if (!Array.isArray(languages)) return []
+  return languages
+    .map((entry): GuideLanguage | null => {
+      if (typeof entry === 'string') return { code: entry, level: 'fluent' }
+      if (isRecord(entry)) {
+        const code = typeof entry.code === 'string'
+          ? entry.code
+          : typeof entry.languageCode === 'string'
+            ? entry.languageCode
+            : ''
+        if (!code) return null
+        return { code, level: normalizeLanguageLevel(entry.level ?? entry.proficiency) }
+      }
+      return null
+    })
+    .filter((entry): entry is GuideLanguage => entry !== null)
+}
+
+function pricingUnitHours(unit: unknown): number {
+  const mapped = mapEnumValue(unit, ['perhour', 'halfday', 'fullday'] as const)
+  if (mapped === 'halfday') return 4
+  if (mapped === 'fullday') return 8
+  return 1
+}
+
+function toGuide(dto: BackendGuideListItemDto): Guide {
+  const primaryPricing = Array.isArray(dto.pricing) ? dto.pricing[0] : undefined
+  return {
+    id: dto.id,
+    name: dto.name ?? dto.fullName ?? '',
+    title: dto.title ?? '',
+    category: 'guide',
+    licenseNo: dto.licenseNo ?? '',
+    city: dto.city ?? dto.cityId ?? '',
+    area: dto.area ?? '',
+    bio: dto.bio ?? '',
+    specialties: Array.isArray(dto.specialties) ? dto.specialties : [],
+    languages: normalizeGuideLanguages(dto.languages),
+    rating: typeof dto.rating === 'number' ? dto.rating : (dto.averageRating ?? 0),
+    reviewCount: dto.reviewCount ?? 0,
+    yearsExperience: dto.yearsExperience ?? dto.yearsOfExperience ?? 0,
+    toursCount: 0,
+    responseRate: 100,
+    rate: typeof dto.rate === 'number' ? dto.rate : (primaryPricing?.amount ?? 0),
+    rateHours: typeof dto.rateHours === 'number' ? dto.rateHours : pricingUnitHours(primaryPricing?.unit),
+    availableToday: false,
+    avatarUrl: dto.avatarUrl !== undefined ? dto.avatarUrl : (dto.photoUrl ?? null),
+    status: mapEnumValue(dto.status, GUIDE_STATUSES) ?? 'approved',
+  }
+}
+
+function isFrontendAvailabilityDay(value: unknown): value is AvailabilityDay {
+  return isRecord(value)
+    && typeof value.date === 'string'
+    && (value.state === 'available' || value.state === 'partial' || value.state === 'booked')
+}
+
+function toGuideDetails(dto: BackendGuideDetailsDto): GuideDetails {
+  const base = toGuide(dto)
+  return {
+    ...base,
+    reviews: Array.isArray(dto.reviews) ? dto.reviews : [],
+    availability: Array.isArray(dto.availability) ? dto.availability.filter(isFrontendAvailabilityDay) : [],
+  }
+}
+
 export async function getGuides(filters: GuideFilters): Promise<GuideListResult> {
   if (USE_MOCKS) return mockResponse(filterSample(filters))
-  return (await api.get<GuideListResult>('/guides', { params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE } })).data
+  const { data } = await api.get<BackendPagedResult<BackendGuideListItemDto> & { availableCount?: number }>('/guides', {
+    params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE },
+  })
+  const page = normalizePagedResult<BackendGuideListItemDto, Guide>(data, '/guides', toGuide)
+  return {
+    ...page,
+    availableCount: typeof data?.availableCount === 'number' ? data.availableCount : page.totalCount,
+  }
 }
 
 export async function getGuide(id: string): Promise<GuideDetails> {
@@ -47,7 +165,11 @@ export async function getGuide(id: string): Promise<GuideDetails> {
     if (!guide) throw new Error('Guide not found')
     return mockResponse({ ...toPublicGuide(guide), reviews: sampleReviews(id), availability: sampleAvailability(id) })
   }
-  return (await api.get<GuideDetails>(`/guides/${id}`)).data
+  const { data } = await api.get<BackendGuideDetailsDto>(`/guides/${id}`)
+  if (!isRecord(data) || typeof data.id !== 'string') {
+    throw new Error(`Unexpected response structure from /guides/${id}`)
+  }
+  return toGuideDetails(data)
 }
 
 // ---- Requests -------------------------------------------------------------------------------
@@ -63,22 +185,66 @@ function settleSample(request: GuideRequest) {
 
 const slotHour: Record<TimeSlot, number> = { morning: 9, afternoon: 14, evening: 18 }
 
+interface GuideRequestSummaryDto {
+  id: string; guideProfileId: string; guideName: string; date: string; startTime: string
+  durationHours: number; partySize: number; preferredLanguage: string; status: number | string; createdAt: string | null
+}
+interface GuideRequestDetailsDto extends GuideRequestSummaryDto {
+  specialRequirements: string | null; chatThreadId: string | null
+  session: { meetingLocation: string } | null
+}
+
+const REQUEST_STATUSES = ['pending', 'accepted', 'declined', 'cancelled', 'expired', 'completed'] as const
+const REQUEST_STATUS_ALIASES: Record<string, GuideRequest['status']> = {
+  pending: 'pending',
+  accepted: 'accepted',
+  rejected: 'declined',
+  declined: 'declined',
+  cancelled: 'cancelled',
+}
+
+const requestStatus = (status: number | string): GuideRequest['status'] => {
+  const mapped = mapEnumValue(status, REQUEST_STATUSES, REQUEST_STATUS_ALIASES)
+  if (mapped === 'accepted' || mapped === 'declined' || mapped === 'cancelled' || mapped === 'pending') {
+    return mapped
+  }
+  return 'pending'
+}
+
+function toGuideRequest(dto: GuideRequestSummaryDto, details?: GuideRequestDetailsDto): GuideRequest {
+  return {
+    id: dto.id, guideId: dto.guideProfileId, guideName: dto.guideName, guideTitle: '', guideLicenseNo: '', guideAvatarUrl: null,
+    tripId: null, tourTitle: details?.specialRequirements ?? '',
+    startsAt: `${dto.date}T${dto.startTime}`, meetingPoint: details?.session?.meetingLocation ?? null,
+    groupSize: dto.partySize, note: details?.specialRequirements ?? '', status: requestStatus(dto.status),
+    createdAt: dto.createdAt ?? new Date(0).toISOString(), chatThreadId: details?.chatThreadId ?? null,
+  }
+}
+
+async function getRequestSummaries(): Promise<GuideRequestSummaryDto[]> {
+  const { data } = await api.get<BackendPagedResult<GuideRequestSummaryDto> | GuideRequestSummaryDto[]>(
+    '/guide-requests',
+    { params: { page: 1, pageSize: 100 } },
+  )
+  return extractCollection<GuideRequestSummaryDto>(data, '/guide-requests')
+}
+
 /** The latest request the signed-in user made to this guide, or null. */
 export async function getRequestForGuide(guideId: string): Promise<GuideRequest | null> {
   if (USE_MOCKS) {
     const latest = requestStore.filter((request) => request.guideId === guideId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
     return mockResponse(latest ? settleSample(latest) : null)
   }
-  // The backend answers 204 or an empty body when there is no request
-  const { data } = await api.get<GuideRequest[] | { items: GuideRequest[] }>('/guide-requests', { params: { page: 1, pageSize: 100 } })
-  const requests = Array.isArray(data) ? data : data.items
-  return requests.filter((request) => request.guideId === guideId).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null
+  const requests = await getRequestSummaries()
+  const latest = requests.filter((request) => request.guideProfileId === guideId).sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))[0]
+  if (!latest) return null
+  const detail = (await api.get<GuideRequestDetailsDto>(`/guide-requests/${latest.id}`)).data
+  return toGuideRequest(latest, detail)
 }
 
 export async function getMyRequests(): Promise<GuideRequest[]> {
   if (USE_MOCKS) return mockResponse([...requestStore].map(settleSample).sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
-  const { data } = await api.get<GuideRequest[] | { items: GuideRequest[] }>('/guide-requests', { params: { page: 1, pageSize: 100 } })
-  return Array.isArray(data) ? data : data.items
+  return (await getRequestSummaries()).map((request) => toGuideRequest(request))
 }
 
 export async function createRequest(payload: CreateGuideRequest): Promise<GuideRequest> {
@@ -91,9 +257,9 @@ export async function createRequest(payload: CreateGuideRequest): Promise<GuideR
       id: `request-${Date.now()}`,
       guideId: guide.id,
       guideName: guide.name,
-      guideTitle: guide.title,
-      guideLicenseNo: guide.licenseNo,
-      guideAvatarUrl: guide.avatarUrl,
+      guideTitle: guide.title ?? '',
+      guideLicenseNo: guide.licenseNo ?? '',
+      guideAvatarUrl: guide.avatarUrl ?? null,
       tripId: null,
       tourTitle: payload.tourTitle,
       startsAt: startsAt.toISOString(),
@@ -107,7 +273,7 @@ export async function createRequest(payload: CreateGuideRequest): Promise<GuideR
     return mockResponse(request)
   }
   const startHour = slotHour[payload.timeSlot]
-  return (await api.post<GuideRequest>('/guide-requests', {
+  const { data } = await api.post<GuideRequestDetailsDto>('/guide-requests', {
     guideProfileId: payload.guideId,
     date: payload.date,
     startTime: `${String(startHour).padStart(2, '0')}:00:00`,
@@ -115,7 +281,8 @@ export async function createRequest(payload: CreateGuideRequest): Promise<GuideR
     partySize: payload.groupSize,
     preferredLanguage: null,
     specialRequirements: [payload.tourTitle, payload.note].filter(Boolean).join('\n'),
-  })).data
+  })
+  return toGuideRequest(data, data)
 }
 
 export async function cancelRequest(id: string): Promise<void> {

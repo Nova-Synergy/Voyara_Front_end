@@ -150,7 +150,8 @@ function DestinationDetails({ destination }: { destination: Destination }) {
     }
     addStop.mutate({
       dayId: firstDay.id,
-      input: { name: destination.name, startTime: '09:00', endTime: '11:00' },
+      dayNumber: 1,
+      input: { destinationId: destination.id, name: destination.name, startTime: '09:00', endTime: '11:00' },
     })
   }
 
