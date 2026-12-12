@@ -1,12 +1,12 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { cityNameOf, citySlugOf, loadCities, type AdminCity } from '@/features/admin/api/geo'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore } from '../data/sample'
 import type { AdminGuide, AdminGuideFilters, AdminGuideListResult, GuideStatus, LanguageLevel, UpdateGuideStatus } from '../types'
 import { GUIDES_PAGE_SIZE } from './params'
 
-/** GuideApplicationListItemDto from GET /admin/guides. `status` is the GuideStatus enum (number unless the server sends names). */
-interface GuideApplicationItem {
+interface GuideApplicationDto {
   id: string
   userId: string
   fullName: string
@@ -31,19 +31,13 @@ interface GuideProfileDetails {
   management?: { rejectionReason: string | null } | null
 }
 
-interface BackendPage<T> {
-  items: T[]
-  totalCount: number
-  page: number
-  pageSize: number
-}
-
-const GUIDE_STATUS_NAMES: GuideStatus[] = ['pending', 'approved', 'rejected', 'suspended']
+const GUIDE_STATUS_NAMES: readonly GuideStatus[] = ['pending', 'approved', 'rejected', 'suspended']
 const STATUS_QUERY: Record<GuideStatus, string> = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', suspended: 'Suspended' }
 
 const toGuideStatus = (value: number | string): GuideStatus => {
-  const name = typeof value === 'number' ? GUIDE_STATUS_NAMES[value] : String(value).toLowerCase()
-  return GUIDE_STATUS_NAMES.includes(name as GuideStatus) ? (name as GuideStatus) : 'pending'
+  const status = mapEnumValue(value, GUIDE_STATUS_NAMES)
+  if (!status) throw new Error(`Unsupported guide status: ${String(value)}`)
+  return status
 }
 
 const toLevel = (proficiency: string): LanguageLevel => {
@@ -58,7 +52,7 @@ function guideCity(cityId: string, cities: AdminCity[]): string {
   return slug ? cityNameOf(slug) : '—'
 }
 
-function toAdminGuide(item: GuideApplicationItem, cities: AdminCity[], details?: GuideProfileDetails): AdminGuide {
+function toAdminGuide(item: GuideApplicationDto, cities: AdminCity[], details?: GuideProfileDetails): AdminGuide {
   const price = details?.pricing[0]
   return {
     id: item.id,
@@ -87,8 +81,8 @@ function toAdminGuide(item: GuideApplicationItem, cities: AdminCity[], details?:
   }
 }
 
-async function fetchGuidePage(params: Record<string, string | number | undefined>) {
-  const { data } = await api.get<BackendPage<GuideApplicationItem>>('/admin/guides', { params })
+async function fetchGuidePage(params: Record<string, string | number | undefined>): Promise<BackendPagedResult<GuideApplicationDto>> {
+  const { data } = await api.get<BackendPagedResult<GuideApplicationDto>>('/admin/guides', { params })
   return data
 }
 
@@ -98,8 +92,8 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
     const matches = guideStore
       .filter((guide) => filters.status === 'all' || guide.status === filters.status)
       .filter((guide) => filters.city === 'all' || guide.city === filters.city)
-      .filter((guide) => filters.language === 'all' || guide.languages.some((language) => language.code === filters.language))
-      .filter((guide) => !query || [guide.name, guide.licenseNo, guide.area].some((value) => value.toLowerCase().includes(query)))
+      .filter((guide) => filters.language === 'all' || (guide.languages ?? []).some((language) => language.code === filters.language))
+      .filter((guide) => !query || [guide.name, guide.licenseNo, guide.area].some((value) => value?.toLowerCase().includes(query)))
     const start = (filters.page - 1) * GUIDES_PAGE_SIZE
     const count = (status: AdminGuide['status']) => guideStore.filter((guide) => guide.status === status).length
     return mockResponse({
@@ -111,16 +105,16 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
     })
   }
   // AdminGuidesController filters by status and name only; the city and language filters are not available on the server
-  const page = await fetchGuidePage({
+  const pageResponse = await fetchGuidePage({
     status: filters.status === 'all' ? undefined : STATUS_QUERY[filters.status],
     search: filters.q.trim() || undefined,
     page: filters.page,
     pageSize: GUIDES_PAGE_SIZE,
   })
+  const page = normalizePagedResult<GuideApplicationDto>(pageResponse, '/admin/guides')
   const countOf = async (status?: GuideStatus) => (await fetchGuidePage({ status: status && STATUS_QUERY[status], page: 1, pageSize: 1 })).totalCount
   const [cities, details, total, approved, pending, suspended] = await Promise.all([
-    // Only used for the city column, so a failure must not take the whole list down
-    loadCities().catch((): AdminCity[] => []),
+    loadCities(),
     // The list rows are thin, so load each profile for its bio, languages, price and rejection reason
     Promise.allSettled(page.items.map((item) => api.get<GuideProfileDetails>(`/admin/guides/${item.id}`).then((r) => r.data))),
     countOf(),
@@ -133,7 +127,7 @@ export async function getAdminGuides(filters: AdminGuideFilters): Promise<AdminG
       const result = details[index]
       return toAdminGuide(item, cities, result.status === 'fulfilled' ? result.value : undefined)
     }),
-    pageNumber: page.page,
+    pageNumber: page.pageNumber,
     pageSize: page.pageSize,
     totalCount: page.totalCount,
     stats: { total, approved, pending, suspended },
@@ -150,8 +144,8 @@ export async function updateGuideStatus({ id, status, reason }: UpdateGuideStatu
     }
     return mockResponse(undefined, 500)
   }
-  // AdminGuidesController has one endpoint per transition instead of a status patch
   if (status === 'approved') await api.post(`/admin/guides/${id}/approve`)
   else if (status === 'rejected') await api.post(`/admin/guides/${id}/reject`, { reason: reason?.trim() || 'Rejected by an administrator' })
-  else await api.post(`/admin/guides/${id}/suspend`)
+  else if (status === 'suspended') await api.post(`/admin/guides/${id}/suspend`)
+  else throw new Error(`Unsupported guide status transition: ${status}`)
 }

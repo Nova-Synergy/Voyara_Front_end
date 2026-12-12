@@ -149,7 +149,7 @@ function TripHub({ journey }: { journey: Journey }) {
             )}
 
             {isAdding ? (
-              <AddStopForm journeyId={journey.id} dayId={day.id} onClose={() => setAdding(false)} />
+              <AddStopForm journeyId={journey.id} dayId={day.id} dayNumber={dayIndex + 1} onClose={() => setAdding(false)} />
             ) : (
               day.stops.length > 0 && (
                 <button type="button" onClick={() => setAdding(true)} className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-surface-container-low/60 py-4 text-[15px] font-bold text-primary transition-all hover:bg-surface-container-low">

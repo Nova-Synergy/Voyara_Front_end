@@ -58,10 +58,9 @@ export function ReviewModerationPage() {
   const rows = reviews.data?.items ?? []
   const allSelected = rows.length > 0 && rows.every((r) => selected.includes(r.id))
   const canApproveSelected = status === 'pending' || status === 'reported'
-
   const changeStatus = (next: ReviewStatus) => { setStatus(next); setPage(1); setSelected([]) }
   const exportCsv = () =>
-    downloadCsv(`reviews-${status}.csv`, rows.map((r) => ({ id: r.id, rating: r.rating, author: r.authorHandle, destination: r.destination, date: r.createdAt, status: r.status, review: r.body })))
+    downloadCsv(`reviews-${status}.csv`, rows.map((r) => ({ id: r.id, rating: r.rating, author: r.authorHandle ?? r.authorName, destination: r.destination, date: r.createdAt, status: r.status, review: r.body })))
 
   return (
     <div className="admin-page">
@@ -80,7 +79,7 @@ export function ReviewModerationPage() {
               <Icon name="verified" className="me-1 align-middle text-[18px]!" />
               {t('adminReviews.approveSelected', { count: selected.length })}
             </Button>}
-            {USE_MOCKS && <Button variant="outline" isLoading={classify.isPending} onClick={() => classify.mutate(undefined, { onSuccess: (r) => setMessage({ tone: 'ok', text: t('adminReviews.classified', { count: (r as { processed: number }).processed }) }), onError: fail })}>
+            {USE_MOCKS && <Button variant="outline" isLoading={classify.isPending} onClick={() => classify.mutate(undefined, { onSuccess: (r) => setMessage({ tone: 'ok', text: t('adminReviews.classified', { count: r.processed }) }), onError: fail })}>
               <Icon name="auto_fix_high" className="me-1 align-middle text-[18px]!" />
               {t('adminReviews.autoClassify')}
             </Button>}
@@ -140,13 +139,12 @@ export function ReviewModerationPage() {
                       </td>
                       <td className={tdClass}>
                         <p className="font-medium">{review.authorName}</p>
-                        <p className="text-xs text-muted">@{review.authorHandle}</p>
                       </td>
                       <td className={tdClass}>
                         <p className="font-medium">{review.destination}</p>
                         <p className="text-xs text-muted">{review.region}</p>
                       </td>
-                      <td className={`${tdClass} whitespace-nowrap`}>{formatDate(review.createdAt)}</td>
+                      <td className={`${tdClass} whitespace-nowrap`}>{review.createdAt ? formatDate(review.createdAt) : '—'}</td>
                       <td className={tdClass}><Badge tone={tones[review.status]}>{t(`adminReviews.status.${review.status}`)}</Badge></td>
                       <td className={tdClass}>
                         <div className="flex gap-1">
@@ -194,8 +192,8 @@ export function ReviewModerationPage() {
             </div>
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div><dt className="text-xs text-muted">{t('adminReviews.col.rating')}</dt><dd><StarRating value={active.rating} /></dd></div>
-              <div><dt className="text-xs text-muted">{t('adminReviews.col.date')}</dt><dd>{formatDate(active.createdAt, true)}</dd></div>
-              <div><dt className="text-xs text-muted">{t('adminReviews.col.author')}</dt><dd>@{active.authorHandle}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminReviews.col.date')}</dt><dd>{active.createdAt ? formatDate(active.createdAt, true) : '—'}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminReviews.col.author')}</dt><dd>{active.authorName}</dd></div>
               <div><dt className="text-xs text-muted">{t('adminReviews.userId')}</dt><dd>{active.authorId}</dd></div>
             </dl>
             {active.flags && (

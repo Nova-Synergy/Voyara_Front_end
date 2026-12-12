@@ -12,7 +12,11 @@ export const useReportSummary = () => useQuery({ queryKey: [...KEY, 'summary'], 
 export function useReportAction() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (v: { ids: string[]; action: ReportAction }) => reportsApi.act(v.ids, v.action),
+    mutationFn: (v: { id?: string; ids?: string[]; action: ReportAction }) => {
+      if (v.id) return reportsApi.act(v.id, v.action)
+      if (v.ids?.length) return reportsApi.act(v.ids, v.action)
+      throw new Error('At least one report id is required.')
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }),
   })
 }

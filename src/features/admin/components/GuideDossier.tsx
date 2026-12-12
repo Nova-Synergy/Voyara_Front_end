@@ -9,16 +9,16 @@ import { useUpdateGuideStatus } from '@/features/guides/hooks/useAdminGuides'
 import type { AdminGuide, GuideStatus } from '@/features/guides/types'
 import { cn } from '@/lib/cn'
 
-type Action = 'approve' | 'reject' | 'suspend' | 'reinstate'
+type Action = 'approve' | 'reject' | 'suspend'
 
 /** Which actions make sense for each state, and the state each one leads to */
 const actionsFor: Record<GuideStatus, Action[]> = {
   pending: ['approve', 'reject'],
   approved: ['suspend'],
-  suspended: ['reinstate'],
+  suspended: [],
   rejected: ['approve'],
 }
-const target: Record<Action, 'approved' | 'rejected' | 'suspended'> = { approve: 'approved', reject: 'rejected', suspend: 'suspended', reinstate: 'approved' }
+const target: Record<Action, 'approved' | 'rejected' | 'suspended'> = { approve: 'approved', reject: 'rejected', suspend: 'suspended' }
 /** These ask for a confirmation and a reason first */
 const needsConfirm: Action[] = ['reject', 'suspend']
 
@@ -36,7 +36,7 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
 
   const buttonClass = (action: Action) => cn(
     'h-11 flex-1 rounded-lg px-3 text-sm font-semibold transition-colors disabled:opacity-50',
-    action === 'approve' || action === 'reinstate' ? 'bg-primary-container text-white hover:bg-primary' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest',
+    action === 'approve' ? 'bg-primary-container text-white hover:bg-primary' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest',
     action === 'suspend' && 'bg-white text-error hover:bg-error-container/30',
   )
 
@@ -45,48 +45,48 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
       <div className="flex items-start justify-between gap-2">
         <div>
           <span className="text-label-sm font-bold uppercase tracking-wider text-secondary">{t('tourGuides.dossier.title')}</span>
-          <h2 className="text-headline-sm font-bold">{guide.name} (#{guide.licenseNo})</h2>
+          <h2 className="text-headline-sm font-bold">{guide.name}{guide.licenseNo ? ` (#${guide.licenseNo})` : ''}</h2>
         </div>
         <GuideStatusBadge status={guide.status} />
       </div>
 
       <div className="flex items-center gap-4 rounded-xl bg-surface-container-low p-4">
-        <GuideAvatar name={guide.name} src={guide.avatarUrl} className="size-16 rounded-xl text-lg shadow-sm" />
+        <GuideAvatar name={guide.name} src={guide.avatarUrl ?? null} className="size-16 rounded-xl text-lg shadow-sm" />
         <div className="min-w-0">
           <p className="flex items-center gap-1 font-bold">
             <span className="truncate">{guide.name}</span>
             {guide.status === 'approved' && <Icon name="verified" className="text-[16px]! text-secondary [font-variation-settings:'FILL'_1]" />}
           </p>
-          <p className="text-label-sm font-medium text-on-surface-variant">{guide.title}</p>
+          {guide.title && <p className="text-label-sm font-medium text-on-surface-variant">{guide.title}</p>}
           <p className="mt-1 flex items-center gap-1 text-label-sm text-on-surface-variant">
-            {guide.reviewCount > 0 && <><span className="flex items-center font-bold text-tertiary"><Icon name="star" className="text-[14px]! [font-variation-settings:'FILL'_1]" />{guide.rating.toFixed(2)}</span><span>·</span></>}
-            <span>{t('tourGuides.dossier.tours', { count: guide.toursCount })}</span>
+            {guide.reviewCount && guide.reviewCount > 0 && guide.rating !== undefined && <><span className="flex items-center font-bold text-tertiary"><Icon name="star" className="text-[14px]! [font-variation-settings:'FILL'_1]" />{guide.rating.toFixed(2)}</span><span>·</span></>}
+            {guide.toursCount !== undefined && <span>{t('tourGuides.dossier.tours', { count: guide.toursCount })}</span>}
           </p>
         </div>
       </div>
 
       <div className="space-y-1">
         <span className={label}>{t('tourGuides.dossier.summary')}</span>
-        <p className="rounded-lg bg-surface-container-low/40 p-2 text-sm">{guide.bio}</p>
+        <p className="rounded-lg bg-surface-container-low/40 p-2 text-sm">{guide.bio || '—'}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-lg bg-surface-container-low p-2">
           <span className="block text-label-sm text-on-surface-variant">{t('tourGuides.dossier.rate')}</span>
-          <span className="text-sm font-bold">{t('tourGuides.dossier.perSession', { amount: guide.rate.toLocaleString(i18n.language) })}</span>
-          {guide.rateHours > 0 && <span className="block text-label-sm text-on-surface-variant">{t('guides.privateHours', { hours: guide.rateHours })}</span>}
+          <span className="text-sm font-bold">{guide.rate !== undefined ? t('tourGuides.dossier.perSession', { amount: guide.rate.toLocaleString(i18n.language) }) : '—'}</span>
+          {guide.rateHours !== undefined && <span className="block text-label-sm text-on-surface-variant">{t('guides.privateHours', { hours: guide.rateHours })}</span>}
         </div>
         <div className="rounded-lg bg-surface-container-low p-2">
           <span className="block text-label-sm text-on-surface-variant">{t('tourGuides.dossier.coverage')}</span>
-          <span className="text-sm font-bold">{cityName(t, guide.city)}</span>
-          <span className="block text-label-sm text-on-surface-variant">{guide.area}</span>
+          <span className="text-sm font-bold">{guide.city ? cityName(t, guide.city) : '—'}</span>
+          {guide.area && <span className="block text-label-sm text-on-surface-variant">{guide.area}</span>}
         </div>
       </div>
 
       <div className="space-y-2">
         <span className={label}>{t('tourGuides.dossier.languages')}</span>
         <ul className="flex flex-wrap gap-1">
-          {guide.languages.map((language) => (
+          {(guide.languages ?? []).map((language) => (
             <li key={language.code} className="rounded-full bg-surface-container-high px-2.5 py-1 text-label-sm font-semibold">
               {languageName(language.code, i18n.language)} ({t(`guides.levels.${language.level}`)})
             </li>
@@ -97,7 +97,7 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
       <div className="space-y-1">
         <span className={label}>{t('tourGuides.dossier.documents')}</span>
         <ul className="flex flex-col gap-1.5">
-          {guide.documents.map((document) => (
+          {(guide.documents ?? []).map((document) => (
             <li key={document.id} className="flex items-center justify-between gap-2 rounded-lg bg-surface-container-low p-2.5 text-sm font-medium">
               <span className="flex items-center gap-1">
                 <Icon name={document.verified ? 'task_alt' : 'pending'} className={cn('text-[18px]!', document.verified ? 'text-secondary' : 'text-tertiary')} />
@@ -116,7 +116,7 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
       <div className="space-y-1">
         <span className={label}>{t('tourGuides.dossier.incidents')}</span>
         <div className="rounded-lg bg-surface-container-low p-2 text-sm">
-          {guide.incidentNote ? <p className="text-label-sm text-on-surface-variant">{guide.incidentNote}</p> : (
+          {guide.incidentNote ? <p className="text-label-sm text-on-surface-variant">{guide.incidentNote}</p> : guide.incidentNote === undefined ? null : (
             <p className="flex items-center gap-1.5 font-semibold text-secondary"><Icon name="check_circle" className="text-[16px]!" />{t('tourGuides.dossier.noIncidents')}</p>
           )}
           {guide.statusReason && <p className="mt-1 text-label-sm text-error">{t('tourGuides.dossier.reason', { reason: guide.statusReason })}</p>}

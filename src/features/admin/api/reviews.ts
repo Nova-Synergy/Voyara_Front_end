@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
@@ -11,11 +12,11 @@ export interface AdminReview {
   snippet: string
   body: string
   authorName: string
-  authorHandle: string
+  authorHandle?: string
   authorId: string
   destination: string
   region: string
-  createdAt: string
+  createdAt: string | null
   status: ReviewStatus
   flags?: string
 }
@@ -40,7 +41,7 @@ interface ReviewResponse {
   destination: string
   region: string
   createdAt: string | null
-  status: string
+  status: number | string
 }
 
 interface ReviewCountsResponse {
@@ -51,18 +52,26 @@ interface ReviewCountsResponse {
   hidden: number
 }
 
-const fromResponse = (review: ReviewResponse): AdminReview => ({
-  ...review,
-  authorHandle: review.authorName,
-  createdAt: review.createdAt ?? '',
-  status: review.status.toLowerCase() as ReviewStatus,
-})
+const REVIEW_STATUSES: readonly ReviewStatus[] = ['pending', 'approved', 'rejected', 'reported', 'hidden']
+
+const fromResponse = (review: ReviewResponse): AdminReview => {
+  const status = mapEnumValue(review.status, REVIEW_STATUSES)
+  if (!status) throw new Error(`Unsupported review status: ${String(review.status)}`)
+  return {
+    ...review,
+    authorHandle: review.authorName,
+    createdAt: review.createdAt ?? '',
+    status,
+  }
+}
 
 /** Matches AdminReviewsController and its DTOs in the .NET API. */
 const real = {
-  list: async (f: ReviewFilters) => {
-    const result = await api.get<PagedResult<ReviewResponse>>('/admin/reviews', { params: { ...f, rating: f.rating || undefined } })
-    return { ...result.data, items: result.data.items.map(fromResponse) }
+  list: async (f: ReviewFilters): Promise<PagedResult<AdminReview>> => {
+    const { data } = await api.get<BackendPagedResult<ReviewResponse>>('/admin/reviews', {
+      params: { ...f, search: f.search.trim() || undefined, rating: f.rating || undefined },
+    })
+    return normalizePagedResult<ReviewResponse, AdminReview>(data, '/admin/reviews', fromResponse)
   },
   counts: async () => {
     const { data } = await api.get<ReviewCountsResponse>('/admin/reviews/counts')
@@ -71,13 +80,13 @@ const real = {
   decide: (id: string, action: ReviewAction, note: string) => {
     if (action === 'approve') return api.post(`/admin/reviews/${id}/approve`).then(() => undefined)
     if (action === 'reject') return api.post(`/admin/reviews/${id}/reject`, { reason: note.trim() }).then(() => undefined)
-    return Promise.reject(new Error('This moderation action is not available from the review API.'))
+    return Promise.reject(new Error(`The review API does not support the "${action}" action.`))
   },
   approveMany: async (ids: string[]) => {
     await Promise.all(ids.map((id) => api.post(`/admin/reviews/${id}/approve`)))
   },
-  remove: () => Promise.reject(new Error('Deleting reviews is not supported by the review API.')),
-  autoClassify: () => Promise.reject(new Error('Automatic review classification is not supported by the review API.')),
+  remove: (_id: string) => Promise.reject(new Error('Deleting reviews is not supported by the review API.')),
+  autoClassify: (): Promise<{ processed: number }> => Promise.reject(new Error('Automatic review classification is not supported by the review API.')),
 }
 
 const seed: AdminReview[] = [
@@ -115,7 +124,7 @@ const mock = {
     const q = f.search.trim().toLowerCase()
     const min = Number(f.rating) || 0
     const rows = mockReviews.filter(
-      (r) => r.status === f.status && r.rating >= min && (!q || [r.body, r.authorName, r.authorHandle, r.authorId, r.destination].some((v) => v.toLowerCase().includes(q))),
+      (r) => r.status === f.status && r.rating >= min && (!q || [r.body, r.authorName, r.authorHandle ?? '', r.authorId, r.destination].some((v) => v.toLowerCase().includes(q))),
     )
     return delay(paginate(rows, f.page, f.pageSize))
   },

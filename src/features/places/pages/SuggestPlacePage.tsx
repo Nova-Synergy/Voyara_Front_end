@@ -7,7 +7,11 @@ import { useMySuggestions } from '../hooks/useSuggestions'
 
 export function SuggestPlacePage() {
   const { t } = useTranslation()
-  const approved = useMySuggestions().data?.filter((item) => item.status === 'approved').length
+  const suggestionsQuery = useMySuggestions()
+  const suggestions = Array.isArray(suggestionsQuery.data) ? suggestionsQuery.data : null
+  const approved = !suggestionsQuery.isPending && !suggestionsQuery.isError && suggestions
+    ? suggestions.filter((item) => item.status === 'approved').length
+    : undefined
 
   return (
     <div className="space-y-6">
@@ -30,7 +34,9 @@ export function SuggestPlacePage() {
           <Icon name="rate_review" className="text-[20px]! text-tertiary" />
           <div className="flex flex-col">
             <span className="text-label-sm leading-none text-on-surface-variant">{t('suggest.approvals')}</span>
-            <span className="text-headline-sm leading-snug text-on-surface">{approved === undefined ? '—' : t('suggest.approvalsValue', { total: approved })}</span>
+            <span aria-busy={suggestionsQuery.isPending} className="text-headline-sm leading-snug text-on-surface">
+              {approved === undefined ? '—' : t('suggest.approvalsValue', { total: approved })}
+            </span>
           </div>
         </div>
       </header>

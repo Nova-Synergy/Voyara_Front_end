@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Badge, Button, ConfirmDialog, FilterBar, Icon, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass,
-} from '@/components/admin/AdminUi'
+import { Badge, Button, ConfirmDialog, FilterBar, Icon, PageHeader, Pagination, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass } from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
 import { USE_MOCKS } from '@/lib/mock'
 import { formatDate } from '@/lib/format'
-import type { ReportAction, ReportStatus, ReportTarget, ReportViolation } from '../api/reports'
-import { useReportAction, useReports, useReportSummary } from '../hooks/useReports'
+import type { MockReportStatus, ReportAction, ReportTarget, ReportViolation } from '../api/reports'
+import { useReportAction, useReportSummary, useReports } from '../hooks/useReports'
 
 const VIOLATIONS: ReportViolation[] = ['inaccurateLogistics', 'guidelineBreach', 'spam', 'offensive']
-const STATUSES: ReportStatus[] = ['pending', 'investigating', 'actionTaken', 'resolved', 'dismissed']
-const tones: Record<ReportStatus, 'gold' | 'brand' | 'success' | 'neutral'> = { pending: 'gold', investigating: 'brand', actionTaken: 'brand', resolved: 'success', dismissed: 'neutral' }
-const TARGETS: ReportTarget[] = ['review', 'user', 'guide', 'destination', 'content']
-const targetIcons: Record<ReportTarget, string> = { review: 'rate_review', guide: 'badge', comment: 'chat_bubble', transit: 'directions_subway', user: 'person', destination: 'place', content: 'article' }
+const STATUSES: MockReportStatus[] = ['pending', 'investigating', 'actionTaken', 'resolved', 'dismissed']
+const tones: Record<MockReportStatus, 'gold' | 'brand' | 'success' | 'neutral'> = { pending: 'gold', investigating: 'brand', actionTaken: 'brand', resolved: 'success', dismissed: 'neutral' }
+const TARGETS = ['review', 'user', 'guide', 'destination', 'content']
+const targetIcons: Record<string, string> = { review: 'rate_review', guide: 'badge', comment: 'chat_bubble', transit: 'directions_subway', user: 'person', destination: 'place', content: 'article' }
 const QUICK: ReportAction[] = ['dismiss', 'hide', 'warn', 'suspend']
 const PAGE_SIZE = 6
 
@@ -23,7 +21,7 @@ export function ReportsQueuePage() {
   const [debounced, setDebounced] = useState('')
   const [violation, setViolation] = useState<ReportViolation | ''>('')
   const [targetType, setTargetType] = useState<ReportTarget | ''>('')
-  const [status, setStatus] = useState<ReportStatus | ''>('')
+  const [status, setStatus] = useState<MockReportStatus | ''>('')
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<string[]>([])
   const [pending, setPending] = useState<{ ids: string[]; action: ReportAction } | null>(null)
@@ -37,7 +35,6 @@ export function ReportsQueuePage() {
   const reports = useReports({ search: debounced, violation, targetType, status, page, pageSize: PAGE_SIZE })
   const summary = useReportSummary()
   const act = useReportAction()
-
   const run = (ids: string[], action: ReportAction) =>
     act.mutate({ ids, action }, {
       onSuccess: () => { setPending(null); setError(null); setSelected((s) => s.filter((id) => !ids.includes(id))) },
@@ -81,7 +78,7 @@ export function ReportsQueuePage() {
         </SelectField> : <SelectField label={t('adminReports.type')} value={targetType} onChange={(e) => { setTargetType(e.target.value as ReportTarget | ''); setPage(1) }}>
           <option value="">{t('adminReports.allTypes')}</option>{TARGETS.map((v) => <option key={v} value={v}>{t(`adminReports.target.${v}`)}</option>)}
         </SelectField>}
-        <SelectField label={t('adminUi.status')} value={status} onChange={(e) => { setStatus(e.target.value as ReportStatus | ''); setPage(1) }}>
+        <SelectField label={t('adminUi.status')} value={status} onChange={(e) => { setStatus(e.target.value as MockReportStatus | ''); setPage(1) }}>
           <option value="">{t('adminReports.allStatuses')}</option>
           {STATUSES.filter((v) => USE_MOCKS || v !== 'dismissed').map((v) => <option key={v} value={v}>{t(`adminReports.status.${v}`)}</option>)}
         </SelectField>
@@ -118,7 +115,7 @@ export function ReportsQueuePage() {
                         {USE_MOCKS && <td className={tdClass}><input type="checkbox" aria-label={t('adminUi.selectRow', { id: report.id })} checked={selected.includes(report.id)} onChange={(e) => setSelected((cur) => (e.target.checked ? [...cur, report.id] : cur.filter((id) => id !== report.id)))} /></td>}
                         <td className={tdClass}>
                           <div className="flex items-start gap-2">
-                            <Icon name={targetIcons[report.targetType]} className="mt-0.5 text-[20px]! text-brand" />
+                            <Icon name={targetIcons[report.targetType] ?? 'article'} className="mt-0.5 text-[20px]! text-brand" />
                             <div>
                               <p className="font-medium">{report.targetTitle}</p>
                               <p className="text-xs text-muted">{report.targetRef}{report.region && ` · ${report.region}`}</p>
@@ -130,7 +127,7 @@ export function ReportsQueuePage() {
                           <p>&ldquo;{report.reason}&rdquo;</p>
                           <p className="mt-1 text-xs text-muted">{t('adminReports.reporter')}: {t('adminReports.confidential')}</p>
                         </td>
-                        <td className={`${tdClass} whitespace-nowrap`}>{formatDate(report.reportedAt, true)}</td>
+                        <td className={`${tdClass} whitespace-nowrap`}>{report.reportedAt ? formatDate(report.reportedAt, true) : '—'}</td>
                         <td className={tdClass}><Badge tone={tones[report.status]}>{t(`adminReports.status.${report.status}`)}</Badge></td>
                         <td className={tdClass}>
                           <div className="flex flex-wrap gap-1.5">

@@ -25,7 +25,7 @@ function guide(g: Partial<AdminGuide> & Pick<AdminGuide, 'id' | 'name' | 'title'
     availableToday: false,
     avatarUrl: null,
     status: 'approved',
-    documents: standardDocs(g.licenseNo.split('-')[1] ?? ''),
+    documents: standardDocs(g.licenseNo?.split('-')[1] ?? ''),
     incidentNote: null,
     statusReason: null,
     ...g,

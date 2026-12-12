@@ -8,7 +8,7 @@ export const useReviews = (filters: ReviewFilters) =>
 
 export const useReviewCounts = () => useQuery({ queryKey: [...KEY, 'counts'], queryFn: reviewsApi.counts })
 
-function useReviewMutation<V>(fn: (v: V) => Promise<unknown>) {
+function useReviewMutation<V, R = unknown>(fn: (v: V) => Promise<R>) {
   const queryClient = useQueryClient()
   return useMutation({ mutationFn: fn, onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }) })
 }

@@ -11,21 +11,44 @@ let sample: FavoritePlace[] = [
   { id: 'egyptian-museum', name: 'Egyptian Museum Cairo', location: 'Cairo · Museum', rating: 4.7, priceFrom: 350, isOpen: true, imageUrl: null },
 ]
 
+interface FavoriteDestinationDto {
+  id: string
+  name?: string | null
+  imageUrl?: string | null
+  coverImageUrl?: string | null
+  price?: number | null
+  currency?: string | null
+}
+
+interface FavoriteDto {
+  id: string
+  destinationId: string
+  name?: string | null
+  imageUrl?: string | null
+  coverImageUrl?: string | null
+  price?: number | null
+  currency?: string | null
+  destination?: FavoriteDestinationDto | null
+}
+
 export async function getFavorites(): Promise<FavoritePlace[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  const { data } = await api.get<{ items: Array<{ destinationId: string }> }>('/favorites', { params: { page: 1, pageSize: 100 } })
-  return Promise.all(data.items.map(async ({ destinationId }) => {
-    const { data: destination } = await api.get<{ id: string; name: string | null; description: string | null; latitude: number; longitude: number }>(`/Destinations/${destinationId}`)
+  const { data } = await api.get<{ items: FavoriteDto[] }>('/favorites', { params: { page: 1, pageSize: 100 } })
+  return data.items.map((item) => {
+    const card = item.destination
+    const price = item.price ?? card?.price ?? null
+    const imageUrl = [item.imageUrl, item.coverImageUrl, card?.imageUrl, card?.coverImageUrl]
+      .find((url): url is string => Boolean(url?.trim()))
+    // Rating, city and opening status are not part of the favorites response, so they stay unset
     return {
-      id: destinationId,
-      name: destination.name || '',
-      location: `${destination.latitude.toFixed(3)}, ${destination.longitude.toFixed(3)}`,
-      imageUrl: null,
-      rating: 0,
-      priceFrom: 0,
-      isOpen: false,
+      id: item.destinationId,
+      name: item.name ?? card?.name ?? '',
+      location: '',
+      imageUrl: imageUrl?.trim() ?? null,
+      priceFrom: price ?? undefined,
+      currency: item.currency ?? card?.currency ?? undefined,
     }
-  }))
+  })
 }
 
 export async function addFavorite(place: FavoritePlace): Promise<void> {

@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, isRecord, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
@@ -9,20 +10,19 @@ export type DecisionReason = 'duplicate' | 'inaccurate' | 'lowQuality' | 'outOfS
 export interface PlaceRequest {
   id: string
   name: string
-  category: string
-  governorate: string
+  category?: string
+  governorate?: string
   latitude?: number
   longitude?: number
   summary: string
   practicalNotes: string
   photos: string[]
   photoCount: number
-  contributorName: string
+  contributorName?: string
   contributorId: string
-  contributorTier: string
-  submittedAt: string
+  submittedAt: string | null
   status: PlaceRequestStatus
-  priority: 'high' | 'normal'
+  priority?: 'high' | 'normal'
   warning?: 'missingGeo'
 }
 
@@ -42,8 +42,7 @@ export interface PlaceDecisionInput {
   message?: string
 }
 
-/** PlaceSuggestionResponse from AdminPlaceSuggestionsController (GET /admin/place-suggestions). */
-interface PlaceSuggestionResponse {
+interface SuggestionDto {
   id: string
   userId: string
   name: string
@@ -51,64 +50,64 @@ interface PlaceSuggestionResponse {
   latitude: number
   longitude: number
   reason: string
-  /** SuggestionStatus: 0 Pending, 1 Approved, 2 Rejected (number unless the server registers a string converter). */
   status: number | string
-  decisionReason: string | null
-  destinationId: string | null
   createdAt: string | null
-  photos: Array<{ id: string; url: string }>
+  photos: Array<{ id: string; url: string }> | null
 }
 
-interface BackendPage<T> {
-  items: T[]
-  totalCount: number
-  page: number
-  pageSize: number
+const REQUEST_STATUSES: readonly PlaceRequestStatus[] = ['pending', 'approved', 'rejected']
+const STATUS_QUERY: Record<PlaceRequestStatus, string | undefined> = {
+  pending: 'Pending',
+  needsRevision: undefined,
+  approved: 'Approved',
+  rejected: 'Rejected',
 }
 
-const SUGGESTION_STATUSES = ['pending', 'approved', 'rejected'] as const
-
-const toStatus = (value: number | string): PlaceRequestStatus => {
-  const name = typeof value === 'number' ? SUGGESTION_STATUSES[value] : String(value).toLowerCase()
-  return name === 'approved' || name === 'rejected' ? name : 'pending'
+const mapSuggestion = (row: SuggestionDto): PlaceRequest => {
+  const status = mapEnumValue(row.status, REQUEST_STATUSES)
+  if (!status) throw new Error(`Unsupported suggestion status: ${String(row.status)}`)
+  const photos = Array.isArray(row.photos) ? row.photos.map((photo) => photo.url) : []
+  return {
+    id: row.id,
+    name: row.name,
+    category: 'Community suggestion',
+    governorate: '—',
+    summary: row.description,
+    practicalNotes: row.reason,
+    latitude: row.latitude,
+    longitude: row.longitude,
+    photos,
+    photoCount: photos.length,
+    contributorName: `User ${row.userId.slice(0, 8)}`,
+    contributorId: row.userId,
+    submittedAt: row.createdAt,
+    status,
+    priority: 'normal',
+  }
 }
 
-const fromSuggestion = (s: PlaceSuggestionResponse): PlaceRequest => ({
-  id: s.id,
-  name: s.name,
-  category: 'Community suggestion',
-  governorate: '—',
-  latitude: s.latitude,
-  longitude: s.longitude,
-  summary: s.description,
-  practicalNotes: s.reason,
-  photos: s.photos.map((photo) => photo.url),
-  photoCount: s.photos.length,
-  contributorName: `User ${s.userId.slice(0, 8)}`,
-  contributorId: s.userId,
-  contributorTier: '',
-  submittedAt: s.createdAt ?? '',
-  status: toStatus(s.status),
-  priority: 'normal',
-})
-
-const STATUS_QUERY: Record<PlaceRequestStatus, string | undefined> = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', needsRevision: undefined }
-
-/** Matches AdminPlaceSuggestionsController. The API has no "needs revision" state and no counts endpoint. */
 const real = {
   list: async (f: PlaceRequestFilters): Promise<PagedResult<PlaceRequest>> => {
-    const { data } = await api.get<BackendPage<PlaceSuggestionResponse>>('/admin/place-suggestions', {
-      params: { status: f.status === 'all' ? undefined : STATUS_QUERY[f.status], search: f.search.trim() || undefined, page: f.page, pageSize: f.pageSize },
+    const status = f.status === 'all' ? undefined : STATUS_QUERY[f.status]
+    const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
+      params: { status, search: f.search.trim() || undefined, page: f.page, pageSize: f.pageSize },
     })
-    return { items: data.items.map(fromSuggestion), pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount }
+    return normalizePagedResult<SuggestionDto, PlaceRequest>(data, '/admin/place-suggestions', mapSuggestion)
   },
-  counts: async (): Promise<PlaceRequestCounts> => {
-    const total = async (status?: string) => {
-      const { data } = await api.get<BackendPage<PlaceSuggestionResponse>>('/admin/place-suggestions', { params: { status, page: 1, pageSize: 1 } })
-      return data.totalCount
-    }
-    const [all, pending, approved, rejected] = await Promise.all([total(), total('Pending'), total('Approved'), total('Rejected')])
-    return { all, pending, needsRevision: 0, approved, rejected }
+  counts: async () => {
+    const statuses: Array<PlaceRequestStatus | 'all'> = ['pending', 'approved', 'rejected', 'all']
+    const entries = await Promise.all(statuses.map(async (status) => {
+      const queryStatus = status === 'all' ? undefined : STATUS_QUERY[status]
+      const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
+        params: { status: queryStatus, page: 1, pageSize: 1 },
+      })
+      if (!isRecord(data) || typeof data.totalCount !== 'number') {
+        throw new Error('Unexpected response structure from /admin/place-suggestions')
+      }
+      return [status, data.totalCount] as const
+    }))
+    const counts = Object.fromEntries(entries) as Partial<PlaceRequestCounts>
+    return { all: counts.all ?? 0, pending: counts.pending ?? 0, needsRevision: 0, approved: counts.approved ?? 0, rejected: counts.rejected ?? 0 }
   },
   decide: async ({ id, decision, reason, message }: PlaceDecisionInput) => {
     if (decision === 'approve') await api.post(`/admin/place-suggestions/${id}/approve`)
@@ -123,7 +122,7 @@ const seed: PlaceRequest[] = [
     practicalNotes: 'Ticketing office now operates solely on contactless credit/debit cards (Visa/Mastercard). No cash accepted on site. Police checkpoint clearance on Luxor-Qena agricultural road requires licensed transit permits.' },
   { name: 'Wadi El Rayan Waterfalls', category: 'Nature Reserve', governorate: 'Faiyum', latitude: 29.2, longitude: 30.4, contributorName: 'Laila Soliman', contributorId: 'OPS-411', photoCount: 4, status: 'approved', priority: 'normal',
     summary: 'Egypt\'s only natural waterfalls, set in a protected desert reserve with two lakes and sand dunes ideal for sunset photography.', practicalNotes: 'Entry fee collected at the reserve gate. Best visited October to April.' },
-  { name: 'Tuna el-Gebel Necropolis', category: 'Archaeological Site', governorate: 'Minya', latitude: 27.7706, longitude: 30.7339, contributorName: 'Hassan Badawy', contributorId: 'USER-8819', photoCount: 5, status: 'needsRevision', priority: 'normal',
+  { name: 'Tuna el-Gebel Necropolis', category: 'Archaeological Site', governorate: 'Minya', latitude: 27.7706, longitude: 30.7339, contributorName: 'Hassan Badawy', contributorId: 'USER-8819', photoCount: 5, status: 'pending', priority: 'normal',
     summary: 'Greco-Roman necropolis with the tomb of Petosiris and animal catacombs of ibis and baboons.', practicalNotes: 'Opening hours need verification with the local antiquities office.' },
   { name: 'Sultan Hassan Mosque Madrasa', category: 'Historical Mosque', governorate: 'Cairo (Historic)', contributorName: 'Mariam Nabil', contributorId: 'TOUR-302', photoCount: 9, status: 'pending', priority: 'normal', warning: 'missingGeo',
     summary: 'Monumental 14th century Mamluk mosque-madrasa facing the Citadel, famed for its soaring portal and four-iwan plan.', practicalNotes: 'Modest dress required, shoes removed at the entrance.' },
@@ -137,7 +136,6 @@ const seed: PlaceRequest[] = [
   ...p,
   id: `EG-${9024 - i}`,
   photos: [],
-  contributorTier: i % 2 === 0 ? 'Tier 1 Contributor' : 'Tier 2 Contributor',
   submittedAt: `2026-10-${String(24 - i).padStart(2, '0')}T1${i}:10:00Z`,
 })) as PlaceRequest[]
 
@@ -146,7 +144,7 @@ let mockRequests = seed
 const mock = {
   list: (f: PlaceRequestFilters) => {
     const q = f.search.trim().toLowerCase()
-    const rows = mockRequests.filter((r) => (f.status === 'all' || r.status === f.status) && (!q || [r.name, r.governorate, r.contributorName, r.id].some((v) => v.toLowerCase().includes(q))))
+    const rows = mockRequests.filter((r) => (f.status === 'all' || r.status === f.status) && (!q || [r.name, r.governorate, r.contributorName, r.id].some((v) => v?.toLowerCase().includes(q))))
     return delay(paginate(rows, f.page, f.pageSize))
   },
   counts: () => {
@@ -155,7 +153,7 @@ const mock = {
     return delay(counts)
   },
   decide: ({ id, decision }: PlaceDecisionInput) => {
-    const next = { approve: 'approved', reject: 'rejected', revision: 'needsRevision' } as const
+    const next: Record<PlaceDecision, PlaceRequestStatus> = { approve: 'approved', reject: 'rejected', revision: 'needsRevision' }
     mockRequests = mockRequests.map((r) => (r.id === id ? { ...r, status: next[decision] } : r))
     return delay(undefined)
   },

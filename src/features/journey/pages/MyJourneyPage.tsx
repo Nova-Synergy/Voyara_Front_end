@@ -16,14 +16,14 @@ import { formatClock } from '../utils'
 export function MyJourneyPage() {
   const { t, i18n } = useTranslation()
   const query = useJourney()
-  const remove = useRemoveStop()
-  const regenerate = useRegenerateJourney()
+  const journey = query.data
+  const remove = useRemoveStop(journey?.id ?? '')
+  const regenerate = useRegenerateJourney(journey?.id ?? '')
   const [dayId, setDayId] = useState<string>()
   const [prompt, setPrompt] = useState('')
 
   if (query.isPending) return <LoadingState />
   if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />
-  const journey = query.data
   const stopCount = journey?.days.reduce((total, day) => total + day.stops.length, 0) ?? 0
 
   if (!journey || stopCount === 0) {
