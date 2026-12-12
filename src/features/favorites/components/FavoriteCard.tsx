@@ -21,21 +21,29 @@ export function FavoriteCard({ place, onRemove, isRemoving }: { place: FavoriteP
     <li className={cn('relative overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
       <Link to={to} className="block">
         <div className="h-48 bg-surface-container">
-          <PlaceImage src={place.imageUrl} name={place.name} />
+          <PlaceImage key={place.imageUrl ?? 'none'} src={place.imageUrl} name={place.name} />
         </div>
         <div className="space-y-2 p-4">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant"><Icon name="location_on" className="text-[14px]! text-brand" />{place.location}</p>
+          {place.location && (
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant"><Icon name="location_on" className="text-[14px]! text-brand" />{place.location}</p>
+          )}
           <h2 className="font-bold">{place.name}</h2>
           <div className="flex items-end justify-between">
-            <span className="flex items-center gap-1 text-xs font-bold"><Icon name="star" className="text-[16px]! text-tertiary [font-variation-settings:'FILL'_1]" />{place.rating}</span>
-            <span className="text-end">
-              <span className="block text-[11px] font-bold text-on-surface-variant">{t('acc.favorites.from')}</span>
-              <span className="text-lg font-bold text-primary">{place.priceFrom} EGP</span>
-            </span>
+            {place.rating ? (
+              <span className="flex items-center gap-1 text-xs font-bold"><Icon name="star" className="text-[16px]! text-tertiary [font-variation-settings:'FILL'_1]" />{place.rating}</span>
+            ) : <span />}
+            {place.priceFrom !== undefined && (
+              <span className="text-end">
+                <span className="block text-[11px] font-bold text-on-surface-variant">{t('acc.favorites.from')}</span>
+                <span className="text-lg font-bold text-primary">{place.priceFrom} {place.currency ?? 'EGP'}</span>
+              </span>
+            )}
           </div>
         </div>
       </Link>
-      <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold">{t(place.isOpen ? 'acc.favorites.open' : 'acc.favorites.closed')}</span>
+      {place.isOpen !== undefined && (
+        <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold">{t(place.isOpen ? 'acc.favorites.open' : 'acc.favorites.closed')}</span>
+      )}
       <button type="button" onClick={onRemove} disabled={isRemoving} aria-label={t('acc.favorites.remove', { name: place.name })}
         className="absolute end-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-primary shadow">
         <Icon name="favorite" className="text-[20px]! [font-variation-settings:'FILL'_1]" />
