@@ -2,17 +2,15 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { z } from 'zod'
 import { getErrorMessage } from '@/api/errors'
-import { Icon } from '@/components/ui/Icon'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { SelectField, TextField } from '@/features/auth/components/fields'
 import { countryOptions, languageOptions } from '@/features/auth/options'
 import { imageError } from '@/lib/files'
-import { paths } from '@/routes/paths'
 import { useUpdateProfile } from '../hooks/useProfile'
 import type { Profile } from '../types'
+import { ChangePasswordSection } from './ChangePasswordSection'
 
 const schema = z.object({ fullName: z.string().trim().min(3, 'acc.errors.fullName'), country: z.string(), language: z.string() })
 type FormValues = z.infer<typeof schema>
@@ -36,6 +34,7 @@ export function PersonalInfoTab({ profile }: { profile: Profile }) {
     })
 
   return (
+    <div className="space-y-5">
     <form noValidate onSubmit={handleSubmit(submit)} className="space-y-5">
       <div>
         <h2 className="text-lg font-bold">{t('acc.profile.account')}</h2>
@@ -60,16 +59,14 @@ export function PersonalInfoTab({ profile }: { profile: Profile }) {
         <SelectField label={t('acc.country')} options={countryOptions(i18n.language)} {...register('country')} />
         <SelectField label={t('acc.language')} options={languageOptions} {...register('language')} />
       </div>
-      <div className="flex flex-wrap items-center gap-4 rounded-xl bg-surface-container-low p-4">
-        <Icon name="lock_reset" className="text-on-surface-variant" />
-        <p className="flex-1 font-semibold">{t('acc.profile.security')}</p>
-        <Link to={paths.forgotPassword} className="rounded-lg bg-white px-4 py-2 text-sm shadow-sm">{t('acc.profile.changePassword')}</Link>
-      </div>
       <div className="flex flex-wrap items-center justify-end gap-3">
         {mutation.isSuccess && <p role="status" className="text-sm text-brand">{t('acc.saved')}</p>}
         {mutation.isError && <p role="alert" className="text-sm text-danger">{getErrorMessage(mutation.error, t('common.error'))}</p>}
         <SubmitButton icon="save" className="px-8 text-sm" isLoading={mutation.isPending}>{t('acc.profile.save')}</SubmitButton>
       </div>
     </form>
+    {/* Its own form: forms cannot be nested */}
+    <ChangePasswordSection />
+    </div>
   )
 }
