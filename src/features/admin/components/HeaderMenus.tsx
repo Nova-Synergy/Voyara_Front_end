@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router'
@@ -6,6 +7,8 @@ import { useAuth } from '@/features/auth/context'
 import { cn } from '@/lib/cn'
 import { formatRelative } from '@/lib/date'
 import { paths } from '@/routes/paths'
+import { USE_MOCKS } from '@/lib/mock'
+import { dashboardApi, REPORT_STATUS_NAMES, REVIEW_STATUS_NAMES, statusCount, SUGGESTION_STATUS_NAMES } from '../api/dashboard'
 import { initialAdminNotifications } from '../mock/adminMockData'
 import { useCurrentAdmin } from '../hooks/useUsers'
 import type { AdminNotification } from '../types'
@@ -59,11 +62,27 @@ const toneStyles: Record<AdminNotification['tone'], string> = {
   teal: 'bg-[#d8f1f1] text-[#0e696b]',
 }
 
+/** With a real API there is no admin notification feed, so the bell lists the moderation queues that have work. */
+function useAdminNotifications(): AdminNotification[] {
+  const stats = useQuery({ queryKey: ['admin', 'dashboard'], queryFn: dashboardApi.get, enabled: !USE_MOCKS }).data
+  if (USE_MOCKS) return initialAdminNotifications
+  if (!stats) return []
+  const queues = [
+    { id: 'reviews', count: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Pending'), title: 'Reviews waiting for moderation', icon: 'rate_review', tone: 'gold' as const, to: paths.adminReviews },
+    { id: 'places', count: statusCount(stats.community.suggestionsByStatus, SUGGESTION_STATUS_NAMES, 'Pending'), title: 'Place suggestions waiting', icon: 'add_location_alt', tone: 'teal' as const, to: paths.adminPlaceRequests },
+    { id: 'reports', count: statusCount(stats.reports.byStatus, REPORT_STATUS_NAMES, 'Reported'), title: 'New reports', icon: 'flag', tone: 'coral' as const, to: paths.adminReports },
+  ]
+  return queues
+    .filter((queue) => queue.count > 0)
+    .map(({ count, ...queue }) => ({ ...queue, id: `${queue.id}-${count}`, detail: `${count} pending`, minutesAgo: 0 }))
+}
+
 export function AdminNotificationsMenu() {
   const { t, i18n } = useTranslation()
   const [now] = useState(() => Date.now())
   const [readIds, setReadIds] = useState<string[]>([])
-  const unread = initialAdminNotifications.filter((item) => !readIds.includes(item.id)).length
+  const notifications = useAdminNotifications()
+  const unread = notifications.filter((item) => !readIds.includes(item.id)).length
 
   return (
     <HeaderPopover
@@ -87,14 +106,14 @@ export function AdminNotificationsMenu() {
             <button
               type="button"
               disabled={unread === 0}
-              onClick={() => setReadIds(initialAdminNotifications.map((item) => item.id))}
+              onClick={() => setReadIds(notifications.map((item) => item.id))}
               className="cursor-pointer text-xs font-semibold text-[#0e696b] hover:text-[#c1502e] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t('admin.notifications.markAllRead')}
             </button>
           </div>
           <ul className="max-h-96 divide-y divide-[#f1f5f9] overflow-y-auto">
-            {initialAdminNotifications.map((item) => {
+            {notifications.map((item) => {
               const isRead = readIds.includes(item.id)
               return (
                 <li key={item.id}>
@@ -115,9 +134,9 @@ export function AdminNotificationsMenu() {
                         {!isRead && <span aria-label={t('admin.notifications.unread')} className="size-1.5 shrink-0 rounded-full bg-[#c1502e]" />}
                       </span>
                       <span className="mt-0.5 block text-xs text-[#475569]">{item.detail}</span>
-                      <time dateTime={new Date(now - item.minutesAgo * 60_000).toISOString()} className="mt-1 block text-[11px] text-[#8b716a]">
+                      {USE_MOCKS && <time dateTime={new Date(now - item.minutesAgo * 60_000).toISOString()} className="mt-1 block text-[11px] text-[#8b716a]">
                         {formatRelative(new Date(now - item.minutesAgo * 60_000).toISOString(), i18n.language, now)}
-                      </time>
+                      </time>}
                     </span>
                   </Link>
                 </li>
@@ -166,9 +185,10 @@ export function AdminAccountMenu() {
             </span>
           </div>
           <div className="py-1.5">
-            <Link role="menuitem" to={paths.profile} onClick={close} className={itemClass}>
-              <Icon name="person" className="text-[18px]! text-[#0e696b]" />
-              {t('admin.account.profile')}
+            {/* /profile is tourist-only on the server, so admins get the settings page instead */}
+            <Link role="menuitem" to={paths.adminSettings} onClick={close} className={itemClass}>
+              <Icon name="settings" className="text-[18px]! text-[#0e696b]" />
+              {t('admin.settings')}
             </Link>
           </div>
           <div className="border-t border-[#f1f5f9] py-1.5">

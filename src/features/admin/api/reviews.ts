@@ -1,9 +1,10 @@
 import { api } from '@/api/client'
+import { type BackendPagedResult, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
 export type ReviewStatus = 'pending' | 'approved' | 'rejected' | 'reported' | 'hidden'
-export type ReviewAction = 'approve' | 'reject'
+export type ReviewAction = 'approve' | 'reject' | 'hide' | 'restore'
 
 export interface AdminReview {
   id: string
@@ -30,15 +31,62 @@ export interface ReviewFilters {
 
 export type ReviewCounts = Record<ReviewStatus, number>
 
+interface ReviewResponse {
+  id: string
+  rating: number
+  snippet: string
+  body: string
+  authorName: string
+  authorId: string
+  destination: string
+  region: string
+  createdAt: string | null
+  status: number | string
+}
+
+interface ReviewCountsResponse {
+  pending: number
+  approved: number
+  rejected: number
+  reported: number
+  hidden: number
+}
+
+const REVIEW_STATUSES: readonly ReviewStatus[] = ['pending', 'approved', 'rejected', 'reported', 'hidden']
+
+const fromResponse = (review: ReviewResponse): AdminReview => {
+  const status = mapEnumValue(review.status, REVIEW_STATUSES)
+  if (!status) throw new Error(`Unsupported review status: ${String(review.status)}`)
+  return {
+    ...review,
+    authorHandle: review.authorName,
+    createdAt: review.createdAt ?? '',
+    status,
+  }
+}
+
+/** Matches AdminReviewsController and its DTOs in the .NET API. */
 const real = {
-  list: async (f: ReviewFilters) => {
-    const { data } = await api.get<{ items: AdminReview[]; page: number; pageSize: number; totalCount: number }>('/admin/reviews', { params: { status: f.status, search: f.search, rating: f.rating || undefined, page: f.page, pageSize: f.pageSize } })
-    return { items: data.items, pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount } satisfies PagedResult<AdminReview>
+  list: async (f: ReviewFilters): Promise<PagedResult<AdminReview>> => {
+    const { data } = await api.get<BackendPagedResult<ReviewResponse>>('/admin/reviews', {
+      params: { ...f, search: f.search.trim() || undefined, rating: f.rating || undefined },
+    })
+    return normalizePagedResult<ReviewResponse, AdminReview>(data, '/admin/reviews', fromResponse)
   },
-  counts: () => api.get<ReviewCounts>('/admin/reviews/counts').then((r) => r.data),
-  decide: (id: string, action: ReviewAction, note: string) => action === 'approve'
-    ? api.post(`/admin/reviews/${id}/approve`).then(() => undefined)
-    : api.post(`/admin/reviews/${id}/reject`, { reason: note }).then(() => undefined),
+  counts: async () => {
+    const { data } = await api.get<ReviewCountsResponse>('/admin/reviews/counts')
+    return data
+  },
+  decide: (id: string, action: ReviewAction, note: string) => {
+    if (action === 'approve') return api.post(`/admin/reviews/${id}/approve`).then(() => undefined)
+    if (action === 'reject') return api.post(`/admin/reviews/${id}/reject`, { reason: note.trim() }).then(() => undefined)
+    return Promise.reject(new Error(`The review API does not support the "${action}" action.`))
+  },
+  approveMany: async (ids: string[]) => {
+    await Promise.all(ids.map((id) => api.post(`/admin/reviews/${id}/approve`)))
+  },
+  remove: (_id: string) => Promise.reject(new Error('Deleting reviews is not supported by the review API.')),
+  autoClassify: (): Promise<{ processed: number }> => Promise.reject(new Error('Automatic review classification is not supported by the review API.')),
 }
 
 const seed: AdminReview[] = [
@@ -86,10 +134,19 @@ const mock = {
     return delay(counts)
   },
   decide: (id: string, action: ReviewAction) => {
-    const next: Record<ReviewAction, ReviewStatus> = { approve: 'approved', reject: 'rejected' }
-    mockReviews = mockReviews.map((r) => (r.id === id ? { ...r, status: next[action] } : r))
+    const next: Record<ReviewAction, ReviewStatus> = { approve: 'approved', reject: 'rejected', hide: 'hidden', restore: 'pending' }
+    mockReviews = mockReviews.map((r) => (r.id === id ? { ...r, status: action === 'restore' && r.status === 'hidden' ? 'approved' : next[action] } : r))
     return delay(undefined)
   },
+  approveMany: (ids: string[]) => {
+    mockReviews = mockReviews.map((r) => (ids.includes(r.id) ? { ...r, status: 'approved' } : r))
+    return delay(undefined)
+  },
+  remove: (id: string) => {
+    mockReviews = mockReviews.filter((r) => r.id !== id)
+    return delay(undefined)
+  },
+  autoClassify: () => delay({ processed: mockReviews.filter((r) => r.status === 'pending').length }, 600),
 }
 
 export const reviewsApi = USE_MOCKS ? mock : real

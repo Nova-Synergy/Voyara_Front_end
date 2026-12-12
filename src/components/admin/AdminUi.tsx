@@ -1,7 +1,8 @@
-import { useEffect, useId, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { UseQueryResult } from '@tanstack/react-query'
 import { EmptyState, ErrorState, LoadingState } from '@/components/feedback/States'
+import { getErrorMessage } from '@/api/errors'
 import { cn } from '@/lib/cn'
 
 /** Shared building blocks for the admin screens, styled with src/features/admin/styles/admin.css. */
@@ -22,7 +23,7 @@ export function Button({
   isLoading,
   className,
   ...props
-}: {
+}: Omit<ComponentProps<'button'>, 'children' | 'onClick' | 'type' | 'disabled'> & {
   children: ReactNode
   onClick?: () => void
   variant?: 'primary' | 'secondary' | 'outline' | 'danger'
@@ -35,11 +36,12 @@ export function Button({
     <button
       type={type}
       disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
       onClick={onClick}
       className={cn(`admin-btn admin-btn--${variant === 'outline' ? 'ghost' : variant}`, className)}
       {...props}
     >
-      {isLoading ? '…' : children}
+      {children}
     </button>
   )
 }
@@ -51,11 +53,12 @@ export function Badge({ children, tone = 'neutral', className }: { children: Rea
 export function Input({ label, error, className, id, ...props }: ComponentProps<'input'> & { label: string; error?: string }) {
   const generatedId = useId()
   const inputId = id ?? generatedId
+  const errorId = `${inputId}-error`
   return (
     <div className="admin-form space-y-1">
       <label htmlFor={inputId} className="block text-xs font-semibold text-muted">{label}</label>
-      <input id={inputId} aria-invalid={Boolean(error)} className={cn('w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-brand', error && 'border-danger', className)} {...props} />
-      {error && <p className="text-sm text-danger">{error}</p>}
+      <input id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn('w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-brand', error && 'border-danger', className)} {...props} />
+      {error && <p id={errorId} className="text-sm text-danger">{error}</p>}
     </div>
   )
 }
@@ -87,14 +90,14 @@ export function StatCard({ label, value, hint, icon }: { label: string; value: R
 }
 
 export function Tabs<T extends string>({ items, value, onChange }: { items: Array<{ key: T; label: string; count?: number }>; value: T; onChange: (key: T) => void }) {
+  const { t } = useTranslation()
   return (
-    <div role="tablist" className="flex flex-wrap gap-2">
+    <div role="group" aria-label={t('adminUi.filterResults')} className="flex flex-wrap gap-2">
       {items.map((item) => (
         <button
           key={item.key}
           type="button"
-          role="tab"
-          aria-selected={item.key === value}
+          aria-pressed={item.key === value}
           onClick={() => onChange(item.key)}
           className={cn(
             'flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition',
@@ -137,11 +140,13 @@ export function SelectField({ label, children, className, ...props }: ComponentP
 }
 
 export function TextareaField({ label, error, className, ...props }: ComponentProps<'textarea'> & { label: string; error?: string }) {
+  const inputId = useId()
+  const errorId = `${inputId}-error`
   return (
-    <label className={cn('admin-form block space-y-1', className)}>
+    <label htmlFor={inputId} className={cn('admin-form block space-y-1', className)}>
       <span className="block text-sm font-medium">{label}</span>
-      <textarea aria-invalid={Boolean(error)} className={cn(fieldClass, 'min-h-24 resize-y', error && 'border-danger', className)} {...props} />
-      {error && <span className="block text-sm text-danger">{error}</span>}
+      <textarea id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn(fieldClass, 'min-h-24 resize-y', error && 'border-danger', className)} {...props} />
+      {error && <span id={errorId} className="block text-sm text-danger">{error}</span>}
     </label>
   )
 }
@@ -188,7 +193,7 @@ export function Pagination({ page, pageSize, total, onChange }: { page: number; 
 /** Handles the loading, error and empty states of a list query. */
 export function QueryBoundary<T>({ query, isEmpty, children }: { query: UseQueryResult<T>; isEmpty?: (data: T) => boolean; children: (data: T) => ReactNode }) {
   if (query.isPending) return <LoadingState />
-  if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />
+  if (query.isError) return <ErrorState message={getErrorMessage(query.error, '') || undefined} onRetry={() => void query.refetch()} />
   if (isEmpty?.(query.data)) return <EmptyState />
   return <>{children(query.data)}</>
 }
@@ -200,18 +205,50 @@ export function TableCard({ children }: { children: ReactNode }) {
 /** Modal dialog; with `side` it slides in from the end edge as a drawer. */
 export function Dialog({ open, onClose, title, children, footer, side }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; side?: boolean }) {
   const { t } = useTranslation()
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const onCloseRef = useRef(onClose)
+  const titleId = useId()
+  onCloseRef.current = onClose
   useEffect(() => {
     if (!open) return
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const focusable = () => dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')
+    focusable()?.[0]?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onCloseRef.current()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const elements = focusable()
+      if (!elements?.length) {
+        event.preventDefault()
+        dialogRef.current?.focus()
+        return
+      }
+      const first = elements[0]
+      const last = elements[elements.length - 1]
+      if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      previousFocus?.focus()
+    }
+  }, [open])
   if (!open) return null
   return (
     <div className={cn('admin-modal-backdrop', side ? 'justify-end' : 'items-center justify-center p-4')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={title} className={cn('flex max-h-full w-full flex-col bg-white shadow-xl', side ? 'max-w-xl' : 'max-w-2xl rounded-2xl')}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={cn('flex max-h-full w-full flex-col bg-white shadow-xl', side ? 'max-w-xl' : 'max-w-2xl rounded-2xl')}>
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
-          <h2 className="text-lg font-bold">{title}</h2>
+          <h2 id={titleId} className="text-lg font-bold">{title}</h2>
           <IconButton icon="close" label={t('adminUi.close')} onClick={onClose} />
         </div>
         <div className="flex-1 space-y-4 overflow-y-auto p-5">{children}</div>

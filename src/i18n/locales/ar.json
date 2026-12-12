@@ -454,6 +454,10 @@
   },
   "admin": {
     "console": "لوحة الإدارة",
+    "skipToContent": "انتقل إلى المحتوى الرئيسي",
+    "navigation": "قائمة إدارة النظام",
+    "openNavigation": "افتح قائمة الإدارة",
+    "closeNavigation": "أغلق قائمة الإدارة",
     "backToSite": "العودة للموقع",
     "operations": "العمليات",
     "modules": "وحدات المنصة",

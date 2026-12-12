@@ -2,13 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { z } from 'zod'
 import { getErrorMessage } from '@/api/errors'
 import { Logo } from '@/components/layout/Logo'
 import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import { SubmitButton } from '@/components/ui/SubmitButton'
+import { isAdminToken } from '@/lib/auth'
 import { APP_NAME } from '@/lib/brand'
 import { USE_MOCKS } from '@/lib/mock'
 import { paths } from '@/routes/paths'
@@ -26,7 +27,7 @@ type FormValues = z.infer<typeof schema>
 
 export function SignInPage() {
   const { t } = useTranslation()
-  const { signIn } = useAuth()
+  const { signIn, isAdmin } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
   const navigationState = location.state as {
@@ -46,9 +47,17 @@ export function SignInPage() {
     mutationFn: ({ email, password }: FormValues) => login({ email, password }),
     onSuccess: ({ token, refreshToken }, values) => {
       signIn(token, values.remember, refreshToken)
+      // Admins always land on the admin dashboard; everyone else goes to onboarding or where they came from
+      if (isAdminToken(token)) {
+        void navigate(paths.adminDashboard, { replace: true })
+        return
+      }
       void navigate(registrationComplete ? paths.onboarding : returnTo, { replace: true })
     },
   })
+
+  // An admin who is already signed in has nothing to do on the sign-in page
+  if (isAdmin) return <Navigate to={paths.adminDashboard} replace />
 
   return (
     <div className="mx-auto max-w-[480px]">

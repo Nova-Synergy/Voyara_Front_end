@@ -3,8 +3,8 @@ import { type BackendPagedResult, isRecord, mapEnumValue, normalizePagedResult }
 import { USE_MOCKS, mockResponse as delay, paginate } from '@/lib/mock'
 import type { PagedResult } from '@/types/common'
 
-export type PlaceRequestStatus = 'pending' | 'approved' | 'rejected'
-export type PlaceDecision = 'approve' | 'reject'
+export type PlaceRequestStatus = 'pending' | 'needsRevision' | 'approved' | 'rejected'
+export type PlaceDecision = 'approve' | 'reject' | 'revision'
 export type DecisionReason = 'duplicate' | 'inaccurate' | 'lowQuality' | 'outOfScope' | 'missingInfo'
 
 export interface PlaceRequest {
@@ -56,6 +56,12 @@ interface SuggestionDto {
 }
 
 const REQUEST_STATUSES: readonly PlaceRequestStatus[] = ['pending', 'approved', 'rejected']
+const STATUS_QUERY: Record<PlaceRequestStatus, string | undefined> = {
+  pending: 'Pending',
+  needsRevision: undefined,
+  approved: 'Approved',
+  rejected: 'Rejected',
+}
 
 const mapSuggestion = (row: SuggestionDto): PlaceRequest => {
   const status = mapEnumValue(row.status, REQUEST_STATUSES)
@@ -64,42 +70,49 @@ const mapSuggestion = (row: SuggestionDto): PlaceRequest => {
   return {
     id: row.id,
     name: row.name,
+    category: 'Community suggestion',
+    governorate: '—',
     summary: row.description,
     practicalNotes: row.reason,
     latitude: row.latitude,
     longitude: row.longitude,
     photos,
     photoCount: photos.length,
-    contributorName: row.userId,
+    contributorName: `User ${row.userId.slice(0, 8)}`,
     contributorId: row.userId,
     submittedAt: row.createdAt,
     status,
+    priority: 'normal',
   }
 }
 
 const real = {
   list: async (f: PlaceRequestFilters): Promise<PagedResult<PlaceRequest>> => {
+    const status = f.status === 'all' ? undefined : STATUS_QUERY[f.status]
     const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
-      params: { status: f.status === 'all' ? undefined : f.status, search: f.search || undefined, page: f.page, pageSize: f.pageSize },
+      params: { status, search: f.search.trim() || undefined, page: f.page, pageSize: f.pageSize },
     })
     return normalizePagedResult<SuggestionDto, PlaceRequest>(data, '/admin/place-suggestions', mapSuggestion)
   },
   counts: async () => {
     const statuses: Array<PlaceRequestStatus | 'all'> = ['pending', 'approved', 'rejected', 'all']
     const entries = await Promise.all(statuses.map(async (status) => {
+      const queryStatus = status === 'all' ? undefined : STATUS_QUERY[status]
       const { data } = await api.get<BackendPagedResult<SuggestionDto>>('/admin/place-suggestions', {
-        params: { status: status === 'all' ? undefined : status, page: 1, pageSize: 1 },
+        params: { status: queryStatus, page: 1, pageSize: 1 },
       })
       if (!isRecord(data) || typeof data.totalCount !== 'number') {
         throw new Error('Unexpected response structure from /admin/place-suggestions')
       }
       return [status, data.totalCount] as const
     }))
-    return Object.fromEntries(entries) as PlaceRequestCounts
+    const counts = Object.fromEntries(entries) as Partial<PlaceRequestCounts>
+    return { all: counts.all ?? 0, pending: counts.pending ?? 0, needsRevision: 0, approved: counts.approved ?? 0, rejected: counts.rejected ?? 0 }
   },
   decide: async ({ id, decision, reason, message }: PlaceDecisionInput) => {
     if (decision === 'approve') await api.post(`/admin/place-suggestions/${id}/approve`)
-    else await api.post(`/admin/place-suggestions/${id}/reject`, { reason: [reason, message].filter(Boolean).join(': ') })
+    else if (decision === 'reject') await api.post(`/admin/place-suggestions/${id}/reject`, { reason: [reason, message].filter(Boolean).join(': ') })
+    else throw new Error('The place suggestions API has no "request revision" action. Reject the suggestion with a reason instead.')
   },
 }
 
@@ -135,12 +148,12 @@ const mock = {
     return delay(paginate(rows, f.page, f.pageSize))
   },
   counts: () => {
-    const counts: PlaceRequestCounts = { all: mockRequests.length, pending: 0, approved: 0, rejected: 0 }
+    const counts: PlaceRequestCounts = { all: mockRequests.length, pending: 0, needsRevision: 0, approved: 0, rejected: 0 }
     mockRequests.forEach((r) => counts[r.status]++)
     return delay(counts)
   },
   decide: ({ id, decision }: PlaceDecisionInput) => {
-    const next = { approve: 'approved', reject: 'rejected' } as const
+    const next: Record<PlaceDecision, PlaceRequestStatus> = { approve: 'approved', reject: 'rejected', revision: 'needsRevision' }
     mockRequests = mockRequests.map((r) => (r.id === id ? { ...r, status: next[decision] } : r))
     return delay(undefined)
   },

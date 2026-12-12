@@ -8,9 +8,12 @@ export const useReviews = (filters: ReviewFilters) =>
 
 export const useReviewCounts = () => useQuery({ queryKey: [...KEY, 'counts'], queryFn: reviewsApi.counts })
 
-function useReviewMutation<V>(fn: (v: V) => Promise<unknown>) {
+function useReviewMutation<V, R = unknown>(fn: (v: V) => Promise<R>) {
   const queryClient = useQueryClient()
   return useMutation({ mutationFn: fn, onSuccess: () => queryClient.invalidateQueries({ queryKey: KEY }) })
 }
 
 export const useReviewDecision = () => useReviewMutation((v: { id: string; action: ReviewAction; note: string }) => reviewsApi.decide(v.id, v.action, v.note))
+export const useApproveReviews = () => useReviewMutation((ids: string[]) => reviewsApi.approveMany(ids))
+export const useDeleteReview = () => useReviewMutation((id: string) => reviewsApi.remove(id))
+export const useAutoClassify = () => useReviewMutation(() => reviewsApi.autoClassify())
