@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import { getErrorMessage } from '@/api/errors'
 import { LoadingState } from '@/components/feedback/States'
@@ -9,7 +10,8 @@ import fallbackImage from '@/features/favorites/assets/philae.jpg'
 import { useAddFavorite, useFavorites, useRemoveFavorite } from '@/features/favorites/hooks/useFavorites'
 import { useAddStop, useJourney } from '@/features/journey/hooks/useJourney'
 import { paths } from '@/routes/paths'
-import { destinations, type Destination } from './DestinationsPage'
+import { type Destination } from './DestinationsPage'
+import { getDestination } from '../api/destinations'
 
 const aliases: Record<string, string> = { 'valley-kings': 'valley-of-the-kings' }
 
@@ -50,8 +52,26 @@ function DestinationNotFound() {
 export function DestinationDetailsPage() {
   const { id = '' } = useParams()
   const destinationId = aliases[id] ?? id
-  const destination = destinations.find((item) => item.id === destinationId)
-  if (!destination) return <DestinationNotFound />
+  const query = useQuery({
+    queryKey: ['destination', destinationId],
+    queryFn: () => getDestination(destinationId),
+    enabled: Boolean(destinationId),
+  })
+  if (query.isPending) return <LoadingState />
+  if (query.isError) return <DestinationNotFound />
+  const dto = query.data
+  const destination: Destination = {
+    id: dto.id,
+    name: dto.name || 'Destination',
+    city: '',
+    category: 'Ancient Temples',
+    rating: dto.averageRating ?? 0,
+    reviews: dto.reviewCount ?? 0,
+    price: 0,
+    open: dto.status !== 'Archived',
+    image: dto.coverImageUrl || fallbackImage,
+    description: dto.description || '',
+  }
   return <DestinationDetails key={destination.id} destination={destination} />
 }
 
@@ -71,7 +91,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
   const isFavorite = favoriteQuery.data?.some((place) => place.id === destination.id) ?? false
   const hasJourneyStop = journey.data?.days.some((day) => day.stops.some((stop) => stop.id === destination.id || stop.name === destination.name)) ?? false
   const isFavoritePending = addFavorite.isPending || removeFavorite.isPending
-  const nearby = destinations.filter((item) => item.city === destination.city && item.id !== destination.id).slice(0, 3)
+  const nearby: Destination[] = []
   const gallery = [destination.image, nearby[0]?.image ?? destination.image, nearby[1]?.image ?? destination.image]
   const isKarnak = destination.id === 'karnak'
   const reviewCount = destination.reviews

@@ -44,8 +44,8 @@ export function SignInPage() {
   })
   const mutation = useMutation({
     mutationFn: ({ email, password }: FormValues) => login({ email, password }),
-    onSuccess: ({ token }, values) => {
-      signIn(token, values.remember)
+    onSuccess: ({ token, refreshToken }, values) => {
+      signIn(token, values.remember, refreshToken)
       void navigate(registrationComplete ? paths.onboarding : returnTo, { replace: true })
     },
   })

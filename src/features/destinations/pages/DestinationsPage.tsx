@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import fallbackImage from '@/features/favorites/assets/philae.jpg'
 import { paths } from '@/routes/paths'
+import { getDestinations } from '../api/destinations'
 
 export type DestinationCategory =
   | 'Ancient Temples'
@@ -217,6 +219,26 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
   const [showPriceDemo, setShowPriceDemo] = useState(false)
   const [pricePhoto, setPricePhoto] = useState<File | null>(null)
   const [priceMessage, setPriceMessage] = useState('')
+  const destinationQuery = useQuery({
+    queryKey: ['destinations', appliedQuery, page],
+    queryFn: () => getDestinations({
+      searchTerm: appliedQuery || undefined,
+      page,
+      pageSize,
+    }),
+  })
+  const liveDestinations: Destination[] = (destinationQuery.data?.items ?? []).map((item) => ({
+    id: item.id,
+    name: item.name || 'Destination',
+    city: '',
+    category: 'Ancient Temples',
+    rating: item.averageRating ?? 0,
+    reviews: item.reviewCount ?? 0,
+    price: 0,
+    open: item.status !== 'Archived',
+    image: item.coverImageUrl || fallbackImage,
+    description: item.description || '',
+  }))
 
   useEffect(() => {
     if (!selectedStay && !showPriceDemo) return
@@ -231,25 +253,24 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
   }, [selectedStay, showPriceDemo])
 
   const filteredDestinations = useMemo(() => {
-    const search = appliedQuery.trim().toLocaleLowerCase()
-    const filtered = destinations.filter((destination) => {
-      const matchesQuery = !search || `${destination.name} ${destination.city} ${destination.category}`.toLocaleLowerCase().includes(search)
-      const matchesCategory = category === 'All Places' || destination.category === category
-      return matchesQuery && matchesCategory
-    })
+    // The backend already applied the search term, so only the category pill is filtered here.
+    // (Filtering by text again hid every result: live items have no city, so "Quick Cities" always came back empty.)
+    const filtered = liveDestinations.filter((destination) => category === 'All Places' || destination.category === category)
 
     return [...filtered].sort((a, b) => {
       if (sort === 'price-asc') return a.price - b.price
       if (sort === 'popular') return b.reviews - a.reviews
       return b.rating - a.rating
     })
-  }, [appliedQuery, category, sort])
+  }, [category, sort, liveDestinations])
 
-  const pageCount = Math.ceil(filteredDestinations.length / pageSize)
-  const pageItems = filteredDestinations.slice((page - 1) * pageSize, page * pageSize)
+  // The backend already returns exactly one page, so do not slice it again (that made page 2+ empty).
+  const totalCount = destinationQuery.data?.totalCount ?? filteredDestinations.length
+  const pageCount = Math.max(1, Math.ceil(totalCount / pageSize))
+  const pageItems = filteredDestinations
   const visibleNearby = nearbyPlaces.filter((place) => place.type === activeNearby)
-  const resultStart = filteredDestinations.length === 0 ? 0 : (page - 1) * pageSize + 1
-  const resultEnd = Math.min(page * pageSize, filteredDestinations.length)
+  const resultStart = pageItems.length === 0 ? 0 : (page - 1) * pageSize + 1
+  const resultEnd = pageItems.length === 0 ? 0 : resultStart + pageItems.length - 1
 
   function applySearch(value = query) {
     setQuery(value)
@@ -398,7 +419,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-outline-variant/50 pt-4 sm:flex-row">
           <p className="text-body-md text-on-surface-variant" aria-live="polite">
-            Showing <strong className="text-on-surface">{resultStart}–{resultEnd}</strong> of <strong className="text-on-surface">{filteredDestinations.length}</strong> places
+            Showing <strong className="text-on-surface">{resultStart}–{resultEnd}</strong> of <strong className="text-on-surface">{totalCount}</strong> places
           </p>
           {pageCount > 1 && (
             <nav aria-label="Destination pages" className="flex items-center gap-1.5">

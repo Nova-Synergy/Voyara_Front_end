@@ -1,4 +1,73 @@
 {
+  "adminUsers": {
+    "title": "User Management",
+    "description": "Manage access, identities and permissions across the platform.",
+    "search": "Search name or email",
+    "allRoles": "All roles",
+    "filters": "Filters",
+    "clear": "Clear filters",
+    "status": "Account status",
+    "allStatuses": "All statuses",
+    "nationality": "Nationality code",
+    "nationalityHint": "Two letters, e.g. EG",
+    "registeredFrom": "Registered from",
+    "registeredTo": "Registered to",
+    "dateRangeInvalid": "The end date cannot be earlier than the start date.",
+    "col": {
+      "user": "User",
+      "email": "Email address",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "view": "View user"
+    },
+    "active": "Active",
+    "inactive": "Deactivated",
+    "verified": "Verified",
+    "unverified": "Not verified",
+    "noRole": "No role",
+    "role": {
+      "Tourist": "Tourist",
+      "TourGuide": "Tour guide",
+      "Admin": "Admin"
+    },
+    "roleHint": {
+      "Tourist": "Browse, plan trips, review and request guides.",
+      "TourGuide": "Receive and manage guide requests.",
+      "Admin": "Full operational access across the platform."
+    },
+    "loading": "Loading users…",
+    "empty": "No matching records found.",
+    "loadFailed": "Users could not be loaded.",
+    "retry": "Try again",
+    "showing": "Showing {{from}} to {{to}} of {{total}} users",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {{page}}",
+    "drawer": {
+      "accountId": "Account ID: {{id}}",
+      "close": "Close",
+      "accountState": "Account state",
+      "email": "Email address",
+      "emailVerified": "Email verification",
+      "registered": "Registered",
+      "nationality": "Nationality",
+      "language": "Preferred language",
+      "notSupplied": "Not supplied",
+      "roles": "Role assignment",
+      "cancel": "Cancel",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "loadFailed": "The user could not be loaded.",
+      "selfNote": "This is your own account: you cannot deactivate it.",
+      "noChanges": "No changes to save"
+    },
+    "saved": "User updated",
+    "saveFailed": "The changes could not be saved."
+  },
+  "adminAccount": {
+    "role": "Administrator"
+  },
   "adminUi": {
     "exportCsv": "Export CSV",
     "close": "Close",

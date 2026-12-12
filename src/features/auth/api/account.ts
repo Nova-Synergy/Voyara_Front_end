@@ -8,7 +8,7 @@ export async function register(request: RegisterRequest): Promise<LoginResponse 
   return data
 }
 
-export async function requestPasswordReset(email: string): Promise<void> {
+export async function requestPasswordReset(_email: string): Promise<void> {
   if (USE_MOCKS) return mockResponse(undefined)
   throw new Error('Password reset is not available in the supplied Swagger API.')
 }

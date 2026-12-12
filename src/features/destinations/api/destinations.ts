@@ -20,6 +20,10 @@ export interface BackendDestination {
   id: string
   name?: string
   description?: string
+  coverImageUrl?: string
+  averageRating?: number
+  reviewCount?: number
+  popularityScore?: number
   cityId?: string
   categoryId?: string
   latitude?: number

@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       // In development every /api request is forwarded to the .NET backend (no CORS setup needed)
-      proxy: { '/api': { target: env.BACKEND_URL || 'http://localhost:5000', changeOrigin: true, secure: false } },
+      proxy: { '/api': { target: env.BACKEND_URL || 'http://localhost:5010', changeOrigin: true, secure: false } },
     },
   }
 })

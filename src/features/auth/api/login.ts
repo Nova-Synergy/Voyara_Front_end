@@ -16,6 +16,6 @@ export async function login(request: LoginRequest): Promise<LoginResponse> {
     }
     return mockResponse({ token: 'mock-token' })
   }
-  const { data } = await api.post<{ accessToken: string }>('/auth/login', request)
-  return { token: data.accessToken }
+  const { data } = await api.post<{ accessToken: string; refreshToken: string }>('/auth/login', request)
+  return { token: data.accessToken, refreshToken: data.refreshToken }
 }

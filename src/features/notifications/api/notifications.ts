@@ -24,7 +24,7 @@ let sample: AppNotification[] = [
 
 export async function getNotifications(): Promise<AppNotification[]> {
   if (USE_MOCKS) return mockResponse(sample)
-  const { data } = await api.get<NotificationPage>('/notifications', { params: { page: 0, pageSize: 100 } })
+  const { data } = await api.get<NotificationPage>('/notifications', { params: { page: 1, pageSize: 100 } })
   return data.items.map(({ id, title, body, isRead, createdAt }) => ({
     id,
     type: 'general',

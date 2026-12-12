@@ -21,11 +21,12 @@ const iconButtonClass = 'relative flex size-9 items-center justify-center rounde
 export function Navbar() {
   const { t } = useTranslation()
   const { pathname, key } = useLocation()
-  const { isAuthenticated, signOut } = useAuth()
+  const { isAuthenticated, isAdmin, signOut } = useAuth()
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null)
   const isMenuOpen = menuOpenedAt === key
-  // Same query as the Profile page, so a name or photo change shows here too
-  const { data: profile } = useProfile(isAuthenticated)
+  // Same query as the Profile page, so a name or photo change shows here too.
+  // /profile is tourist-only on the backend, so an admin account would only get a 403 here on every page.
+  const { data: profile } = useProfile(isAuthenticated && !isAdmin)
 
   const expertLinks = expertsMenu.map((item) => (
     <Link key={item.to} to={item.to} className={menuItemClass}>

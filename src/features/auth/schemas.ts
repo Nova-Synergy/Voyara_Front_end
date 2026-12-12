@@ -9,3 +9,5 @@ export const newPasswordField = z
   .regex(/[a-z]/, 'acc.errors.passwordRules')
   .regex(/[A-Z]/, 'acc.errors.passwordRules')
   .regex(/\d/, 'acc.errors.passwordRules')
+  // The backend (ASP.NET Identity defaults) also requires a non-alphanumeric character
+  .regex(/[^a-zA-Z0-9]/, 'acc.errors.passwordRules')

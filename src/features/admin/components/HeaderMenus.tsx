@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { useAuth } from '@/features/auth/context'
-import { MOCK_ADMIN_ACCOUNT } from '@/features/auth/mockAdmin'
 import { cn } from '@/lib/cn'
 import { formatRelative } from '@/lib/date'
 import { paths } from '@/routes/paths'
 import { initialAdminNotifications } from '../mock/adminMockData'
+import { useCurrentAdmin } from '../hooks/useUsers'
 import type { AdminNotification } from '../types'
 
 interface PopoverProps {
@@ -136,6 +136,10 @@ export function AdminAccountMenu() {
   const { t } = useTranslation()
   const { signOut } = useAuth()
   const navigate = useNavigate()
+  // Identity comes from the signed-in account (GET /users/me), not from a hard-coded demo profile
+  const me = useCurrentAdmin()
+  const displayName = me.data?.fullName ?? me.data?.email ?? ''
+  const initials = displayName.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'A'
 
   return (
     <HeaderPopover
@@ -144,10 +148,10 @@ export function AdminAccountMenu() {
       panelClassName="absolute end-0 top-full mt-2 w-64"
       trigger={
         <>
-          <span className="flex size-8 items-center justify-center rounded-full bg-[#0e696b] text-xs font-bold text-white">{MOCK_ADMIN_ACCOUNT.initials}</span>
+          <span className="flex size-8 items-center justify-center rounded-full bg-[#0e696b] text-xs font-bold text-white">{initials}</span>
           <span className="hidden flex-col text-start md:flex">
-            <span className="text-xs font-semibold leading-tight text-[#0f172a]">{MOCK_ADMIN_ACCOUNT.displayName}</span>
-            <span className="text-[11px] leading-tight text-[#475569]">Super Admin</span>
+            <span className="text-xs font-semibold leading-tight text-[#0f172a]">{displayName}</span>
+            <span className="text-[11px] leading-tight text-[#475569]">{t('adminAccount.role')}</span>
           </span>
         </>
       }
@@ -155,10 +159,10 @@ export function AdminAccountMenu() {
       {(close) => (
         <div role="menu">
           <div className="flex items-center gap-3 border-b border-[#f1f5f9] px-4 py-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0e696b] text-sm font-bold text-white">{MOCK_ADMIN_ACCOUNT.initials}</span>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0e696b] text-sm font-bold text-white">{initials}</span>
             <span className="min-w-0">
-              <b className="block truncate text-sm text-[#0f172a]">{MOCK_ADMIN_ACCOUNT.displayName}</b>
-              <small className="block truncate text-xs text-[#475569]">Super Admin</small>
+              <b className="block truncate text-sm text-[#0f172a]">{displayName}</b>
+              <small className="block truncate text-xs text-[#475569]">{me.data?.email ?? t('adminAccount.role')}</small>
             </span>
           </div>
           <div className="py-1.5">
