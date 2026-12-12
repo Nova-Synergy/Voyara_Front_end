@@ -1,4 +1,3 @@
-import { api } from '@/api/client'
 import { USE_MOCKS, mockResponse as delay } from '@/lib/mock'
 
 export const RULE_CATEGORIES = ['photography', 'dressCode', 'religious', 'legal', 'behavioral'] as const
@@ -31,13 +30,13 @@ export interface CultureRule {
 
 export type CultureRuleInput = Omit<CultureRule, 'id'>
 
-/** Assumed backend contract: adjust here once the .NET endpoints are final. */
+const unavailable = (): never => { throw new Error('Culture rule admin forms do not match the backend rule and translation model; this screen is unavailable until the form is aligned.') }
 const real = {
-  list: () => api.get<CultureRule[]>('/admin/culture-rules').then((r) => r.data),
-  create: (input: CultureRuleInput) => api.post<CultureRule>('/admin/culture-rules', input).then((r) => r.data),
-  update: (id: string, input: CultureRuleInput) => api.put<CultureRule>(`/admin/culture-rules/${id}`, input).then((r) => r.data),
-  setStatus: (id: string, status: RuleStatus) => api.patch(`/admin/culture-rules/${id}/status`, { status }).then(() => undefined),
-  markReviewed: (id: string) => api.post(`/admin/culture-rules/${id}/review`).then(() => undefined),
+  list: (): Promise<CultureRule[]> => Promise.reject(unavailable()),
+  create: (_input: CultureRuleInput): Promise<CultureRule> => Promise.reject(unavailable()),
+  update: (_id: string, _input: CultureRuleInput): Promise<CultureRule> => Promise.reject(unavailable()),
+  setStatus: (_id: string, _status: RuleStatus): Promise<void> => Promise.reject(unavailable()),
+  markReviewed: (_id: string): Promise<void> => Promise.reject(unavailable()),
 }
 
 const rule = (n: number, title: string, reference: string, category: RuleCategory, scope: RuleScope, scopeTarget: string, lastReviewed: string, authority: string, touristSummary: string, fullText: string): CultureRule => ({

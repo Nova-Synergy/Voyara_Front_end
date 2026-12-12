@@ -14,6 +14,3 @@ function useReviewMutation<V>(fn: (v: V) => Promise<unknown>) {
 }
 
 export const useReviewDecision = () => useReviewMutation((v: { id: string; action: ReviewAction; note: string }) => reviewsApi.decide(v.id, v.action, v.note))
-export const useApproveReviews = () => useReviewMutation((ids: string[]) => reviewsApi.approveMany(ids))
-export const useDeleteReview = () => useReviewMutation((id: string) => reviewsApi.remove(id))
-export const useAutoClassify = () => useReviewMutation(() => reviewsApi.autoClassify())

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { getErrorMessage } from '@/api/errors'
+import { useAuth } from '@/features/auth/context'
 import { ErrorState, LoadingState } from '@/components/feedback/States'
 import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
@@ -18,12 +19,14 @@ const MAX_LENGTH = 1000
 
 export function GuideChatPage() {
   const { t, i18n } = useTranslation()
+  const { userId } = useAuth()
   const { id = '' } = useParams()
   const request = useRequestForGuide(id, true)
   const accepted = request.data?.status === 'accepted'
-  // Chatting opens only after the guide accepts, so nothing is read before that
-  const messages = useMessages(id, accepted)
-  const send = useSendMessage(id)
+  const threadId = request.data?.chatThreadId ?? ''
+  // Backend chat routes are keyed by the accepted request's thread ID, never the guide profile ID.
+  const messages = useMessages(threadId, accepted, userId)
+  const send = useSendMessage(threadId)
   const [text, setText] = useState('')
   const [expanded, setExpanded] = useState(false)
 
@@ -45,6 +48,8 @@ export function GuideChatPage() {
       </div>
     )
   }
+
+  if (!current.chatThreadId) return <ErrorState onRetry={() => void request.refetch()} />
 
   const submit = (event: FormEvent) => {
     event.preventDefault()

@@ -4,15 +4,21 @@ import {
   Badge, Button, Dialog, FilterBar, Icon, IconButton, PageHeader, QueryBoundary, SearchBox, SelectField, StatCard, TableCard, tdClass, thClass,
 } from '@/components/admin/AdminUi'
 import { getErrorMessage } from '@/api/errors'
+import { USE_MOCKS } from '@/lib/mock'
 import { formatDate } from '@/lib/format'
 import { RULE_CATEGORIES, RULE_SCOPES, RULE_STATUSES, type CultureRule, type RuleCategory, type RuleScope, type RuleStatus } from '../api/cultureRules'
 import { RuleForm } from '../components/RuleForm'
 import { useCultureRules, useMarkRuleReviewed, useSaveRule, useSetRuleStatus } from '../hooks/useCultureRules'
+import { LiveCultureRulesPage } from './LiveCultureRulesPage'
 
 const tones = { active: 'success', draft: 'gold', archived: 'neutral' } as const
 const scopeIcons = { country: 'public', city: 'location_city', specific: 'pin_drop' } as const
 
 export function CultureRulesPage() {
+  return USE_MOCKS ? <MockCultureRulesPage /> : <LiveCultureRulesPage />
+}
+
+function MockCultureRulesPage() {
   const { t } = useTranslation()
   const query = useCultureRules()
   const save = useSaveRule()

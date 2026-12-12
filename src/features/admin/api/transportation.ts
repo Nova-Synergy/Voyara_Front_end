@@ -1,4 +1,3 @@
-import { api } from '@/api/client'
 import { USE_MOCKS, mockResponse as delay } from '@/lib/mock'
 
 export const TRANSIT_TYPES = ['metro', 'bus', 'taxi', 'rideHail', 'boat', 'private', 'tram'] as const
@@ -24,11 +23,11 @@ export interface TransitEntry {
 
 export type TransitInput = Omit<TransitEntry, 'id'>
 
-/** Assumed backend contract: adjust here once the .NET endpoints are final. */
+const unavailable = (): never => { throw new Error('Transportation admin data uses fields the backend does not provide; this screen is unavailable until its form is aligned.') }
 const real = {
-  list: () => api.get<TransitEntry[]>('/admin/transportation').then((r) => r.data),
-  create: (input: TransitInput) => api.post<TransitEntry>('/admin/transportation', input).then((r) => r.data),
-  update: (id: string, input: TransitInput) => api.put<TransitEntry>(`/admin/transportation/${id}`, input).then((r) => r.data),
+  list: (): Promise<TransitEntry[]> => Promise.reject(unavailable()),
+  create: (_input: TransitInput): Promise<TransitEntry> => Promise.reject(unavailable()),
+  update: (_id: string, _input: TransitInput): Promise<TransitEntry> => Promise.reject(unavailable()),
 }
 
 let mockEntries: TransitEntry[] = [

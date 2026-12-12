@@ -2,6 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
+import { useQuery } from '@tanstack/react-query'
+import { getDestinations } from '@/features/destinations/api/destinations'
 import { getErrorMessage } from '@/api/errors'
 import { SubmitButton } from '@/components/ui/SubmitButton'
 import { cn } from '@/lib/cn'
@@ -9,7 +11,7 @@ import { useAddStop } from '../hooks/useJourney'
 
 const schema = z
   .object({
-    name: z.string().trim().min(1, 'acc.errors.required').max(80, 'journey.errors.name'),
+    destinationId: z.string().uuid('acc.errors.required'),
     startTime: z.string().min(1, 'acc.errors.required'),
     endTime: z.string().min(1, 'acc.errors.required'),
   })
@@ -21,15 +23,17 @@ const box = 'h-11 w-full rounded-lg border border-outline-variant bg-surface-con
 interface Props {
   journeyId: string
   dayId: string
+  dayNumber: number
   onClose: () => void
 }
 
-export function AddStopForm({ journeyId, dayId, onClose }: Props) {
+export function AddStopForm({ journeyId, dayId, dayNumber, onClose }: Props) {
   const { t } = useTranslation()
   const mutation = useAddStop(journeyId)
+  const destinations = useQuery({ queryKey: ['destinations', 'journey-stop-options'], queryFn: () => getDestinations({ page: 1, pageSize: 100 }) })
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', startTime: '09:00', endTime: '10:00' },
+    defaultValues: { destinationId: '', startTime: '09:00', endTime: '10:00' },
   })
   const error = (message?: string) => message && <p role="alert" className="mt-1 text-xs text-danger">{t(message)}</p>
 
@@ -38,14 +42,18 @@ export function AddStopForm({ journeyId, dayId, onClose }: Props) {
       noValidate
       aria-label={t('journey.addStop.title')}
       className="space-y-4 rounded-2xl bg-surface-container-low p-4 sm:p-5"
-      onSubmit={handleSubmit((input) => mutation.mutate({ dayId, input }, { onSuccess: onClose }))}
+      onSubmit={handleSubmit((input) => mutation.mutate({ dayId, dayNumber, input: { ...input, name: destinations.data?.items.find((item) => item.id === input.destinationId)?.name ?? '' } }, { onSuccess: onClose }))}
     >
       <h3 className="text-headline-sm text-on-surface">{t('journey.addStop.title')}</h3>
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
         <label className="block text-xs font-semibold">
           {t('journey.addStop.name')}
-          <input type="text" dir="auto" placeholder={t('journey.addStop.namePlaceholder')} className={cn(box, 'mt-1 font-normal')} {...register('name')} />
-          {error(errors.name?.message)}
+          <select disabled={destinations.isPending} className={cn(box, 'mt-1 font-normal')} {...register('destinationId')}>
+            <option value="">{t('journey.addStop.namePlaceholder')}</option>
+            {(destinations.data?.items ?? []).map((item) => <option key={item.id} value={item.id}>{item.name ?? item.id}</option>)}
+          </select>
+          {destinations.isError && <p role="alert" className="mt-1 text-xs text-danger">{t('common.error')}</p>}
+          {error(errors.destinationId?.message)}
         </label>
         <label className="block text-xs font-semibold">
           {t('journey.addStop.start')}

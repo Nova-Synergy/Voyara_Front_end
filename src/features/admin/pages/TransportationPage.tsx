@@ -6,14 +6,20 @@ import {
 import { getErrorMessage } from '@/api/errors'
 import { downloadCsv } from '@/lib/download'
 import { formatNumber } from '@/lib/format'
+import { USE_MOCKS } from '@/lib/mock'
 import { TRANSIT_CITIES, TRANSIT_TYPES, type TransitCity, type TransitEntry, type TransitType } from '../api/transportation'
 import { TransitForm } from '../components/TransitForm'
 import { useSaveTransit, useTransportation } from '../hooks/useTransportation'
+import { LiveTransportationPage } from './LiveTransportationPage'
 
 const typeIcons: Record<TransitType, string> = { metro: 'train', bus: 'directions_bus', taxi: 'local_taxi', rideHail: 'local_taxi', boat: 'sailing', private: 'airport_shuttle', tram: 'tram' }
 type StatusFilter = 'all' | 'active' | 'inactive'
 
 export function TransportationPage() {
+  return USE_MOCKS ? <MockTransportationPage /> : <LiveTransportationPage />
+}
+
+function MockTransportationPage() {
   const { t } = useTranslation()
   const query = useTransportation()
   const save = useSaveTransit()

@@ -12,7 +12,7 @@ export const useJourney = (id?: string, enabled = true) => useQuery({
 export function useAddStop(journeyId: string) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: ({ dayId, input }: { dayId: string; input: { name: string; startTime: string; endTime: string } }) => addStop(journeyId, dayId, input),
+    mutationFn: ({ dayId, dayNumber, input }: { dayId: string; dayNumber: number; input: { destinationId: string; name: string; startTime: string; endTime: string } }) => addStop(journeyId, dayId, dayNumber, input),
     onSuccess: (journey) => {
       client.setQueryData(journeyKey, journey)
       if (journeyId) client.setQueryData([...journeyKey, journeyId], journey)
@@ -28,20 +28,20 @@ export function useAddDay(journeyId: string) {
   })
 }
 
-export function useRemoveStop() {
+export function useRemoveStop(journeyId: string) {
   const client = useQueryClient()
-  return useMutation({ mutationFn: removeStop, onSuccess: () => client.invalidateQueries({ queryKey: journeyKey }) })
+  return useMutation({ mutationFn: (itemId: string) => removeStop(journeyId, itemId), onSuccess: () => client.invalidateQueries({ queryKey: journeyKey }) })
 }
 
-export function useRegenerateJourney() {
+export function useRegenerateJourney(journeyId: string) {
   const client = useQueryClient()
-  return useMutation({ mutationFn: regenerateJourney, onSuccess: (journey) => client.setQueryData(journeyKey, journey) })
+  return useMutation({ mutationFn: (prompt: string) => regenerateJourney(journeyId, prompt), onSuccess: (journey) => client.setQueryData(journeyId ? [...journeyKey, journeyId] : journeyKey, journey) })
 }
 
 export function useRegenerate(journeyId: string) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (prompt: string) => regenerateJourney(prompt),
+    mutationFn: (prompt: string) => regenerateJourney(journeyId, prompt),
     onSuccess: (journey) => client.setQueryData(journeyId ? [...journeyKey, journeyId] : journeyKey, journey),
   })
 }

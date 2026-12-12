@@ -108,6 +108,8 @@ export interface GuideRequest {
   note: string
   status: RequestStatus
   createdAt: string
+  /** Available only from the authorized request detail response after acceptance. */
+  chatThreadId?: string | null
 }
 
 export interface CreateGuideRequest {
@@ -139,12 +141,15 @@ export interface GuideDocument {
   url: string | null
 }
 
-export interface AdminGuide extends Guide {
-  documents: GuideDocument[]
+export type AdminGuide = Pick<Guide, 'id' | 'name' | 'status'> & Partial<Omit<Guide, 'id' | 'name' | 'status'>> & {
+  userId?: string
+  cityId?: string
+  submittedAt?: string | null
+  documents?: GuideDocument[]
   /** Short text from the moderation and incident log. Null when the guide has none. */
-  incidentNote: string | null
+  incidentNote?: string | null
   /** Why the guide was suspended or rejected */
-  statusReason: string | null
+  statusReason?: string | null
 }
 
 export interface AdminGuideFilters {
@@ -163,7 +168,7 @@ export interface AdminGuideStats {
 }
 
 export interface AdminGuideListResult extends PagedResult<AdminGuide> {
-  stats: AdminGuideStats
+  stats?: AdminGuideStats
 }
 
 export interface UpdateGuideStatus {

@@ -6,6 +6,7 @@ import { getErrorMessage } from '@/api/errors'
 import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import { paths } from '@/routes/paths'
+import { USE_MOCKS } from '@/lib/mock'
 import { useAddStop, useJourney } from '@/features/journey/hooks/useJourney'
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024
@@ -119,7 +120,9 @@ export function FairPricePage() {
     addStop.mutate(
       {
         dayId: day.id,
+        dayNumber: 1,
         input: {
+          destinationId: '',
           name: t('fairPrice.savedStopName'),
           startTime,
           endTime,
@@ -330,7 +333,7 @@ export function FairPricePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/50 pt-4">
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={saveToJourney} disabled={addStop.isPending || journeyQuery.isPending} className="flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary-container disabled:cursor-wait disabled:opacity-60">
+                <button type="button" onClick={saveToJourney} disabled={!USE_MOCKS || addStop.isPending || journeyQuery.isPending} title={!USE_MOCKS ? 'This sample price reference is not a catalog destination.' : undefined} className="flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary-container disabled:cursor-wait disabled:opacity-60">
                   <Icon name="bookmark_add" className="text-[18px]!" />
                   {t(addStop.isPending ? 'fairPrice.saving' : 'fairPrice.save')}
                 </button>

@@ -9,9 +9,9 @@ import { formatDate } from '@/lib/format'
 import type { DecisionReason, PlaceDecision, PlaceRequest, PlaceRequestStatus } from '../api/placeRequests'
 import { usePlaceDecision, usePlaceRequestCounts, usePlaceRequests } from '../hooks/usePlaceRequests'
 
-const TABS: Array<PlaceRequestStatus | 'all'> = ['all', 'pending', 'needsRevision', 'approved']
+const TABS: Array<PlaceRequestStatus | 'all'> = ['all', 'pending', 'approved', 'rejected']
 const REASONS: DecisionReason[] = ['duplicate', 'inaccurate', 'lowQuality', 'outOfScope', 'missingInfo']
-const tones = { pending: 'gold', needsRevision: 'brand', approved: 'success', rejected: 'danger' } as const
+const tones = { pending: 'gold', approved: 'success', rejected: 'danger' } as const
 const PAGE_SIZE = 5
 
 export function PlaceRequestsPage() {
@@ -78,7 +78,7 @@ export function PlaceRequestsPage() {
                           {request.priority === 'high' && <Badge tone="danger">{t('adminPlaces.highPriority')}</Badge>}
                         </p>
                         <h3 className="mt-1 text-base font-bold">{request.name}</h3>
-                        <p className="text-sm text-muted">{t('adminPlaces.governorate')}: {request.governorate} · {formatDate(request.submittedAt, true)}</p>
+                        <p className="text-sm text-muted">{request.governorate ? `${t('adminPlaces.governorate')}: ${request.governorate} · ` : ''}{request.submittedAt ? formatDate(request.submittedAt, true) : '—'}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
                         <span className="flex items-center gap-1"><Icon name="account_circle" className="text-[18px]!" />{request.contributorName} ({request.contributorId})</span>
@@ -103,7 +103,6 @@ export function PlaceRequestsPage() {
         footer={active && (
           mode === null ? (
             <>
-              <Button variant="outline" onClick={() => setMode('revision')}>{t('adminPlaces.requestRevision')}</Button>
               <Button variant="danger" onClick={() => setMode('reject')}>{t('adminPlaces.reject')}</Button>
               <Button variant="secondary" isLoading={decision.isPending} onClick={() => submit(active, 'approve')}>
                 <Icon name="check_circle" className="me-1 align-middle text-[18px]!" />{t('adminPlaces.approveIndex')}
@@ -121,7 +120,7 @@ export function PlaceRequestsPage() {
           <>
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone={tones[active.status]}>{t(`adminPlaces.status.${active.status}`)}</Badge>
-              <Badge tone="neutral">{active.category}</Badge>
+              {active.category && <Badge tone="neutral">{active.category}</Badge>}
               <span className="font-mono text-xs text-muted">#{active.id}</span>
             </div>
             {active.photos.length > 0 ? (
@@ -130,10 +129,10 @@ export function PlaceRequestsPage() {
               <p className="flex items-center gap-2 rounded-lg bg-sand p-3 text-sm text-muted"><Icon name="photo_library" />{t('adminPlaces.assets', { count: active.photoCount })}</p>
             )}
             <dl className="grid grid-cols-2 gap-3 text-sm">
-              <div><dt className="text-xs text-muted">{t('adminPlaces.governorate')}</dt><dd className="font-medium">{active.governorate}</dd></div>
+              {active.governorate && <div><dt className="text-xs text-muted">{t('adminPlaces.governorate')}</dt><dd className="font-medium">{active.governorate}</dd></div>}
               <div><dt className="text-xs text-muted">{t('adminPlaces.coordinates')}</dt><dd className="font-medium">{active.latitude !== undefined ? `${active.latitude}, ${active.longitude}` : t('adminPlaces.warning.missingGeo')}</dd></div>
-              <div><dt className="text-xs text-muted">{t('adminPlaces.submittedBy')}</dt><dd className="font-medium">{active.contributorName}</dd><dd className="text-xs text-muted">{active.contributorTier}</dd></div>
-              <div><dt className="text-xs text-muted">{t('adminPlaces.submittedOn')}</dt><dd className="font-medium">{formatDate(active.submittedAt, true)}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminPlaces.submittedBy')}</dt><dd className="font-medium">{active.contributorName ?? active.contributorId}</dd></div>
+              <div><dt className="text-xs text-muted">{t('adminPlaces.submittedOn')}</dt><dd className="font-medium">{active.submittedAt ? formatDate(active.submittedAt, true) : '—'}</dd></div>
             </dl>
             <section><h3 className="mb-1 text-xs font-bold uppercase text-muted">{t('adminPlaces.summary')}</h3><p className="text-sm">{active.summary}</p></section>
             <section><h3 className="mb-1 text-xs font-bold uppercase text-muted">{t('adminPlaces.practicalNotes')}</h3><p className="rounded-lg bg-sand p-3 text-sm">{active.practicalNotes}</p></section>
