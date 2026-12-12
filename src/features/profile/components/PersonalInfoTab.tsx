@@ -30,6 +30,8 @@ export function PersonalInfoTab({ profile }: { profile: Profile }) {
   const submit = (values: FormValues) =>
     mutation.mutate({ ...values, photo }, {
       onSuccess: () => {
+        // The photo is saved now, so a later save must not upload it again
+        setPhoto(undefined)
         // The site is translated to English and Arabic only
         if (languageOptions.some((option) => option.value === values.language)) void i18n.changeLanguage(values.language)
       },
@@ -53,6 +55,8 @@ export function PersonalInfoTab({ profile }: { profile: Profile }) {
               const problem = file && imageError(file)
               setPhotoError(problem)
               setPhoto(problem ? undefined : file)
+              // Clear the input so picking the same file again still fires onChange
+              event.target.value = ''
             }} />
           </label>
           {photoError && <p role="alert" className="text-xs text-danger">{t(photoError)}</p>}

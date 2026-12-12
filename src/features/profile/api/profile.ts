@@ -84,7 +84,8 @@ export async function updateProfile(update: ProfileUpdate): Promise<void> {
   await api.put('/profile', { fullName: update.fullName, nationalityCode: update.country })
   if (update.photo) {
     const form = new FormData()
-    form.append('photo', update.photo)
+    // The part name must match the IFormFile parameter of PUT /api/v1/profile/photo
+    form.append('file', update.photo)
     await api.put('/profile/photo', form)
   }
 }
