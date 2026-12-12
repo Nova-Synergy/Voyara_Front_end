@@ -74,7 +74,7 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
         <div className="rounded-lg bg-surface-container-low p-2">
           <span className="block text-label-sm text-on-surface-variant">{t('tourGuides.dossier.rate')}</span>
           <span className="text-sm font-bold">{t('tourGuides.dossier.perSession', { amount: guide.rate.toLocaleString(i18n.language) })}</span>
-          <span className="block text-label-sm text-on-surface-variant">{t('guides.privateHours', { hours: guide.rateHours })}</span>
+          {guide.rateHours > 0 && <span className="block text-label-sm text-on-surface-variant">{t('guides.privateHours', { hours: guide.rateHours })}</span>}
         </div>
         <div className="rounded-lg bg-surface-container-low p-2">
           <span className="block text-label-sm text-on-surface-variant">{t('tourGuides.dossier.coverage')}</span>

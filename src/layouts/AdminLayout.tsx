@@ -29,13 +29,16 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[#faf6ef] font-sans text-ink antialiased">
+      <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-ink focus:shadow-lg">{t('admin.skipToContent')}</a>
       <AdminSidebar isOpen={isOpen} onClose={() => setOpen(false)} />
       <div className="flex min-h-screen flex-col lg:ps-72">
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-[#e2e8f0] bg-white/95 px-4 shadow-[0_1px_12px_rgba(15,23,42,0.04)] backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              aria-label="Toggle Admin Sidebar"
+              aria-label={t(isOpen ? 'admin.closeNavigation' : 'admin.openNavigation')}
+              aria-expanded={isOpen}
+              aria-controls="admin-sidebar"
               onClick={() => setOpen((open) => !open)}
               className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#0f172a] transition-colors hover:bg-[#fff8f5] lg:hidden"
             >
@@ -67,7 +70,7 @@ export function AdminLayout() {
             <AdminAccountMenu />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1440px] flex-1 bg-[#faf6ef] px-5 pt-6 pb-10 sm:px-8 sm:pt-7 sm:pb-12">
+        <main id="admin-main" tabIndex={-1} className="mx-auto w-full max-w-[1440px] flex-1 bg-[#faf6ef] px-5 pt-6 pb-10 sm:px-8 sm:pt-7 sm:pb-12">
           <Outlet />
         </main>
         <Footer brand="Voyara" year={2025} contentClassName="py-10" />

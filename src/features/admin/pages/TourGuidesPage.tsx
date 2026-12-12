@@ -9,6 +9,7 @@ import { useAdminGuides } from '@/features/guides/hooks/useAdminGuides'
 import { defaultAdminFilters, destinations, guideStatuses, languageCodes, parseAdminFilters, toSearchParams } from '@/features/guides/options'
 import type { AdminGuideFilters, GuideStatus } from '@/features/guides/types'
 import { cn } from '@/lib/cn'
+import { USE_MOCKS } from '@/lib/mock'
 import { GuideDossier } from '../components/GuideDossier'
 import { TourGuidesTable } from '../components/TourGuidesTable'
 
@@ -89,14 +90,15 @@ export function TourGuidesPage() {
             <option value="all">{t('tourGuides.filters.allStatuses')}</option>
             {guideStatuses.map((status) => <option key={status} value={status}>{t(`tourGuides.status.${status}`)}{statusCounts?.[status] !== undefined && ` (${statusCounts[status]})`}</option>)}
           </select>
-          <select aria-label={t('tourGuides.filters.city')} value={filters.city} onChange={(event) => update({ city: event.target.value })} className={selectClass}>
+          {/* The API filters by status and name only */}
+          {USE_MOCKS && <><select aria-label={t('tourGuides.filters.city')} value={filters.city} onChange={(event) => update({ city: event.target.value })} className={selectClass}>
             <option value="all">{t('tourGuides.filters.allCities')}</option>
             {destinations.map((slug) => <option key={slug} value={slug}>{t(`guides.cities.${slug}`)}</option>)}
           </select>
           <select aria-label={t('tourGuides.filters.language')} value={filters.language} onChange={(event) => update({ language: event.target.value })} className={selectClass}>
             <option value="all">{t('tourGuides.filters.allLanguages')}</option>
             {languageCodes.map((code) => <option key={code} value={code}>{languageName(code, i18n.language)}</option>)}
-          </select>
+          </select></>}
           <button type="button" disabled={!isFiltered} onClick={reset} className="flex h-11 items-center gap-1 rounded-lg bg-surface-container-low px-3.5 text-label-md text-on-surface-variant hover:bg-surface-container-high disabled:opacity-50">
             <Icon name="restart_alt" className="text-[16px]!" />
             {t('tourGuides.filters.reset')}

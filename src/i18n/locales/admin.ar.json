@@ -72,6 +72,8 @@
     "exportCsv": "تصدير إلى CSV",
     "close": "إغلاق",
     "selectAll": "تحديد الكل",
+    "selectRow": "تحديد الصف {{id}}",
+    "filterResults": "تصفية النتائج",
     "status": "الحالة",
     "actions": "الإجراءات",
     "delete": "حذف",
@@ -145,7 +147,8 @@
       "all": "الكل",
       "pending": "معلق",
       "needsRevision": "يحتاج تعديل",
-      "approved": "موافق عليه"
+      "approved": "موافق عليه",
+      "rejected": "مرفوض"
     },
     "highPriority": "أولوية عالية",
     "governorate": "المحافظة",
@@ -188,6 +191,7 @@
     "col": {
       "target": "الهدف",
       "violation": "الانتهاك",
+      "targetType": "نوع العنصر",
       "reason": "السبب",
       "reported": "تم الإبلاغ",
       "actions": "الإجراءات"
@@ -202,16 +206,27 @@
     },
     "status": {
       "pending": "معلق",
+      "investigating": "قيد التحقيق",
       "actionTaken": "تم اتخاذ إجراء",
       "resolved": "تم الحل",
       "dismissed": "تم الرفض"
     },
     "action": {
+      "investigate": "بدء التحقيق",
       "dismiss": "رفض",
       "hide": "إخفاء المحتوى",
+      "delete": "حذف المحتوى",
       "warn": "إنذار المساهم",
       "suspend": "إيقاف الحساب",
+      "recordOutcome": "إغلاق البلاغ",
       "resolve": "إنهاء"
+    },
+    "target": {
+      "review": "تقييم",
+      "user": "حساب مستخدم",
+      "guide": "مرشد سياحي",
+      "destination": "وجهة سياحية",
+      "content": "محتوى آخر"
     },
     "confirm": {
       "dismiss": {
@@ -221,6 +236,10 @@
       "hide": {
         "title": "إخفاء المحتوى؟",
         "message": "سيتم إخفاء المحتوى المبلغ عنه عن الظهور العام."
+      },
+      "delete": {
+        "title": "حذف المحتوى؟",
+        "message": "سيتم أرشفة المحتوى المبلغ عنه وإزالته من العرض العام."
       },
       "warn": {
         "title": "إنذار المساهم؟",

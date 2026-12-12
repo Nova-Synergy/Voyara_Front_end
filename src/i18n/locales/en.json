@@ -436,6 +436,10 @@
   },
   "admin": {
     "console": "Admin Console",
+    "skipToContent": "Skip to main content",
+    "navigation": "Admin navigation",
+    "openNavigation": "Open admin navigation",
+    "closeNavigation": "Close admin navigation",
     "backToSite": "Back to site",
     "operations": "Operations",
     "modules": "Platform Modules",

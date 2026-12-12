@@ -42,11 +42,79 @@ export interface PlaceDecisionInput {
   message?: string
 }
 
-/** Assumed backend contract: adjust here once the .NET endpoints are final. */
+/** PlaceSuggestionResponse from AdminPlaceSuggestionsController (GET /admin/place-suggestions). */
+interface PlaceSuggestionResponse {
+  id: string
+  userId: string
+  name: string
+  description: string
+  latitude: number
+  longitude: number
+  reason: string
+  /** SuggestionStatus: 0 Pending, 1 Approved, 2 Rejected (number unless the server registers a string converter). */
+  status: number | string
+  decisionReason: string | null
+  destinationId: string | null
+  createdAt: string | null
+  photos: Array<{ id: string; url: string }>
+}
+
+interface BackendPage<T> {
+  items: T[]
+  totalCount: number
+  page: number
+  pageSize: number
+}
+
+const SUGGESTION_STATUSES = ['pending', 'approved', 'rejected'] as const
+
+const toStatus = (value: number | string): PlaceRequestStatus => {
+  const name = typeof value === 'number' ? SUGGESTION_STATUSES[value] : String(value).toLowerCase()
+  return name === 'approved' || name === 'rejected' ? name : 'pending'
+}
+
+const fromSuggestion = (s: PlaceSuggestionResponse): PlaceRequest => ({
+  id: s.id,
+  name: s.name,
+  category: 'Community suggestion',
+  governorate: '—',
+  latitude: s.latitude,
+  longitude: s.longitude,
+  summary: s.description,
+  practicalNotes: s.reason,
+  photos: s.photos.map((photo) => photo.url),
+  photoCount: s.photos.length,
+  contributorName: `User ${s.userId.slice(0, 8)}`,
+  contributorId: s.userId,
+  contributorTier: '',
+  submittedAt: s.createdAt ?? '',
+  status: toStatus(s.status),
+  priority: 'normal',
+})
+
+const STATUS_QUERY: Record<PlaceRequestStatus, string | undefined> = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', needsRevision: undefined }
+
+/** Matches AdminPlaceSuggestionsController. The API has no "needs revision" state and no counts endpoint. */
 const real = {
-  list: (f: PlaceRequestFilters) => api.get<PagedResult<PlaceRequest>>('/admin/place-requests', { params: f }).then((r) => r.data),
-  counts: () => api.get<PlaceRequestCounts>('/admin/place-requests/counts').then((r) => r.data),
-  decide: ({ id, ...body }: PlaceDecisionInput) => api.post(`/admin/place-requests/${id}/decision`, body).then(() => undefined),
+  list: async (f: PlaceRequestFilters): Promise<PagedResult<PlaceRequest>> => {
+    const { data } = await api.get<BackendPage<PlaceSuggestionResponse>>('/admin/place-suggestions', {
+      params: { status: f.status === 'all' ? undefined : STATUS_QUERY[f.status], search: f.search.trim() || undefined, page: f.page, pageSize: f.pageSize },
+    })
+    return { items: data.items.map(fromSuggestion), pageNumber: data.page, pageSize: data.pageSize, totalCount: data.totalCount }
+  },
+  counts: async (): Promise<PlaceRequestCounts> => {
+    const total = async (status?: string) => {
+      const { data } = await api.get<BackendPage<PlaceSuggestionResponse>>('/admin/place-suggestions', { params: { status, page: 1, pageSize: 1 } })
+      return data.totalCount
+    }
+    const [all, pending, approved, rejected] = await Promise.all([total(), total('Pending'), total('Approved'), total('Rejected')])
+    return { all, pending, needsRevision: 0, approved, rejected }
+  },
+  decide: async ({ id, decision, reason, message }: PlaceDecisionInput) => {
+    if (decision === 'approve') await api.post(`/admin/place-suggestions/${id}/approve`)
+    else if (decision === 'reject') await api.post(`/admin/place-suggestions/${id}/reject`, { reason: [reason, message].filter(Boolean).join(': ') })
+    else throw new Error('The place suggestions API has no "request revision" action. Reject the suggestion with a reason instead.')
+  },
 }
 
 const seed: PlaceRequest[] = [

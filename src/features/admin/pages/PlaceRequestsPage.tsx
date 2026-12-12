@@ -6,10 +6,12 @@ import {
 import { getErrorMessage } from '@/api/errors'
 import { downloadCsv } from '@/lib/download'
 import { formatDate } from '@/lib/format'
+import { USE_MOCKS } from '@/lib/mock'
 import type { DecisionReason, PlaceDecision, PlaceRequest, PlaceRequestStatus } from '../api/placeRequests'
 import { usePlaceDecision, usePlaceRequestCounts, usePlaceRequests } from '../hooks/usePlaceRequests'
 
-const TABS: Array<PlaceRequestStatus | 'all'> = ['all', 'pending', 'needsRevision', 'approved']
+// The real API only knows pending, approved and rejected; "needs revision" exists in the sample data only
+const TABS: Array<PlaceRequestStatus | 'all'> = USE_MOCKS ? ['all', 'pending', 'needsRevision', 'approved'] : ['all', 'pending', 'approved', 'rejected']
 const REASONS: DecisionReason[] = ['duplicate', 'inaccurate', 'lowQuality', 'outOfScope', 'missingInfo']
 const tones = { pending: 'gold', needsRevision: 'brand', approved: 'success', rejected: 'danger' } as const
 const PAGE_SIZE = 5
@@ -103,9 +105,9 @@ export function PlaceRequestsPage() {
         footer={active && (
           mode === null ? (
             <>
-              <Button variant="outline" onClick={() => setMode('revision')}>{t('adminPlaces.requestRevision')}</Button>
-              <Button variant="danger" onClick={() => setMode('reject')}>{t('adminPlaces.reject')}</Button>
-              <Button variant="secondary" isLoading={decision.isPending} onClick={() => submit(active, 'approve')}>
+              {USE_MOCKS && <Button variant="outline" onClick={() => setMode('revision')}>{t('adminPlaces.requestRevision')}</Button>}
+              <Button variant="danger" disabled={active.status !== 'pending'} onClick={() => setMode('reject')}>{t('adminPlaces.reject')}</Button>
+              <Button variant="secondary" disabled={active.status !== 'pending'} isLoading={decision.isPending} onClick={() => submit(active, 'approve')}>
                 <Icon name="check_circle" className="me-1 align-middle text-[18px]!" />{t('adminPlaces.approveIndex')}
               </Button>
             </>

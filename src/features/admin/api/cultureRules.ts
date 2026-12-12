@@ -1,5 +1,8 @@
 import { api } from '@/api/client'
+import { UserFacingError } from '@/api/errors'
+import { getDestinations } from '@/features/destinations/api/destinations'
 import { USE_MOCKS, mockResponse as delay } from '@/lib/mock'
+import { cityIdOf, cityNameOf, citySlugByName, citySlugOf, loadCities, type AdminCity } from './geo'
 
 export const RULE_CATEGORIES = ['photography', 'dressCode', 'religious', 'legal', 'behavioral'] as const
 export const RULE_SCOPES = ['country', 'city', 'specific'] as const
@@ -31,13 +34,162 @@ export interface CultureRule {
 
 export type CultureRuleInput = Omit<CultureRule, 'id'>
 
-/** Assumed backend contract: adjust here once the .NET endpoints are final. */
+type BackendRuleKind = 'culture' | 'customs' | 'local-rules'
+
+/** RuleType and ScopeType in declaration order (Voyara.Domain.Enums); the API sends numbers unless a string converter is registered. */
+const RULE_TYPE_NAMES = ['Custom', 'Photography', 'DressCode', 'Religious', 'RestrictedArea', 'LocalLaw', 'Behavior', 'Safety'] as const
+const SCOPE_TYPE_NAMES = ['Country', 'City', 'Destination'] as const
+
+/** The API has no category, status or tourist summary, so a rule type stands in for the category. */
+const CATEGORY_BY_TYPE: Record<string, RuleCategory> = { Photography: 'photography', DressCode: 'dressCode', Religious: 'religious', LocalLaw: 'legal', RestrictedArea: 'legal', Safety: 'legal', Behavior: 'behavioral', Custom: 'behavioral' }
+const TYPE_BY_CATEGORY: Record<RuleCategory, number> = { photography: 1, dressCode: 2, religious: 3, legal: 5, behavioral: 6 }
+/** Which of the three API collections holds each category (RuleKinds.TypesOf on the server). */
+const KIND_BY_CATEGORY: Record<RuleCategory, BackendRuleKind> = { photography: 'local-rules', dressCode: 'customs', religious: 'culture', legal: 'local-rules', behavioral: 'culture' }
+
+/** LocalRuleResponse from GET /admin/{kind}. */
+interface LocalRuleResponse {
+  id: string
+  type: number | string
+  scopeType: number | string
+  scopeId: string
+  isOfficial: boolean
+  source: string
+  lastReviewedAt: string
+  translations: Array<{ languageCode: string; title: string; content: string }>
+}
+
+interface BackendPage<T> {
+  items: T[]
+  totalCount: number
+  pageSize: number
+}
+
+const enumName = (value: number | string, names: readonly string[]): string => (typeof value === 'number' ? (names[value] ?? '') : value)
+
+/** Where each rule was found, so edits and deletes use the right collection and keep the original rule type. */
+const kindById = new Map<string, BackendRuleKind>()
+const typeById = new Map<string, number>()
+
+async function fetchKind(kind: BackendRuleKind): Promise<LocalRuleResponse[]> {
+  const rows: LocalRuleResponse[] = []
+  for (let page = 1; ; page++) {
+    const { data } = await api.get<BackendPage<LocalRuleResponse>>(`/admin/${kind}`, { params: { page, pageSize: 100 } })
+    data.items.forEach((row) => kindById.set(row.id, kind))
+    rows.push(...data.items)
+    if (data.items.length === 0 || page * data.pageSize >= data.totalCount) return rows
+  }
+}
+
+function toCultureRule(rule: LocalRuleResponse, cities: AdminCity[]): CultureRule {
+  const typeName = enumName(rule.type, RULE_TYPE_NAMES)
+  const scopeName = enumName(rule.scopeType, SCOPE_TYPE_NAMES)
+  const text = rule.translations.find((translation) => translation.languageCode.toLowerCase().startsWith('en')) ?? rule.translations[0]
+  typeById.set(rule.id, Math.max(0, RULE_TYPE_NAMES.indexOf(typeName as (typeof RULE_TYPE_NAMES)[number])))
+  let scope: RuleScope = 'specific'
+  let scopeTarget = `Destination ${rule.scopeId.slice(0, 8)}`
+  if (scopeName === 'Country') {
+    const egyptId = cities.find((city) => citySlugOf(city) === 'cairo')?.countryId
+    scope = 'country'
+    scopeTarget = String(egyptId) === rule.scopeId ? 'Egypt-wide' : `Country ${rule.scopeId}`
+  } else if (scopeName === 'City') {
+    const city = cities.find((item) => item.id.toLowerCase() === rule.scopeId.toLowerCase())
+    const slug = city ? citySlugOf(city) : null
+    scope = 'city'
+    scopeTarget = slug ? cityNameOf(slug) : `City ${rule.scopeId.slice(0, 8)}`
+  }
+  return {
+    id: rule.id,
+    title: text?.title ?? '',
+    reference: rule.id.slice(0, 8).toUpperCase(),
+    category: CATEGORY_BY_TYPE[typeName] ?? 'behavioral',
+    scope,
+    scopeTarget,
+    lastReviewed: rule.lastReviewedAt.slice(0, 10),
+    authority: rule.source,
+    fullText: text?.content ?? '',
+    source: rule.source,
+    touristSummary: (text?.content ?? '').slice(0, 220),
+    // The API has no draft or archived state: a rule that is listed is live
+    status: 'active',
+  }
+}
+
+/** Turns the scope chosen in the form into the scope type and id the API expects. */
+async function resolveScope(input: CultureRuleInput, cities: AdminCity[]): Promise<{ scopeType: number; scopeId: string }> {
+  if (input.scope === 'country') {
+    const egyptId = cities.find((city) => citySlugOf(city) === 'cairo')?.countryId
+    if (egyptId === undefined) throw new UserFacingError('Egypt could not be found in the database, so a country-wide rule cannot be created.')
+    return { scopeType: 0, scopeId: String(egyptId) }
+  }
+  if (input.scope === 'city') {
+    const slug = citySlugByName(input.scopeTarget)
+    const cityId = slug ? cityIdOf(cities, slug) : undefined
+    if (!cityId) throw new UserFacingError(`${input.scopeTarget} is not registered in the database yet, so a rule cannot be scoped to it.`)
+    return { scopeType: 1, scopeId: cityId }
+  }
+  const found = await getDestinations({ searchTerm: input.scopeTarget, pageSize: 1 })
+  const destinationId = found.items[0]?.id
+  if (!destinationId) throw new UserFacingError(`No destination named "${input.scopeTarget}" was found, so a rule cannot be scoped to it.`)
+  return { scopeType: 2, scopeId: destinationId }
+}
+
+const sourceOf = (input: CultureRuleInput) => (input.authority.trim() || input.source.trim())
+
+function kindOfRule(id: string): BackendRuleKind {
+  const kind = kindById.get(id)
+  if (!kind) throw new UserFacingError('This rule is no longer in the list. Reload the page and try again.')
+  return kind
+}
+
+/**
+ * Matches AdminCultureRulesController (/admin/culture, /admin/customs and /admin/local-rules). The API has no reference
+ * number, status, authority or traveler summary: the authority is the rule's source, "archive" deletes the rule
+ * (soft delete) and every listed rule is live.
+ */
 const real = {
-  list: () => api.get<CultureRule[]>('/admin/culture-rules').then((r) => r.data),
-  create: (input: CultureRuleInput) => api.post<CultureRule>('/admin/culture-rules', input).then((r) => r.data),
-  update: (id: string, input: CultureRuleInput) => api.put<CultureRule>(`/admin/culture-rules/${id}`, input).then((r) => r.data),
-  setStatus: (id: string, status: RuleStatus) => api.patch(`/admin/culture-rules/${id}/status`, { status }).then(() => undefined),
-  markReviewed: (id: string) => api.post(`/admin/culture-rules/${id}/review`).then(() => undefined),
+  list: async (): Promise<CultureRule[]> => {
+    const [cities, culture, customs, localRules] = await Promise.all([loadCities(), fetchKind('culture'), fetchKind('customs'), fetchKind('local-rules')])
+    return [...culture, ...customs, ...localRules].map((rule) => toCultureRule(rule, cities))
+  },
+  create: async (input: CultureRuleInput): Promise<CultureRule> => {
+    const cities = await loadCities()
+    const { scopeType, scopeId } = await resolveScope(input, cities)
+    const kind = KIND_BY_CATEGORY[input.category]
+    const source = sourceOf(input)
+    const { data } = await api.post<string | { id: string }>(`/admin/${kind}`, {
+      type: TYPE_BY_CATEGORY[input.category],
+      scopeType,
+      scopeId,
+      isOfficial: source !== '',
+      source: source || null,
+      languageCode: 'en',
+      title: input.title.trim(),
+      content: input.fullText.trim(),
+    })
+    const id = typeof data === 'string' ? data : data.id
+    kindById.set(id, kind)
+    typeById.set(id, TYPE_BY_CATEGORY[input.category])
+    return { ...input, id, status: 'active' }
+  },
+  update: async (id: string, input: CultureRuleInput): Promise<CultureRule> => {
+    const kind = kindOfRule(id)
+    if (KIND_BY_CATEGORY[input.category] !== kind) {
+      throw new UserFacingError('A rule cannot move between culture, customs and local rules. Create a new rule in the other category instead.')
+    }
+    // Keep the exact rule type when the category was not changed ("legal" covers three types)
+    const original = typeById.get(id)
+    const type = original !== undefined && CATEGORY_BY_TYPE[RULE_TYPE_NAMES[original]] === input.category ? original : TYPE_BY_CATEGORY[input.category]
+    const source = sourceOf(input)
+    await api.put(`/admin/${kind}/${id}`, { type, isOfficial: source !== '', source: source || null })
+    await api.put(`/admin/${kind}/${id}/translations/en`, { title: input.title.trim(), content: input.fullText.trim() })
+    typeById.set(id, type)
+    return { ...input, id, status: 'active' }
+  },
+  setStatus: async (id: string, status: RuleStatus): Promise<void> => {
+    if (status !== 'archived') throw new UserFacingError('Rules have no draft state in the API. A rule is live until it is archived (deleted).')
+    await api.delete(`/admin/${kindOfRule(id)}/${id}`)
+  },
+  markReviewed: (id: string) => api.post(`/admin/${kindOfRule(id)}/${id}/review`).then(() => undefined),
 }
 
 const rule = (n: number, title: string, reference: string, category: RuleCategory, scope: RuleScope, scopeTarget: string, lastReviewed: string, authority: string, touristSummary: string, fullText: string): CultureRule => ({

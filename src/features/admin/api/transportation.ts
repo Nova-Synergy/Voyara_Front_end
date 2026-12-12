@@ -1,5 +1,7 @@
 import { api } from '@/api/client'
+import { UserFacingError } from '@/api/errors'
 import { USE_MOCKS, mockResponse as delay } from '@/lib/mock'
+import { cityIdOf, cityNameOf, citySlugOf, loadCities } from './geo'
 
 export const TRANSIT_TYPES = ['metro', 'bus', 'taxi', 'rideHail', 'boat', 'private', 'tram'] as const
 export const TRANSIT_CITIES = ['cairo', 'alexandria', 'luxor', 'aswan', 'redSea'] as const
@@ -24,11 +26,119 @@ export interface TransitEntry {
 
 export type TransitInput = Omit<TransitEntry, 'id'>
 
-/** Assumed backend contract: adjust here once the .NET endpoints are final. */
+/** CityTransportListItemDto from GET /transportations. */
+interface TransportListItem {
+  id: string
+  cityId: string
+  transportTypeId: number
+  transportTypeCode: string
+  transportTypeName: string
+  description: string
+  approxCost: number
+  currency: string
+  operatingHours: string
+  routeCount: number
+}
+
+/** CityTransportDetailsDto from GET /transportations/{id} (only what this screen reads). */
+interface TransportDetails {
+  safetyInfo: string
+  routes: Array<{ stations: Array<{ name: string }> }>
+}
+
+interface TransportTypeReference {
+  id: number
+  code: string
+  name: string
+}
+
+interface BackendPage<T> {
+  items: T[]
+  totalCount: number
+  pageSize: number
+}
+
+/** Backend transport type codes (TransportTypeConfiguration) against the types this screen offers. */
+const TYPE_BY_CODE: Record<string, TransitType> = { METRO: 'metro', BUS: 'bus', MICROBUS: 'bus', TAXI: 'taxi', RIDE_HAILING: 'rideHail', TRAM: 'tram' }
+const CODE_BY_TYPE: Partial<Record<TransitType, string>> = { metro: 'METRO', bus: 'BUS', taxi: 'TAXI', rideHail: 'RIDE_HAILING', tram: 'TRAM' }
+
+/** The currency of every entry loaded, so an edit keeps it (the form has no currency field). */
+const currencyById = new Map<string, string>()
+
+async function fetchAllTransports(): Promise<TransportListItem[]> {
+  const rows: TransportListItem[] = []
+  for (let page = 1; ; page++) {
+    const { data } = await api.get<BackendPage<TransportListItem>>('/transportations', { params: { page, pageSize: 100 } })
+    rows.push(...data.items)
+    if (data.items.length === 0 || page * data.pageSize >= data.totalCount) return rows
+  }
+}
+
+/**
+ * Matches TransportationsController. The API stores one record per transport type per city (description, approximate
+ * cost, hours, safety tips and routes), so the screen's name, zone, fare range and active flag are derived:
+ * there is no separate name, a single approximate cost and no active flag. Cities outside the five this screen
+ * knows (the database also holds Amman and Dubai) are left out.
+ */
 const real = {
-  list: () => api.get<TransitEntry[]>('/admin/transportation').then((r) => r.data),
-  create: (input: TransitInput) => api.post<TransitEntry>('/admin/transportation', input).then((r) => r.data),
-  update: (id: string, input: TransitInput) => api.put<TransitEntry>(`/admin/transportation/${id}`, input).then((r) => r.data),
+  list: async (): Promise<TransitEntry[]> => {
+    const [rows, cities] = await Promise.all([fetchAllTransports(), loadCities()])
+    const slugByCityId = new Map(cities.map((city) => [city.id, citySlugOf(city)] as const))
+    const known = rows.filter((row) => slugByCityId.get(row.cityId))
+    // The list rows carry no safety tips or stations, so read each record's details
+    const details = await Promise.allSettled(known.map((row) => api.get<TransportDetails>(`/transportations/${row.id}`).then((r) => r.data)))
+    return known.map((row, index): TransitEntry => {
+      const detail = details[index]
+      const full = detail.status === 'fulfilled' ? detail.value : undefined
+      const city = slugByCityId.get(row.cityId) ?? 'cairo'
+      currencyById.set(row.id, row.currency)
+      return {
+        id: row.id,
+        type: TYPE_BY_CODE[row.transportTypeCode.toUpperCase()] ?? 'bus',
+        name: `${cityNameOf(city)} ${row.transportTypeName}`,
+        city,
+        zoneDetail: `${row.routeCount} route${row.routeCount === 1 ? '' : 's'}`,
+        description: row.description,
+        minRate: row.approxCost,
+        maxRate: row.approxCost,
+        unit: `${row.currency} · approximate cost`,
+        hours: row.operatingHours,
+        nodes: [...new Set((full?.routes ?? []).flatMap((route) => route.stations.map((station) => station.name)))],
+        notes: full?.safetyInfo ?? '',
+        active: true,
+      }
+    })
+  },
+  create: async (input: TransitInput): Promise<TransitEntry> => {
+    const [cities, types] = await Promise.all([loadCities(), api.get<TransportTypeReference[]>('/transportations/types').then((r) => r.data)])
+    const cityId = cityIdOf(cities, input.city)
+    if (!cityId) throw new UserFacingError(`${cityNameOf(input.city)} is not registered in the database yet, so transport cannot be added for it.`)
+    const code = CODE_BY_TYPE[input.type]
+    const transportTypeId = types.find((type) => type.code === code)?.id
+    if (!transportTypeId) throw new UserFacingError('The API has no matching transport type for this entry. Choose metro, bus, taxi, ride-hailing or tram.')
+    const { data } = await api.post<{ id: string }>('/transportations', {
+      cityId,
+      transportTypeId,
+      description: input.description.trim() || input.name,
+      approxCost: input.minRate,
+      currency: 'EGP',
+      operatingHours: input.hours,
+      safetyInfo: input.notes,
+    })
+    currencyById.set(data.id, 'EGP')
+    return { ...input, id: data.id }
+  },
+  // The city and the transport type of a record never change after it is created
+  update: async (id: string, input: TransitInput): Promise<TransitEntry> => {
+    await api.put(`/transportations/${id}`, {
+      description: input.description.trim() || input.name,
+      approxCost: input.minRate,
+      currency: currencyById.get(id) ?? 'EGP',
+      operatingHours: input.hours,
+      safetyInfo: input.notes,
+    })
+    return { ...input, id }
+  },
 }
 
 let mockEntries: TransitEntry[] = [

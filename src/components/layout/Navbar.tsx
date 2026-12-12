@@ -92,10 +92,17 @@ export function Navbar() {
                   )
                 }
               >
-                <Link to={paths.profile} className={menuItemClass}>
-                  <Icon name="account_circle" className="text-[18px]! text-brand" />
-                  {t('nav.profile')}
-                </Link>
+                {isAdmin ? (
+                  <Link to={paths.adminDashboard} className={menuItemClass}>
+                    <Icon name="admin_panel_settings" className="text-[18px]! text-brand" />
+                    {t('admin.dashboard')}
+                  </Link>
+                ) : (
+                  <Link to={paths.profile} className={menuItemClass}>
+                    <Icon name="account_circle" className="text-[18px]! text-brand" />
+                    {t('nav.profile')}
+                  </Link>
+                )}
                 <button type="button" onClick={signOut} className={menuItemClass}>
                   <Icon name="logout" className="text-[18px]! text-brand" />
                   {t('nav.logout')}

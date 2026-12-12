@@ -1,4 +1,5 @@
 import { api } from '@/api/client'
+import { mockResponse, USE_MOCKS } from '@/lib/mock'
 
 /** Role names exactly as the backend issues and validates them (Voyara.Application.Abstractions.Authorization.Roles). */
 export const ADMIN_USER_ROLES = ['Tourist', 'TourGuide', 'Admin'] as const
@@ -81,5 +82,8 @@ export const usersApi = {
     api.post(`/admin/users/${id}/roles`, { roleName }).then(() => undefined),
   removeRole: (id: string, roleName: string) =>
     api.delete(`/admin/users/${id}/roles/${encodeURIComponent(roleName)}`).then(() => undefined),
-  me: () => api.get<CurrentUser>('/users/me').then((r) => r.data),
+  me: (): Promise<CurrentUser> =>
+    USE_MOCKS
+      ? mockResponse({ id: 'mock-admin', fullName: 'Sherif Ashour', email: 'admin@voyara.demo', emailConfirmed: true, roles: ['Admin'], createdAt: null })
+      : api.get<CurrentUser>('/users/me').then((r) => r.data),
 }

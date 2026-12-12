@@ -30,14 +30,54 @@ export interface ReviewFilters {
 
 export type ReviewCounts = Record<ReviewStatus, number>
 
-/** Assumed backend contract: adjust the URLs/shapes here once the .NET endpoints are final. */
+interface ReviewResponse {
+  id: string
+  rating: number
+  snippet: string
+  body: string
+  authorName: string
+  authorId: string
+  destination: string
+  region: string
+  createdAt: string | null
+  status: string
+}
+
+interface ReviewCountsResponse {
+  pending: number
+  approved: number
+  rejected: number
+  reported: number
+  hidden: number
+}
+
+const fromResponse = (review: ReviewResponse): AdminReview => ({
+  ...review,
+  authorHandle: review.authorName,
+  createdAt: review.createdAt ?? '',
+  status: review.status.toLowerCase() as ReviewStatus,
+})
+
+/** Matches AdminReviewsController and its DTOs in the .NET API. */
 const real = {
-  list: (f: ReviewFilters) => api.get<PagedResult<AdminReview>>('/admin/reviews', { params: f }).then((r) => r.data),
-  counts: () => api.get<ReviewCounts>('/admin/reviews/counts').then((r) => r.data),
-  decide: (id: string, action: ReviewAction, note: string) => api.post(`/admin/reviews/${id}/decision`, { action, note }).then(() => undefined),
-  approveMany: (ids: string[]) => api.post('/admin/reviews/approve-batch', { ids }).then(() => undefined),
-  remove: (id: string) => api.delete(`/admin/reviews/${id}`).then(() => undefined),
-  autoClassify: () => api.post<{ processed: number }>('/admin/reviews/auto-classify').then((r) => r.data),
+  list: async (f: ReviewFilters) => {
+    const result = await api.get<PagedResult<ReviewResponse>>('/admin/reviews', { params: { ...f, rating: f.rating || undefined } })
+    return { ...result.data, items: result.data.items.map(fromResponse) }
+  },
+  counts: async () => {
+    const { data } = await api.get<ReviewCountsResponse>('/admin/reviews/counts')
+    return data
+  },
+  decide: (id: string, action: ReviewAction, note: string) => {
+    if (action === 'approve') return api.post(`/admin/reviews/${id}/approve`).then(() => undefined)
+    if (action === 'reject') return api.post(`/admin/reviews/${id}/reject`, { reason: note.trim() }).then(() => undefined)
+    return Promise.reject(new Error('This moderation action is not available from the review API.'))
+  },
+  approveMany: async (ids: string[]) => {
+    await Promise.all(ids.map((id) => api.post(`/admin/reviews/${id}/approve`)))
+  },
+  remove: () => Promise.reject(new Error('Deleting reviews is not supported by the review API.')),
+  autoClassify: () => Promise.reject(new Error('Automatic review classification is not supported by the review API.')),
 }
 
 const seed: AdminReview[] = [

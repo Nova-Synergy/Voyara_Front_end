@@ -1,5 +1,6 @@
 import axios from 'axios'
 import i18n from '@/i18n'
+import { MOCK_ADMIN_TOKEN } from '@/lib/auth'
 import { refreshTokenStorage, tokenStorage } from '@/lib/storage'
 
 export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? '/api/v1' })
@@ -69,6 +70,8 @@ api.interceptors.response.use(
       axios.isAxiosError(error)
       && error.response?.status === 401
       && tokenStorage.get()
+      // The sample-data admin has no real token: a 401 from the API must not end that demo session
+      && tokenStorage.get() !== MOCK_ADMIN_TOKEN
       // A failed login/register must show its error on the form, not reload the page
       && !originalRequest?.url?.includes('/auth/')
       // A request already retried with a freshly refreshed token means the session is fine and this

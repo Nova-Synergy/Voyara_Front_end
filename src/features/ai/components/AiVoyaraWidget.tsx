@@ -230,7 +230,8 @@ export function AiVoyaraWidget() {
     if (timerRef.current) clearTimeout(timerRef.current)
   }, [])
 
-  if (pathname === paths.aiWidgetReview) return null
+  // The traveler assistant has no place over the admin console
+  if (pathname === paths.aiWidgetReview || pathname.startsWith(paths.adminDashboard)) return null
 
   const send = (text: string) => {
     if (!text.trim() || typing) return

@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
+import { useCurrentAdmin } from '@/features/admin/hooks/useUsers'
 import { useAuth } from '@/features/auth/context'
 import { MOCK_ADMIN_ACCOUNT } from '@/features/auth/mockAdmin'
+import { USE_MOCKS } from '@/lib/mock'
 import { cn } from '@/lib/cn'
 import { paths } from '@/routes/paths'
 import { Logo } from './Logo'
@@ -11,9 +13,16 @@ import { adminNav } from './navigation'
 export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { t } = useTranslation()
   const { signOut } = useAuth()
+  // The signed-in account (GET /users/me). The hard-coded demo profile is only for the sample-data mode.
+  const me = useCurrentAdmin()
+  const displayName = USE_MOCKS ? MOCK_ADMIN_ACCOUNT.displayName : (me.data?.fullName ?? me.data?.email ?? '')
+  const initials = USE_MOCKS
+    ? MOCK_ADMIN_ACCOUNT.initials
+    : displayName.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'A'
 
   return (
     <aside
+      id="admin-sidebar"
       className={cn(
         'fixed inset-y-0 start-0 z-50 h-full w-72 flex-col justify-between border-r border-white/10 bg-[#0e696b] font-sans text-white shadow-[2px_0_16px_rgba(30,36,43,0.08)] lg:flex',
         isOpen ? 'flex' : 'hidden',
@@ -41,7 +50,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           </Link>
           <button
             type="button"
-            aria-label="Close Sidebar"
+            aria-label={t('admin.closeNavigation')}
             onClick={onClose}
             className="flex size-8 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
           >
@@ -49,7 +58,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
           </button>
         </div>
 
-        <nav aria-label="Admin Navigation" className="flex flex-col gap-6 px-3 py-5">
+        <nav aria-label={t('admin.navigation')} className="flex flex-col gap-6 px-3 py-5">
           {adminNav.map((group, index) => (
             <div key={group.key} className={cn('flex flex-col gap-1', index > 0 && 'border-t border-white/10 pt-4')}>
               <span className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-wider text-white/55">{t(group.key)}</span>
@@ -78,9 +87,9 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
       <div className="shrink-0 border-t border-white/10 bg-black/15 p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c9932e] text-xs font-bold text-[#1e242b] ring-2 ring-white/20">{MOCK_ADMIN_ACCOUNT.initials}</div>
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#c9932e] text-xs font-bold text-[#1e242b] ring-2 ring-white/20">{initials}</div>
             <div className="flex min-w-0 flex-col">
-              <span className="truncate text-sm font-semibold leading-tight text-white">{MOCK_ADMIN_ACCOUNT.displayName}</span>
+              <span className="truncate text-sm font-semibold leading-tight text-white">{displayName}</span>
               <span className="truncate text-xs leading-tight text-white/75">Lead Admin</span>
             </div>
           </div>

@@ -1,7 +1,11 @@
+import { useQuery } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { Link } from 'react-router'
+import { ErrorState, LoadingState } from '@/components/feedback/States'
 import { toIsoDate } from '@/lib/date'
+import { USE_MOCKS } from '@/lib/mock'
 import { paths } from '@/routes/paths'
+import { dashboardApi, REPORT_STATUS_NAMES, REVIEW_STATUS_NAMES, statusCount, SUGGESTION_STATUS_NAMES } from '../api/dashboard'
 
 const card = 'rounded-xl border border-[#e2e8f0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]'
 
@@ -116,7 +120,186 @@ function exportReport() {
   URL.revokeObjectURL(url)
 }
 
+const fmt = (value: number) => value.toLocaleString('en-US')
+
+function BarList({ title, subtitle, rows, color }: { title: string; subtitle: string; rows: Array<[string, number]>; color: string }) {
+  const max = Math.max(1, ...rows.map(([, value]) => value))
+  return (
+    <article className={`${card} flex flex-col p-6`}>
+      <h2 className="text-lg font-bold leading-6 tracking-[-0.005em] text-on-surface">{title}</h2>
+      <p className="mb-4 text-sm leading-5 text-on-surface-variant">{subtitle}</p>
+      {rows.length === 0 ? (
+        <p className="py-8 text-center text-sm text-on-surface-variant">No data yet</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {rows.map(([label, value]) => (
+            <li key={label}>
+              <div className="mb-1 flex items-center justify-between text-[13px] font-semibold text-on-surface">
+                <span className="truncate">{label}</span>
+                <span>{fmt(value)}</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-surface-container-low">
+                <div className="h-full rounded-full" style={{ width: `${(value / max) * 100}%`, backgroundColor: color }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  )
+}
+
+/** The dashboard fed by GET /admin/dashboard/statistics. */
+function LiveDashboard() {
+  const query = useQuery({ queryKey: ['admin', 'dashboard'], queryFn: dashboardApi.get })
+
+  useEffect(() => {
+    document.title = 'Admin Overview — VOYARA'
+  }, [])
+
+  const stats = query.data
+  const roles = stats ? Object.entries(stats.users.byRole).sort((a, b) => b[1] - a[1]) : []
+  const categories = stats ? Object.entries(stats.destinations.byCategory).sort((a, b) => b[1] - a[1]).slice(0, 8) : []
+  const reviewSlices = stats
+    ? [
+        { label: 'Approved', color: '#15803D', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Approved') },
+        { label: 'Pending', color: '#D97706', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Pending') },
+        { label: 'Rejected', color: '#B91C1C', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Rejected') },
+        { label: 'Reported', color: '#2B2118', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Reported') },
+        { label: 'Hidden', color: '#6B7280', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Hidden') },
+      ]
+    : []
+  const reviewTotal = stats?.community.reviewsTotal ?? 0
+
+  const exportLive = () => {
+    if (!stats) return
+    const rows: string[][] = [
+      ['Section', 'Item', 'Value'],
+      ['Users', 'Total', String(stats.users.total)],
+      ['Users', 'New (30 days)', String(stats.users.newLast30Days)],
+      ['Destinations', 'Total', String(stats.destinations.total)],
+      ['Trips', 'Total', String(stats.trips.total)],
+      ['Reviews', 'Total', String(stats.community.reviewsTotal)],
+      ...reviewSlices.map((slice) => ['Reviews', slice.label, String(slice.value)]),
+      ['Place suggestions', 'Total', String(stats.community.suggestionsTotal)],
+      ['Reports', 'Total', String(stats.reports.total)],
+    ]
+    const url = URL.createObjectURL(new Blob(['﻿' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `admin-report-${toIsoDate()}.csv`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <div className="flex w-full flex-col">
+      <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <div className="mb-1 flex items-center gap-1 text-[11px] font-bold uppercase leading-[14px] tracking-wider text-on-surface-variant">
+            <span className="inline-block size-2 rounded-full bg-secondary" />
+            Operational Telemetry · Live platform data
+          </div>
+          <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#0f172a] sm:text-[1.75rem]">Admin Overview</h1>
+        </div>
+        <button type="button" disabled={!stats} onClick={exportLive} className="flex items-center gap-1 self-start rounded-lg bg-primary px-4 py-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-primary shadow-sm transition-opacity hover:opacity-95 disabled:opacity-50">
+          <Symbol name="file_download" className="text-[18px]" />
+          Export Report
+        </button>
+      </div>
+
+      {query.isPending && <LoadingState />}
+      {query.isError && <ErrorState onRetry={() => void query.refetch()} />}
+      {stats && (
+        <>
+          <div className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+            {[
+              { label: 'Total Users', value: stats.users.total, trend: `+${fmt(stats.users.newLast30Days)} in 30d` },
+              { label: 'Guides', value: stats.users.byRole.TourGuide ?? stats.users.byRole.tourguide ?? 0, trend: `${fmt(stats.users.active)} active users` },
+              { label: 'Destinations', value: stats.destinations.total, trend: `+${fmt(stats.destinations.newLast30Days)} in 30d` },
+              { label: 'Trips Generated', value: stats.trips.total, trend: `+${fmt(stats.trips.newLast30Days)} in 30d` },
+              { label: 'Reviews', value: stats.community.reviewsTotal, trend: `+${fmt(stats.community.reviewsNewLast30Days)} in 30d` },
+            ].map((metric) => (
+              <div key={metric.label} className={`${card} flex flex-col justify-between p-2`}>
+                <div className="truncate text-[11px] font-bold leading-[14px] tracking-[0.04em] text-on-surface-variant">{metric.label}</div>
+                <div className="my-1">
+                  <div className="text-[22px] font-bold leading-tight tracking-[-0.01em] text-on-surface">{fmt(metric.value)}</div>
+                </div>
+                <Trend>{metric.trend}</Trend>
+              </div>
+            ))}
+
+            {[
+              { label: 'Pending Reviews', value: statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Pending') + statusCount(stats.community.reviewsByStatus, REVIEW_STATUS_NAMES, 'Reported'), hint: 'Requires audit', to: paths.adminReviews },
+              { label: 'Place Requests', value: statusCount(stats.community.suggestionsByStatus, SUGGESTION_STATUS_NAMES, 'Pending'), hint: `${fmt(stats.community.suggestionsTotal)} total`, to: paths.adminPlaceRequests },
+              { label: 'Open Reports', value: statusCount(stats.reports.byStatus, REPORT_STATUS_NAMES, 'Reported') + statusCount(stats.reports.byStatus, REPORT_STATUS_NAMES, 'Investigation') + statusCount(stats.reports.byStatus, REPORT_STATUS_NAMES, 'ActionTaken'), hint: `${fmt(stats.reports.newLast30Days)} new in 30d`, to: paths.adminReports },
+            ].map((queue) => (
+              <Link key={queue.label} to={queue.to} className={`${card} group flex flex-col justify-between p-2 transition-colors hover:bg-surface-container`}>
+                <div className="flex items-center justify-between">
+                  <span className="truncate text-[11px] font-bold leading-[14px] tracking-[0.04em] text-on-surface-variant">{queue.label}</span>
+                  <span className="size-2 rounded-full bg-tertiary" />
+                </div>
+                <div className="my-1 flex items-baseline gap-1">
+                  <div className="text-[22px] font-bold leading-tight tracking-[-0.01em] text-on-surface">{fmt(queue.value)}</div>
+                  <span className="rounded-full bg-tertiary-fixed px-1.5 py-0.5 text-[11px] font-bold leading-[14px] tracking-[0.04em] text-on-tertiary-fixed">Queue</span>
+                </div>
+                <div className="flex items-center gap-0.5 text-[11px] font-semibold leading-[14px] tracking-[0.04em] text-tertiary">
+                  <span>{queue.hint}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+            <BarList title="Users by Role" subtitle="Accounts per role (a user with several roles counts once per role)." rows={roles} color="#0e696b" />
+            <BarList title="Destinations by Category" subtitle="Top categories across the catalog." rows={categories} color="#c1502e" />
+            <article className={`${card} flex flex-col justify-between p-6`}>
+              <div>
+                <h2 className="text-lg font-bold leading-6 tracking-[-0.005em] text-on-surface">Review Status</h2>
+                <p className="mb-4 text-sm leading-5 text-on-surface-variant">Current moderation status across community feedback.</p>
+              </div>
+              <div className="mb-3 text-center">
+                <span className="text-[22px] font-extrabold leading-none tracking-[-0.01em] text-on-surface">{fmt(reviewTotal)}</span>
+                <span className="ms-1 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Reviews</span>
+              </div>
+              <div className="mb-3 flex h-3 w-full overflow-hidden rounded-full bg-surface-container-low">
+                {reviewSlices.map((slice) => (
+                  <div key={slice.label} title={`${slice.label}: ${slice.value}`} style={{ width: `${reviewTotal ? (slice.value / reviewTotal) * 100 : 0}%`, backgroundColor: slice.color }} />
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em]">
+                {reviewSlices.map((slice) => (
+                  <div key={slice.label} className="flex items-center justify-between rounded-lg bg-surface-container-low p-1">
+                    <div className="flex items-center gap-1">
+                      <span className="size-2.5 rounded-full" style={{ backgroundColor: slice.color }} />
+                      <span className="text-on-surface">{slice.label}</span>
+                    </div>
+                    <span className="font-bold text-on-surface">{fmt(slice.value)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-end pt-2 text-[11px] font-bold leading-[14px] tracking-[0.04em]">
+                <Link to={paths.adminReviews} className="flex items-center gap-0.5 font-semibold text-primary hover:underline">
+                  Open Review Queue
+                  <Symbol name="arrow_forward" className="text-[14px]" />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 export function DashboardPage() {
+  return USE_MOCKS ? <MockDashboard /> : <LiveDashboard />
+}
+
+/** Sample-data dashboard (VITE_USE_MOCKS=true): static figures from the design. */
+function MockDashboard() {
   useEffect(() => {
     document.title = 'Admin Overview — VOYARA'
   }, [])

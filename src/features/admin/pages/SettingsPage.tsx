@@ -5,6 +5,20 @@ import { cn } from '@/lib/cn'
 const platformLanguages = ['en', 'ar', 'fr'] as const
 const platformCurrencies = ['EGP', 'USD', 'EUR'] as const
 
+const SETTINGS_KEY = 'voyara.admin.settings'
+
+function readSettings(): { language: (typeof platformLanguages)[number]; currency: (typeof platformCurrencies)[number] } {
+  try {
+    const stored = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as { language?: string; currency?: string }
+    return {
+      language: platformLanguages.find((value) => value === stored.language) ?? 'en',
+      currency: platformCurrencies.find((value) => value === stored.currency) ?? 'EGP',
+    }
+  } catch {
+    return { language: 'en', currency: 'EGP' }
+  }
+}
+
 const selectClass =
   'h-11 w-full cursor-pointer appearance-none rounded-lg border border-[#e2e8f0] bg-surface-container-lowest ps-11 pe-10 text-body-md text-on-surface shadow-sm transition-colors focus:border-[#c1502e] focus:bg-surface-container-low focus:ring-3 focus:ring-[#c1502e]/15 focus:outline-none'
 
@@ -31,8 +45,9 @@ function Field({ id, label, tag, hint, icon, children }: { id: string; label: st
 
 export function SettingsPage() {
   const { t } = useTranslation()
-  const [language, setLanguage] = useState<(typeof platformLanguages)[number]>('en')
-  const [currency, setCurrency] = useState<(typeof platformCurrencies)[number]>('EGP')
+  // The API has no platform settings endpoint yet, so the choice is remembered in this browser only
+  const [language, setLanguage] = useState<(typeof platformLanguages)[number]>(() => readSettings().language)
+  const [currency, setCurrency] = useState<(typeof platformCurrencies)[number]>(() => readSettings().currency)
   const [saved, setSaved] = useState(false)
   const timer = useRef<number>(undefined)
 
@@ -40,6 +55,11 @@ export function SettingsPage() {
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ language, currency }))
+    } catch {
+      return
+    }
     setSaved(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setSaved(false), 3500)
@@ -77,6 +97,8 @@ export function SettingsPage() {
               </select>
             </Field>
           </div>
+
+          <p className="text-label-md text-on-surface-variant">These preferences are saved in this browser only; the server has no platform settings yet.</p>
 
           <div className="flex items-center justify-between gap-space-md pt-space-md">
             <p role="status" aria-live="polite" className={cn('flex items-center gap-space-xs text-label-md text-secondary transition-opacity duration-300', saved ? 'opacity-100' : 'opacity-0')}>

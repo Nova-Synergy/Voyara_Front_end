@@ -72,6 +72,8 @@
     "exportCsv": "Export CSV",
     "close": "Close",
     "selectAll": "Select all",
+    "selectRow": "Select row {{id}}",
+    "filterResults": "Filter results",
     "status": "Status",
     "actions": "Actions",
     "delete": "Delete",
@@ -145,7 +147,8 @@
       "all": "All",
       "pending": "Pending",
       "needsRevision": "Needs revision",
-      "approved": "Approved"
+      "approved": "Approved",
+      "rejected": "Rejected"
     },
     "highPriority": "High priority",
     "governorate": "Governorate",
@@ -188,6 +191,7 @@
     "col": {
       "target": "Target",
       "violation": "Violation",
+      "targetType": "Target type",
       "reason": "Reason",
       "reported": "Reported",
       "actions": "Actions"
@@ -202,16 +206,27 @@
     },
     "status": {
       "pending": "Pending",
+      "investigating": "Investigating",
       "actionTaken": "Action taken",
       "resolved": "Resolved",
       "dismissed": "Dismissed"
     },
     "action": {
+      "investigate": "Investigate",
       "dismiss": "Dismiss",
       "hide": "Hide content",
+      "delete": "Delete content",
       "warn": "Warn contributor",
       "suspend": "Suspend account",
+      "recordOutcome": "Close report",
       "resolve": "Resolve"
+    },
+    "target": {
+      "review": "Review",
+      "user": "User account",
+      "guide": "Guide",
+      "destination": "Destination",
+      "content": "Other content"
     },
     "confirm": {
       "dismiss": {
@@ -221,6 +236,10 @@
       "hide": {
         "title": "Hide content?",
         "message": "The reported content will be hidden from public view."
+      },
+      "delete": {
+        "title": "Delete content?",
+        "message": "The reported content will be archived and removed from public view."
       },
       "warn": {
         "title": "Warn contributor?",

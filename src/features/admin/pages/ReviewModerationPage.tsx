@@ -6,6 +6,7 @@ import {
 import { downloadCsv } from '@/lib/download'
 import { formatDate } from '@/lib/format'
 import { getErrorMessage } from '@/api/errors'
+import { USE_MOCKS } from '@/lib/mock'
 import type { AdminReview, ReviewAction, ReviewStatus } from '../api/reviews'
 import { useApproveReviews, useAutoClassify, useDeleteReview, useReviewCounts, useReviewDecision, useReviews } from '../hooks/useReviews'
 
@@ -70,7 +71,7 @@ export function ReviewModerationPage() {
         subtitle={t('adminReviews.subtitle')}
         actions={
           <>
-            <Button
+            {USE_MOCKS && <Button
               variant="secondary"
               disabled={!canApproveSelected || selected.length === 0}
               isLoading={approveMany.isPending}
@@ -78,18 +79,18 @@ export function ReviewModerationPage() {
             >
               <Icon name="verified" className="me-1 align-middle text-[18px]!" />
               {t('adminReviews.approveSelected', { count: selected.length })}
-            </Button>
-            <Button variant="outline" isLoading={classify.isPending} onClick={() => classify.mutate(undefined, { onSuccess: (r) => setMessage({ tone: 'ok', text: t('adminReviews.classified', { count: (r as { processed: number }).processed }) }), onError: fail })}>
+            </Button>}
+            {USE_MOCKS && <Button variant="outline" isLoading={classify.isPending} onClick={() => classify.mutate(undefined, { onSuccess: (r) => setMessage({ tone: 'ok', text: t('adminReviews.classified', { count: (r as { processed: number }).processed }) }), onError: fail })}>
               <Icon name="auto_fix_high" className="me-1 align-middle text-[18px]!" />
               {t('adminReviews.autoClassify')}
-            </Button>
+            </Button>}
             <IconButton icon="download" label={t('adminUi.exportCsv')} onClick={exportCsv} />
           </>
         }
       />
 
       {message && (
-        <div role="status" className={`mb-4 flex items-center justify-between rounded-lg px-4 py-2 text-sm ${message.tone === 'ok' ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger'}`}>
+        <div role={message.tone === 'ok' ? 'status' : 'alert'} className={`mb-4 flex items-center justify-between rounded-lg px-4 py-2 text-sm ${message.tone === 'ok' ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger'}`}>
           {message.text}
           <IconButton icon="close" label={t('adminUi.close')} onClick={() => setMessage(null)} />
         </div>
@@ -114,9 +115,9 @@ export function ReviewModerationPage() {
               <table className="w-full min-w-[56rem]">
                 <thead className="border-b border-border bg-sand">
                   <tr>
-                    <th className={thClass}>
+                    {USE_MOCKS && <th className={thClass}>
                       <input type="checkbox" aria-label={t('adminUi.selectAll')} checked={allSelected} onChange={(e) => setSelected(e.target.checked ? data.items.map((r) => r.id) : [])} />
-                    </th>
+                    </th>}
                     <th className={thClass}>{t('adminReviews.col.rating')}</th>
                     <th className={thClass}>{t('adminReviews.col.review')}</th>
                     <th className={thClass}>{t('adminReviews.col.author')}</th>
@@ -129,9 +130,9 @@ export function ReviewModerationPage() {
                 <tbody className="divide-y divide-border">
                   {data.items.map((review) => (
                     <tr key={review.id} className="hover:bg-sand/60">
-                      <td className={tdClass}>
-                        <input type="checkbox" aria-label={review.id} checked={selected.includes(review.id)} onChange={(e) => setSelected((s) => (e.target.checked ? [...s, review.id] : s.filter((id) => id !== review.id)))} />
-                      </td>
+                      {USE_MOCKS && <td className={tdClass}>
+                        <input type="checkbox" aria-label={t('adminUi.selectRow', { id: review.id })} checked={selected.includes(review.id)} onChange={(e) => setSelected((s) => (e.target.checked ? [...s, review.id] : s.filter((id) => id !== review.id)))} />
+                      </td>}
                       <td className={tdClass}><StarRating value={review.rating} /></td>
                       <td className={`${tdClass} max-w-sm`}>
                         <p className="line-clamp-2">{review.snippet}</p>
@@ -149,10 +150,13 @@ export function ReviewModerationPage() {
                       <td className={tdClass}><Badge tone={tones[review.status]}>{t(`adminReviews.status.${review.status}`)}</Badge></td>
                       <td className={tdClass}>
                         <div className="flex gap-1">
-                          {rowActions[review.status].map((a) => (
-                            <IconButton key={a.action} icon={a.icon} tone={a.tone} label={t(`adminReviews.action.${a.action}`)} disabled={decision.isPending} onClick={() => decide(review, a.action)} />
+                          {(USE_MOCKS ? rowActions[review.status] : rowActions[review.status].filter((a) => a.action === 'approve' || a.action === 'reject')).map((a) => (
+                            <IconButton key={a.action} icon={a.icon} tone={a.tone} label={t(`adminReviews.action.${a.action}`)} disabled={decision.isPending} onClick={() => {
+                              if (a.action === 'reject' && !USE_MOCKS) { setActive(review); setNote(''); return }
+                              decide(review, a.action)
+                            }} />
                           ))}
-                          <IconButton icon="delete" tone="danger" label={t('adminUi.delete')} onClick={() => setToDelete(review)} />
+                          {USE_MOCKS && <IconButton icon="delete" tone="danger" label={t('adminUi.delete')} onClick={() => setToDelete(review)} />}
                         </div>
                       </td>
                     </tr>
@@ -172,8 +176,10 @@ export function ReviewModerationPage() {
         footer={active && (
           <>
             <Button variant="outline" onClick={() => setActive(null)}>{t('adminUi.cancel')}</Button>
-            <Button variant="danger" isLoading={decision.isPending} onClick={() => decide(active, 'reject', note)}>{t('adminReviews.reject')}</Button>
-            <Button variant="secondary" isLoading={decision.isPending} onClick={() => decide(active, 'approve', note)}>{t('adminReviews.approvePublish')}</Button>
+            {(USE_MOCKS || active.status === 'pending' || active.status === 'reported') && <>
+              <Button variant="danger" isLoading={decision.isPending} disabled={!USE_MOCKS && !note.trim()} onClick={() => decide(active, 'reject', note)}>{t('adminReviews.reject')}</Button>
+              <Button variant="secondary" isLoading={decision.isPending} onClick={() => decide(active, 'approve', note)}>{t('adminReviews.approvePublish')}</Button>
+            </>}
           </>
         )}
       >
@@ -199,12 +205,13 @@ export function ReviewModerationPage() {
               <p className="mb-1 text-xs font-bold uppercase text-muted">{t('adminReviews.content')}</p>
               <p className="whitespace-pre-line rounded-lg bg-sand p-3 text-sm">{active.body}</p>
             </div>
-            <TextareaField label={t('adminReviews.auditNote')} value={note} onChange={(e) => setNote(e.target.value)} />
+            <TextareaField label={t('adminReviews.auditNote')} value={note} onChange={(e) => setNote(e.target.value)} required={!USE_MOCKS} />
+            {decision.isError && <p role="alert" className="text-sm text-danger">{getErrorMessage(decision.error, t('common.error'))}</p>}
           </>
         )}
       </Dialog>
 
-      <ConfirmDialog
+      {USE_MOCKS && <ConfirmDialog
         open={toDelete !== null}
         title={t('adminReviews.deleteTitle')}
         message={t('adminReviews.deleteMessage')}
@@ -212,7 +219,7 @@ export function ReviewModerationPage() {
         isLoading={remove.isPending}
         onClose={() => setToDelete(null)}
         onConfirm={() => toDelete && remove.mutate(toDelete.id, { onSuccess: () => { setToDelete(null); setMessage({ tone: 'ok', text: t('adminReviews.done.delete') }) }, onError: fail })}
-      />
+      />}
     </div>
   )
 }
