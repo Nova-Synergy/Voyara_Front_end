@@ -50,7 +50,7 @@ export function SignUpPage() {
   })
 
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-12">
+    <div className="grid overflow-hidden rounded-2xl border border-border/60 bg-surface-container-lowest shadow-xl lg:grid-cols-12">
       <PageBackground />
       <aside className="hidden flex-col justify-between gap-8 bg-linear-to-br from-primary-container to-primary p-12 text-white lg:col-span-5 lg:flex">
         <div className="flex items-center gap-3">

@@ -14,7 +14,7 @@ export function MyReviews({ onEdit, onDeleted }: { onEdit: (review: Review) => v
   const remove = useDeleteReview()
 
   return (
-    <section className="space-y-3 rounded-xl bg-white p-6 shadow-sm">
+    <section className="space-y-3 rounded-xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-xl font-bold">{t('acc.review.past')}</h2>
         {query.data && <Badge>{t('acc.review.total', { total: query.data.length })}</Badge>}

@@ -310,7 +310,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
               event.preventDefault()
               applySearch()
             }}
-            className="flex w-full max-w-4xl flex-col gap-2 rounded-2xl bg-white p-2 shadow-md sm:p-4"
+            className="flex w-full max-w-4xl flex-col gap-2 rounded-2xl border border-border/50 bg-surface-container-lowest p-2 shadow-md sm:p-4"
           >
             <div className="flex flex-col items-stretch gap-2 md:flex-row">
               <label className="flex h-12 min-w-0 flex-1 items-center rounded-xl bg-surface-container-high px-4">
@@ -330,7 +330,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
             <div className="flex items-center gap-1 overflow-x-auto pt-1">
               <span className="shrink-0 px-1 text-label-sm uppercase tracking-wider text-on-surface-variant">Quick Cities:</span>
               {['Cairo', 'Luxor', 'Aswan', 'Alexandria'].map((city) => (
-                <button key={city} type="button" onClick={() => applySearch(city)} className={`shrink-0 rounded-full px-3 py-1 text-label-md transition-colors ${appliedQuery.toLowerCase() === city.toLowerCase() ? 'bg-secondary text-white' : 'bg-surface-container-high text-on-surface hover:bg-secondary-container hover:text-on-secondary-container'}`}>
+                <button key={city} type="button" onClick={() => applySearch(city)} className={`shrink-0 rounded-full px-3 py-1 text-label-md transition-colors ${appliedQuery.toLowerCase() === city.toLowerCase() ? 'bg-secondary text-white dark:bg-[#0e7476]' : 'bg-surface-container-high text-on-surface hover:bg-secondary-container hover:text-on-secondary-container'}`}>
                   {city}
                 </button>
               ))}
@@ -348,7 +348,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => selectCategory(item)}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-label-md transition ${category === item ? 'bg-secondary text-white shadow-sm' : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-label-md transition ${category === item ? 'bg-secondary text-white shadow-sm dark:bg-[#0e7476]' : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`}
               >
                 {item}
               </button>
@@ -356,7 +356,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
           </div>
           <label className="flex shrink-0 items-center gap-2 self-end text-label-md text-on-surface-variant lg:self-auto">
             Sort by:
-            <span className="relative rounded-xl bg-white shadow-sm">
+            <span className="relative rounded-xl border border-border/50 bg-surface-container-lowest shadow-sm">
               <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1) }} className="cursor-pointer appearance-none rounded-xl bg-transparent py-2 pl-3 pr-9 text-label-md text-on-surface outline-none">
                 <option value="top-rated">Top Rated</option>
                 <option value="price-asc">Ticket Price: Low to High</option>
@@ -373,10 +373,10 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
         {pageItems.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {pageItems.map((destination) => (
-              <article key={destination.id} className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md">
+              <article key={destination.id} className="group flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-surface-container-lowest shadow-sm transition-shadow hover:shadow-md">
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-container">
                   <img src={destination.image} alt={destination.name} onError={(event) => { event.currentTarget.src = fallbackImage }} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-label-sm text-on-surface shadow-sm">
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-surface-container-lowest/90 px-2.5 py-1 text-label-sm text-on-surface shadow-sm backdrop-blur-sm">
                     <span className={`size-2 rounded-full ${destination.open ? 'bg-emerald-600' : 'bg-neutral-400'}`} />
                     {destination.open ? 'Open Now' : 'Closed Today'}
                   </span>
@@ -398,7 +398,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
                       <span className="text-label-sm text-on-surface-variant">Ticket Price</span>
                       <span className="text-body-md-medium text-primary">{formatPrice(destination.price)}</span>
                     </div>
-                    <Link to={paths.destinationDetails.replace(':id', destination.id)} className="rounded-xl bg-white px-4 py-2 text-label-md text-secondary shadow-sm transition-colors hover:bg-primary hover:text-white">
+                    <Link to={paths.destinationDetails.replace(':id', destination.id)} className="rounded-xl bg-surface-container-lowest px-4 py-2 text-label-md text-secondary shadow-sm transition-colors hover:bg-primary-container hover:text-white">
                       View Details
                     </Link>
                   </div>
@@ -411,7 +411,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
             <Icon name="search_off" className="text-[40px]! text-outline" />
             <h2 className="mt-2 text-headline-sm">No destinations found</h2>
             <p className="mt-1 text-body-md text-on-surface-variant">Try another search or clear the selected filters.</p>
-            <button type="button" onClick={() => { setQuery(''); setAppliedQuery(''); selectCategory('All Places') }} className="mt-4 rounded-lg bg-secondary px-4 py-2 text-label-md text-white hover:bg-brand-hover">
+            <button type="button" onClick={() => { setQuery(''); setAppliedQuery(''); selectCategory('All Places') }} className="mt-4 rounded-lg bg-secondary px-4 py-2 text-label-md text-white hover:bg-brand-hover dark:bg-[#0e7476]">
               Clear filters
             </button>
           </div>
@@ -427,7 +427,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
                 <Icon name="chevron_left" className="text-[16px]!" /> Previous
               </button>
               {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => (
-                <button key={pageNumber} type="button" aria-current={pageNumber === page ? 'page' : undefined} onClick={() => setPage(pageNumber)} className={`flex size-9 items-center justify-center rounded-lg text-label-md ${pageNumber === page ? 'bg-primary text-white shadow-sm' : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`}>
+                <button key={pageNumber} type="button" aria-current={pageNumber === page ? 'page' : undefined} onClick={() => setPage(pageNumber)} className={`flex size-9 items-center justify-center rounded-lg text-label-md ${pageNumber === page ? 'bg-primary-container text-white shadow-sm' : 'bg-surface-container-low text-on-surface hover:bg-surface-container-high'}`}>
                   {pageNumber}
                 </button>
               ))}
@@ -439,7 +439,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
-      <section className="border-t border-gold/20 bg-[#ede6d6]/50 py-14">
+      <section className="border-t border-gold/20 bg-[#ede6d6]/50 py-14 dark:bg-surface-container-low/60">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <header className="mx-auto mb-9 max-w-2xl text-center">
             <span className="mb-2 block text-label-sm uppercase tracking-[0.2em] text-gold">Curated Living</span>
@@ -448,11 +448,11 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
           </header>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {stays.map((stay) => (
-              <article key={stay.name} className="group flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-[#ede6d6] shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+              <article key={stay.name} className="group flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-[#ede6d6] shadow-md transition hover:-translate-y-1 hover:shadow-xl dark:bg-surface-container-lowest">
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface-container">
                   <img src={stay.image} alt={stay.name} onError={(event) => { event.currentTarget.src = fallbackImage }} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">{stay.type}</span>
-                  <span className="absolute bottom-3 right-3 rounded-full bg-ink/85 px-2.5 py-0.5 text-xs font-bold text-gold">{stay.price}</span>
+                  <span className="absolute left-3 top-3 rounded-full bg-[#1e242b] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white">{stay.type}</span>
+                  <span className="absolute bottom-3 right-3 rounded-full bg-[#1e242b]/85 px-2.5 py-0.5 text-xs font-bold text-gold">{stay.price}</span>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-5">
                   <div>
@@ -471,14 +471,14 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link to={paths.aroundMe} className="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-[#ede6d6] px-6 py-3 text-label-md text-ink shadow-sm transition hover:border-gold hover:bg-white">
+            <Link to={paths.aroundMe} className="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-[#ede6d6] px-6 py-3 text-label-md text-ink shadow-sm transition hover:border-gold hover:bg-surface-container-lowest dark:bg-surface-container">
               Browse Dining &amp; Stays Nearby <Icon name="arrow_forward" className="text-[18px]!" />
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-gold/20 bg-[#faf7f0] py-14">
+      <section className="border-t border-gold/20 bg-[#faf7f0] py-14 dark:bg-background">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <span className="mb-2 block text-label-sm uppercase tracking-[0.2em] text-gold">Intelligent Bazaar Compass</span>
@@ -490,10 +490,10 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
               <Icon name="photo_camera" className="text-[20px]! transition-transform group-hover:scale-110" /> Try Fair Price AI
             </button>
           </div>
-          <div className="mx-auto w-full max-w-md space-y-4 rounded-2xl border border-gold bg-[#ede6d6] p-5 shadow-xl">
+          <div className="mx-auto w-full max-w-md space-y-4 rounded-2xl border border-gold bg-[#ede6d6] p-5 shadow-xl dark:bg-surface-container-lowest">
             <div className="flex items-center justify-between gap-3 border-b border-ink/10 pb-3">
               <div className="flex items-center gap-2"><Icon name="verified" className="text-[20px]! text-gold" /><span className="font-bold text-ink">Fair Price Analysis</span></div>
-              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800">Sample</span>
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">Sample</span>
             </div>
             <div className="flex aspect-[16/8] items-center justify-center rounded-xl border border-gold/30 bg-surface-container-high text-on-surface-variant">
               <div className="text-center"><Icon name="photo" className="text-[36px]! text-gold" /><p className="text-xs">Example item preview</p></div>
@@ -501,7 +501,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
             <div className="space-y-2">
               <p className="text-xs font-medium text-on-surface-variant">Example detected item</p>
               <h3 className="font-bold text-ink">Handcrafted Alabaster Scarab</h3>
-              <div className="flex items-center justify-between rounded-xl border border-gold/20 bg-[#faf7f0] p-3">
+              <div className="flex items-center justify-between rounded-xl border border-gold/20 bg-[#faf7f0] p-3 dark:bg-surface-container-low">
                 <span className="text-xs text-on-surface-variant">Illustrative price range</span>
                 <span className="font-bold text-primary">450–620 EGP</span>
               </div>
@@ -511,7 +511,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
-      <section className="border-t border-gold/20 bg-[#ede6d6]/50 py-14">
+      <section className="border-t border-gold/20 bg-[#ede6d6]/50 py-14 dark:bg-surface-container-low/60">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <header className="mx-auto mb-7 max-w-2xl text-center">
             <span className="mb-2 block text-label-sm uppercase tracking-[0.2em] text-gold">Live &amp; Nearby</span>
@@ -520,30 +520,30 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
           </header>
           <div className="mb-7 flex flex-wrap items-center justify-center gap-2">
             {['Hotels', 'Restaurants', 'Attractions', 'Transport'].map((item) => (
-              <button key={item} type="button" aria-pressed={activeNearby === item} onClick={() => { setActiveNearby(item); setSelectedNearby(null) }} className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${activeNearby === item ? 'border-gold/40 bg-ink text-white' : 'border-ink/10 bg-[#ede6d6] text-ink hover:border-gold'}`}>
+              <button key={item} type="button" aria-pressed={activeNearby === item} onClick={() => { setActiveNearby(item); setSelectedNearby(null) }} className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${activeNearby === item ? 'border-gold/40 bg-[#1e242b] text-white dark:bg-primary-container' : 'border-ink/10 bg-[#ede6d6] text-ink hover:border-gold dark:bg-surface-container'}`}>
                 {item}
               </button>
             ))}
           </div>
-          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-[#ede6d6] p-5 shadow-lg sm:p-6">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#07162C 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-[#ede6d6] p-5 shadow-lg dark:bg-surface-container-lowest sm:p-6">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-15" style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
             <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-ink/85 px-3 py-1.5 text-xs text-white"><Icon name="near_me" className="text-[16px]! text-gold" /> Luxor Historic Center · Demo Map</span>
-              <span className="rounded-md border border-gold/30 bg-[#faf7f0]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink">Nearby places</span>
+              <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-[#1e242b]/85 px-3 py-1.5 text-xs text-white"><Icon name="near_me" className="text-[16px]! text-gold" /> Luxor Historic Center · Demo Map</span>
+              <span className="rounded-md border border-gold/30 bg-[#faf7f0]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink dark:bg-surface-container/90">Nearby places</span>
             </div>
             <div className="relative z-10 my-8 flex flex-wrap items-center justify-around gap-5">
               {visibleNearby.length > 0 ? visibleNearby.map((place) => (
-                <button key={place.name} type="button" onClick={() => setSelectedNearby(place.name)} className="flex flex-col items-center gap-1 rounded-lg p-2 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-secondary">
-                  <span className={`flex size-10 items-center justify-center rounded-full border-2 border-white text-white shadow-lg ${place.type === 'Restaurants' ? 'bg-secondary' : place.type === 'Transport' ? 'bg-primary' : 'bg-primary-container'}`}><Icon name={place.icon} className="text-[18px]!" /></span>
-                  <span className="rounded bg-[#faf7f0] px-2 py-0.5 text-[10px] font-bold text-ink shadow-sm">{place.name} ({place.distance})</span>
+                <button key={place.name} type="button" onClick={() => setSelectedNearby(place.name)} className="flex flex-col items-center gap-1 rounded-lg p-2 transition hover:bg-surface-container-lowest/60 focus-visible:outline-2 focus-visible:outline-secondary">
+                  <span className={`flex size-10 items-center justify-center rounded-full border-2 border-white text-white shadow-lg ${place.type === 'Restaurants' ? 'bg-secondary dark:bg-[#0e7476]' : place.type === 'Transport' ? 'bg-primary-container' : 'bg-primary-container'}`}><Icon name={place.icon} className="text-[18px]!" /></span>
+                  <span className="rounded bg-[#faf7f0] px-2 py-0.5 text-[10px] font-bold text-ink shadow-sm dark:bg-surface-container">{place.name} ({place.distance})</span>
                 </button>
               )) : (
-                <p className="rounded-xl bg-white/80 px-4 py-3 text-sm text-on-surface-variant">No {activeNearby.toLowerCase()} pins are available in this demo area.</p>
+                <p className="rounded-xl bg-surface-container-lowest/85 px-4 py-3 text-sm text-on-surface-variant">No {activeNearby.toLowerCase()} pins are available in this demo area.</p>
               )}
             </div>
             <div className="relative z-10 flex flex-col items-center gap-3">
-              {selectedNearby && <p aria-live="polite" className="rounded-lg bg-white/90 px-3 py-1.5 text-sm font-semibold text-ink">{selectedNearby} selected</p>}
-              <Link to={paths.aroundMe} className="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-[#ede6d6] px-6 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-gold hover:bg-[#faf7f0]">
+              {selectedNearby && <p aria-live="polite" className="rounded-lg bg-surface-container-lowest/90 px-3 py-1.5 text-sm font-semibold text-ink">{selectedNearby} selected</p>}
+              <Link to={paths.aroundMe} className="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-[#ede6d6] px-6 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-gold hover:bg-[#faf7f0] dark:bg-surface-container dark:hover:bg-surface-container-high">
                 Explore What&apos;s Nearby <Icon name="explore" className="text-[16px]!" />
               </Link>
             </div>
@@ -551,7 +551,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
-      <section className="border-t border-gold/20 bg-[#faf7f0] py-14">
+      <section className="border-t border-gold/20 bg-[#faf7f0] py-14 dark:bg-background">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <header className="mx-auto mb-9 max-w-2xl text-center">
             <span className="mb-2 block text-label-sm uppercase tracking-[0.2em] text-gold">24/7 Traveler Care</span>
@@ -559,15 +559,15 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
             <p className="text-base leading-relaxed text-on-surface-variant">Quick access to emergency services and practical support while traveling in Egypt.</p>
           </header>
           <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <a href="tel:126" className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md transition hover:shadow-lg">
+            <a href="tel:126" className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md transition hover:shadow-lg dark:bg-surface-container-lowest">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-white shadow-sm"><Icon name="local_police" className="text-[24px]!" /></span>
               <span className="flex flex-col gap-1"><strong className="text-ink">Tourist Police</strong><span className="text-lg font-bold text-primary">Call 126</span><span className="text-xs text-on-surface-variant">Tourist assistance in Egypt</span></span>
             </a>
-            <a href="tel:123" className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md transition hover:shadow-lg">
+            <a href="tel:123" className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md transition hover:shadow-lg dark:bg-surface-container-lowest">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-white shadow-sm"><Icon name="medical_services" className="text-[24px]!" /></span>
               <span className="flex flex-col gap-1"><strong className="text-ink">Medical Ambulance</strong><span className="text-lg font-bold text-primary">Call 123</span><span className="text-xs text-on-surface-variant">Emergency medical response</span></span>
             </a>
-            <div className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md">
+            <div className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-[#ede6d6] p-6 shadow-md dark:bg-surface-container-lowest">
               <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-white shadow-sm"><Icon name="shield" className="text-[24px]!" /></span>
               <div className="flex flex-col gap-1"><strong className="text-ink">Lost Passport / Embassy</strong><span className="text-sm font-bold text-secondary">Contact your embassy</span><span className="text-xs text-on-surface-variant">Use your embassy’s official contact details for assistance.</span></div>
             </div>
@@ -581,11 +581,11 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
       </section>
 
       {selectedStay && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedStay(null) }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="destination-detail-title" className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedStay(null) }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="destination-detail-title" className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-surface-container-lowest shadow-2xl">
             <div className="relative">
               <img src={selectedStay.image} alt="" onError={(event) => { event.currentTarget.src = fallbackImage }} className="h-52 w-full object-cover" />
-              <button type="button" aria-label="Close details" onClick={() => setSelectedStay(null)} className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/90 text-ink shadow hover:bg-white"><Icon name="close" /></button>
+              <button type="button" aria-label="Close details" onClick={() => setSelectedStay(null)} className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-surface-container-lowest/90 text-ink shadow hover:bg-surface-container-lowest"><Icon name="close" /></button>
             </div>
             <div className="space-y-4 p-5">
               <div>
@@ -595,7 +595,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
               <p className="text-sm leading-relaxed text-on-surface-variant">{selectedStay.description}</p>
               <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
                 <button type="button" onClick={() => setSelectedStay(null)} className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-sand">Close</button>
-                <Link to={paths.journey} className="rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover">Plan a Journey</Link>
+                <Link to={paths.journey} className="rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover dark:bg-[#0e7476]">Plan a Journey</Link>
               </div>
             </div>
           </section>
@@ -603,8 +603,8 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
       )}
 
       {showPriceDemo && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowPriceDemo(false) }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="fair-price-title" className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowPriceDemo(false) }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="fair-price-title" className="w-full max-w-lg rounded-2xl border border-border bg-surface-container-lowest p-6 shadow-2xl">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div><p className="text-label-sm uppercase tracking-wider text-gold">Fair Price AI</p><h2 id="fair-price-title" className="mt-1 text-headline-md">Check an item</h2></div>
               <button type="button" aria-label="Close fair price demo" onClick={() => setShowPriceDemo(false)} className="flex size-9 items-center justify-center rounded-full text-muted hover:bg-sand"><Icon name="close" /></button>

@@ -37,7 +37,7 @@ export function GuideChatPage() {
   if (!current || current.status !== 'accepted') {
     const waiting = current?.status === 'pending'
     return (
-      <div className="mx-auto max-w-lg space-y-4 rounded-2xl bg-white p-10 text-center shadow-sm">
+      <div className="mx-auto max-w-lg space-y-4 rounded-2xl border border-border/50 bg-surface-container-lowest p-10 text-center shadow-sm">
         <PageBackground />
         <Icon name={waiting ? 'hourglass_top' : 'lock'} className="text-[56px]! text-primary" />
         <h1 className="text-xl font-bold">{t(waiting ? 'guides.chat.waitingTitle' : 'guides.chat.lockedTitle')}</h1>
@@ -70,7 +70,7 @@ export function GuideChatPage() {
           </Link>
           <div className="h-5 w-px shrink-0 bg-outline-variant/40" />
           <div className="flex min-w-0 items-center gap-3">
-            <GuideAvatar name={current.guideName} src={current.guideAvatarUrl} className="size-12 rounded-full shadow-sm ring-2 ring-white" />
+            <GuideAvatar name={current.guideName} src={current.guideAvatarUrl} className="size-12 rounded-full shadow-sm ring-2 ring-surface-container-lowest" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="truncate text-headline-sm">{current.guideName}</h1>
@@ -119,9 +119,9 @@ export function GuideChatPage() {
         {send.isError && <p role="alert" className="pb-2 text-sm text-danger">{getErrorMessage(send.error, t('guides.chat.sendFailed'))}</p>}
         <form onSubmit={submit} className="flex items-center gap-2">
           <input type="text" value={text} maxLength={MAX_LENGTH} onChange={(event) => setText(event.target.value)} aria-label={t('guides.chat.placeholder')} placeholder={t('guides.chat.placeholder')}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-outline-variant bg-white px-4 text-sm shadow-sm outline-none transition-colors placeholder:text-on-surface-variant/70 focus:border-primary" />
+            className="h-11 min-w-0 flex-1 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 text-sm text-on-surface shadow-sm outline-none transition-colors placeholder:text-on-surface-variant/70 focus:border-primary" />
           <button type="submit" disabled={!text.trim() || send.isPending}
-            className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-5 text-[15px] font-semibold text-on-primary shadow-sm transition hover:bg-primary-container active:scale-95 disabled:opacity-50">
+            className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary-container px-5 text-[15px] font-semibold text-on-primary shadow-sm transition hover:bg-primary active:scale-95 disabled:opacity-50">
             {t('guides.chat.send')}
             <Icon name="send" className="text-[18px]! rtl:-scale-x-100" />
           </button>

@@ -16,7 +16,7 @@ export function GuideRequestsPanel() {
   const linkClass = 'text-label-md font-semibold text-secondary hover:underline'
 
   return (
-    <section aria-labelledby="journey-guide-requests" className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
+    <section aria-labelledby="journey-guide-requests" className="space-y-3 rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <h2 id="journey-guide-requests" className="text-headline-sm">{t('journey.requests.title')}</h2>
         <Link to={paths.guides} className={linkClass}>{t('journey.requests.find')}</Link>

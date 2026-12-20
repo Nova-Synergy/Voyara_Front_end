@@ -20,7 +20,7 @@ function readSettings(): { language: (typeof platformLanguages)[number]; currenc
 }
 
 const selectClass =
-  'h-11 w-full cursor-pointer appearance-none rounded-lg border border-[#e2e8f0] bg-surface-container-lowest ps-11 pe-10 text-body-md text-on-surface shadow-sm transition-colors focus:border-[#c1502e] focus:bg-surface-container-low focus:ring-3 focus:ring-[#c1502e]/15 focus:outline-none'
+  'h-11 w-full cursor-pointer appearance-none rounded-lg border border-border bg-surface-container-lowest ps-11 pe-10 text-body-md text-on-surface shadow-sm transition-colors focus:border-primary-container focus:bg-surface-container-low focus:ring-3 focus:ring-primary-container/15 focus:outline-none'
 
 function Field({ id, label, tag, hint, icon, children }: { id: string; label: string; tag: string; hint: string; icon: string; children: React.ReactNode }) {
   return (
@@ -78,7 +78,7 @@ export function SettingsPage() {
         <p className="mt-space-xs text-body-md text-on-surface-variant">{t('admin.settingsPage.description')}</p>
       </div>
 
-      <div className="rounded-xl border border-[#e2e8f0] bg-surface-container-lowest p-space-lg shadow-sm sm:p-space-xl">
+      <div className="rounded-xl border border-border bg-surface-container-lowest p-space-lg shadow-sm sm:p-space-xl">
         <form onSubmit={onSubmit} className="flex flex-col gap-space-lg">
           <div className="flex flex-col gap-space-md">
             <Field id="default-language" label={t('admin.settingsPage.language.label')} tag="LOCALE_BASE" hint={t('admin.settingsPage.language.hint')} icon="translate">

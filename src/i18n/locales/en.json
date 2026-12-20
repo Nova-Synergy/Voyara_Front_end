@@ -16,7 +16,9 @@
     "safetyGuide": "Safety Guide",
     "culture": "Culture & Customs",
     "findGuide": "Find a Guide",
-    "userMenu": "User menu"
+    "userMenu": "User menu",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode"
   },
   "home": {
     "title": "Welcome to Voyara"

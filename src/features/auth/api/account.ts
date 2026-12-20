@@ -8,9 +8,10 @@ export async function register(request: RegisterRequest): Promise<LoginResponse 
   return data
 }
 
-export async function requestPasswordReset(_email: string): Promise<void> {
+/** POST /auth/forgot-password. The API answers the same for known and unknown addresses (no account disclosure). */
+export async function requestPasswordReset(email: string): Promise<void> {
   if (USE_MOCKS) return mockResponse(undefined)
-  throw new Error('Password reset is not available in the supplied Swagger API.')
+  await api.post('/auth/forgot-password', { email: email.trim() })
 }
 
 export async function changePassword(request: { currentPassword: string; newPassword: string; confirmNewPassword: string }): Promise<void> {
@@ -24,5 +25,6 @@ export const DEMO_RESET_TOKEN = 'demo-reset-token'
 export async function resetPassword(request: ResetPasswordRequest): Promise<void> {
   if (!request.token) throw new Error('Missing reset token')
   if (USE_MOCKS) return mockResponse(undefined)
-  throw new Error('Password reset is not available in the supplied Swagger API.')
+  // POST /auth/reset-password with the token from the e-mailed link; the API rejects invalid, expired or used tokens with 400
+  await api.post('/auth/reset-password', { token: request.token, newPassword: request.newPassword })
 }

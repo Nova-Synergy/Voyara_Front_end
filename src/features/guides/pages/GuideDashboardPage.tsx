@@ -33,7 +33,7 @@ export function GuideDashboardPage() {
     <div className="space-y-6">
       <PageBackground />
 
-      <section className="flex flex-col justify-between gap-6 rounded-2xl bg-white p-6 shadow-sm md:flex-row md:items-end md:p-8">
+      <section className="flex flex-col justify-between gap-6 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm md:flex-row md:items-end md:p-8">
         <div className="max-w-2xl space-y-2">
           <span className="inline-flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1 text-label-sm uppercase text-primary">
             <Icon name="verified" className="text-[15px]! [font-variation-settings:'FILL'_1]" />
@@ -70,14 +70,14 @@ export function GuideDashboardPage() {
             <label className="flex items-center gap-2 text-sm text-on-surface-variant">
               {t('guides.sort.label')}
               <select value={filters.sort} onChange={(event) => update({ sort: event.target.value as GuideSort })}
-                className="rounded-lg bg-white px-2 py-1.5 text-label-md text-primary shadow-sm outline-brand">
+                className="rounded-lg border border-border/50 bg-surface-container-lowest px-2 py-1.5 text-label-md text-primary shadow-sm outline-brand">
                 {sortOptions.map((option) => <option key={option} value={option}>{t(`guides.sort.${option}`)}</option>)}
               </select>
             </label>
           </div>
 
           {query.data.items.length === 0 ? (
-            <div className="space-y-3 rounded-2xl bg-white p-12 text-center shadow-sm">
+            <div className="space-y-3 rounded-2xl border border-border/50 bg-surface-container-lowest p-12 text-center shadow-sm">
               <Icon name="person_search" className="text-[56px]! text-primary" />
               <h3 className="text-xl font-bold">{t('guides.results.emptyTitle')}</h3>
               <p className="text-sm text-on-surface-variant">{t('guides.results.emptyText')}</p>

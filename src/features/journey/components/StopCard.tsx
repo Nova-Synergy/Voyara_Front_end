@@ -26,7 +26,7 @@ interface Props {
 export function StopCard({ stop, index, onRemove, isRemoving = false }: Props) {
   const { t, i18n } = useTranslation()
   return (
-    <li className={cn('flex items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
+    <li className={cn('flex items-center justify-between gap-4 rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
       <div className="flex min-w-0 items-center gap-4">
         <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-surface-container"><StopImage src={stop.imageUrl} name={stop.name} /></div>
         <div className="min-w-0">

@@ -33,13 +33,13 @@ export function ForgotPasswordPage() {
             aria-pressed={step === value}
             disabled={value === 2 && !token && !USE_MOCKS}
             onClick={() => setStep(value)}
-            className={cn('rounded-full py-2 disabled:opacity-50', step === value ? 'bg-white text-primary shadow-sm' : 'text-on-surface-variant')}
+            className={cn('rounded-full py-2 disabled:opacity-50', step === value ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant')}
           >
             {t(value === 1 ? 'acc.reset.tabRequest' : 'acc.reset.tabNew')}
           </button>
         ))}
       </div>
-      <section className="space-y-5 rounded-2xl bg-white p-6 shadow-lg sm:p-10">
+      <section className="space-y-5 rounded-2xl border border-border/60 bg-surface-container-lowest p-6 shadow-lg sm:p-10">
         <div className="space-y-2">
           <span className="inline-block rounded-full bg-surface-container-low px-3 py-1 text-[11px] font-bold uppercase text-brand">{t('acc.reset.step', { step })}</span>
           <h1 className="text-3xl font-bold">{t(step === 1 ? 'acc.reset.title' : 'acc.reset.newTitle')}</h1>

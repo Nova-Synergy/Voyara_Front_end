@@ -50,10 +50,10 @@ export function ProfilePage() {
   return (
     <div className="space-y-6">
       <PageBackground />
-      <header className="flex flex-wrap items-center gap-5 rounded-2xl bg-white p-6 shadow-sm">
+      <header className="flex flex-wrap items-center gap-5 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
         {profile.avatarUrl
           ? <img src={profile.avatarUrl} alt="" className="size-24 rounded-full object-cover shadow" />
-          : <span className="flex size-24 items-center justify-center rounded-full bg-brand text-2xl font-bold text-white">{initials}</span>}
+          : <span className="flex size-24 items-center justify-center rounded-full bg-brand text-2xl font-bold text-white dark:bg-[#0e7476]">{initials}</span>}
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-bold">{profile.fullName}</h1>
@@ -82,7 +82,7 @@ export function ProfilePage() {
         ))}
       </div>
       {tabs.map((item) => (
-        <div key={item.id} role="tabpanel" id={panelId(item.id)} aria-labelledby={tabId(item.id)} hidden={tab !== item.id} tabIndex={0} className="rounded-2xl bg-white p-6 shadow-sm">
+        <div key={item.id} role="tabpanel" id={panelId(item.id)} aria-labelledby={tabId(item.id)} hidden={tab !== item.id} tabIndex={0} className="rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
           {/* Only the open tab is rendered, so the other tabs do not load their data yet */}
           {tab === item.id && item.id === 'personal' && <PersonalInfoTab profile={profile} />}
           {tab === item.id && item.id === 'interests' && <PreferencesTab preferences={profile.preferences} />}

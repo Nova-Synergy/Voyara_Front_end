@@ -23,7 +23,7 @@ export function OnboardingPage() {
         event.preventDefault()
         mutation.mutate({ interests: selected, budget }, { onSuccess: () => void navigate(paths.home) })
       }}
-      className="mx-auto max-w-[608px] space-y-6 rounded-2xl bg-white p-6 shadow-xl sm:p-10"
+      className="mx-auto max-w-[608px] space-y-6 rounded-2xl border border-border/60 bg-surface-container-lowest p-6 shadow-xl sm:p-10"
     >
       <PageBackground />
       <div className="space-y-2">

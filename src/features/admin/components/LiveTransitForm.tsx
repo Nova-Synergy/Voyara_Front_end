@@ -18,10 +18,10 @@ export function LiveTransitForm({ entry, types, cities, saving, error, onSave, o
     onSave(entry ? update : values)
   }
   return <form onSubmit={submit} className="space-y-4" noValidate>
-    {!entry && <><label className="block text-sm font-medium">City<select className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2" value={values.cityId} onChange={(e) => change('cityId', e.target.value)} required>
+    {!entry && <><label className="block text-sm font-medium">City<select className="mt-1 w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-ink" value={values.cityId} onChange={(e) => change('cityId', e.target.value)} required>
         <option value="">Choose city ID</option>{cities.map((city) => <option key={city.id} value={city.id}>{city.id} (country {city.countryId})</option>)}
       </select></label>
-      <label className="block text-sm font-medium">Transport type<select className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2" value={values.transportTypeId} onChange={(e) => change('transportTypeId', Number(e.target.value))} required>
+      <label className="block text-sm font-medium">Transport type<select className="mt-1 w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-ink" value={values.transportTypeId} onChange={(e) => change('transportTypeId', Number(e.target.value))} required>
         {types.map((type) => <option key={type.id} value={type.id}>{type.name} ({type.code})</option>)}
       </select></label></>}
     {entry && <p className="text-xs text-muted">City {entry.cityId} · {entry.transportTypeName} (type {entry.transportTypeId})</p>}

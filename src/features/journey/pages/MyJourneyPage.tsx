@@ -30,11 +30,11 @@ export function MyJourneyPage() {
     return (
       <div className="space-y-6">
         <PageBackground />
-        <div className="mx-auto my-10 flex max-w-xl flex-col items-center rounded-2xl bg-white p-10 text-center shadow-sm">
+        <div className="mx-auto my-10 flex max-w-xl flex-col items-center rounded-2xl border border-border/50 bg-surface-container-lowest p-10 text-center shadow-sm">
           <div className="mb-4 flex size-20 items-center justify-center rounded-full bg-surface-container-high"><Icon name="explore" className="text-[40px]! text-primary" /></div>
           <h1 className="mb-2 text-headline-lg">{t('journey.empty.title')}</h1>
           <p className="mb-6 max-w-md text-body-lg text-on-surface-variant">{t('journey.empty.text')}</p>
-          <Link to={paths.assistant} className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-8 text-label-md text-on-primary shadow-sm hover:bg-primary-container">
+          <Link to={paths.assistant} className="inline-flex h-12 items-center gap-2 rounded-lg bg-primary-container px-8 text-label-md text-on-primary shadow-sm hover:bg-primary">
             <Icon name="smart_toy" className="text-[18px]!" />
             {t('journey.empty.cta')}
             <Icon name="arrow_forward" className="text-[18px]! rtl:-scale-x-100" />
@@ -58,7 +58,7 @@ export function MyJourneyPage() {
     <div className="space-y-6">
       <PageBackground />
 
-      <header className="rounded-xl bg-white p-6 shadow-sm">
+      <header className="rounded-xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
         <p className="mb-1 flex items-center gap-2 text-label-sm uppercase tracking-wide text-secondary">
           <span className="size-2.5 rounded-full bg-secondary" />
           {t('journey.active')}
@@ -72,7 +72,7 @@ export function MyJourneyPage() {
           const selected = item.id === day.id
           return (
             <button key={item.id} type="button" role="tab" id={`tab-${item.id}`} aria-selected={selected} aria-controls="journey-day-panel" onClick={() => setDayId(item.id)}
-              className={cn('flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-label-md transition', selected ? 'bg-primary text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface')}>
+              className={cn('flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-label-md transition', selected ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface')}>
               <Icon name={item.icon} className="text-[16px]!" />
               {t('journey.dayTab', { number: index + 1, label: item.label })}
             </button>
@@ -84,7 +84,7 @@ export function MyJourneyPage() {
         <div id="journey-day-panel" role="tabpanel" aria-labelledby={`tab-${day.id}`} className="space-y-4 lg:col-span-8">
           {remove.isError && <p role="alert" className="text-sm text-danger">{getErrorMessage(remove.error, t('common.error'))}</p>}
           {day.stops.length === 0 ? (
-            <p className="rounded-xl bg-white p-8 text-center text-sm text-on-surface-variant shadow-sm">{t('journey.dayEmpty')}</p>
+            <p className="rounded-xl border border-border/50 bg-surface-container-lowest p-8 text-center text-sm text-on-surface-variant shadow-sm">{t('journey.dayEmpty')}</p>
           ) : (
             <ul className="space-y-3">
               {day.stops.map((stop, index) => (
@@ -93,16 +93,16 @@ export function MyJourneyPage() {
             </ul>
           )}
 
-          <form onSubmit={submit} className="space-y-3 rounded-xl bg-white p-6 shadow-sm">
+          <form onSubmit={submit} className="space-y-3 rounded-xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
             <label htmlFor="journey-prompt" className="flex items-center gap-2 text-headline-sm">
               <Icon name="auto_fix_high" className="text-[20px]! text-primary" />
               {t('journey.regenerate.title')}
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input id="journey-prompt" type="text" value={prompt} maxLength={300} onChange={(event) => setPrompt(event.target.value)} placeholder={t('journey.regenerate.placeholder')}
-                className="h-11 flex-1 rounded-lg bg-surface-container-low px-4 text-sm outline-none placeholder:text-on-surface-variant/60 focus:bg-white focus:ring-2 focus:ring-primary/20" />
+                className="h-11 flex-1 rounded-lg bg-surface-container-low px-4 text-sm text-on-surface outline-none placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20" />
               <button type="submit" disabled={!prompt.trim() || regenerate.isPending}
-                className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-label-md text-on-primary shadow-sm transition hover:bg-primary-container disabled:opacity-50">
+                className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary-container px-6 text-label-md text-on-primary shadow-sm transition hover:bg-primary disabled:opacity-50">
                 <Icon name="cached" className={cn('text-[18px]!', regenerate.isPending && 'animate-spin')} />
                 {t(regenerate.isPending ? 'journey.regenerate.working' : 'journey.regenerate.submit')}
               </button>
@@ -113,7 +113,7 @@ export function MyJourneyPage() {
         </div>
 
         <aside className="space-y-4 lg:col-span-4">
-          <section aria-labelledby="journey-route" className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
+          <section aria-labelledby="journey-route" className="space-y-3 rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 id="journey-route" className="text-headline-sm">{t('journey.route.title')}</h2>
               <span className="rounded-full bg-secondary-fixed/50 px-2 py-0.5 text-label-sm text-secondary">{t('journey.route.day', { number: dayNumber })}</span>

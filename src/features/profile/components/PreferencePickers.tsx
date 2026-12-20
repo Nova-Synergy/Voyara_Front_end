@@ -30,7 +30,7 @@ export function BudgetPicker({ value, onChange }: { value: Budget; onChange: (va
     <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-container p-1">
       {budgets.map((budget) => (
         <button key={budget.id} type="button" aria-pressed={value === budget.id} onClick={() => onChange(budget.id)}
-          className={cn('flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-xs font-semibold', value === budget.id ? 'bg-white text-primary shadow-sm' : 'text-on-surface')}>
+          className={cn('flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-xs font-semibold', value === budget.id ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface')}>
           <Icon name={budget.icon} className="text-[18px]!" />
           <span>{t(`acc.budget.${budget.id}`)} <bdi>({budget.symbol})</bdi></span>
         </button>

@@ -79,7 +79,7 @@ export function NewPasswordForm({ token }: { token: string }) {
       <TextField label={t('acc.confirmPassword')} type="password" icon="lock" autoComplete="new-password" error={errors.confirmPassword?.message} {...register('confirmPassword')} />
       <ul className="space-y-1.5 rounded-lg bg-surface-container-low p-3 text-xs">
         <Rule isMet={password.length >= 8} label={t('acc.reset.ruleLength')} />
-        <Rule isMet={/[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password)} label={t('acc.reset.ruleMix')} />
+        <Rule isMet={/[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password) && /[^a-zA-Z0-9]/.test(password)} label={t('acc.reset.ruleMix')} />
       </ul>
       {mutation.isError && <p role="alert" className="text-sm text-danger">{getErrorMessage(mutation.error, t('common.error'))}</p>}
       <SubmitButton className="w-full" icon="task_alt" isLoading={mutation.isPending}>{t('acc.reset.submit')}</SubmitButton>

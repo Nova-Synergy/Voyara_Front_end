@@ -364,7 +364,7 @@ export function DiningStaysPage() {
                     <div className="relative h-64 w-full overflow-hidden bg-surface-container">
                       <img src={listing.image} alt={listing.imageAlt} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent" />
-                      <span className={`absolute left-3.5 top-3.5 rounded-full px-2.5 py-1 text-label-sm shadow-sm ${listing.kind === 'restaurant' ? 'bg-secondary text-on-secondary' : 'bg-primary-container text-on-primary'}`}>
+                      <span className={`absolute left-3.5 top-3.5 rounded-full px-2.5 py-1 text-label-sm shadow-sm ${listing.kind === 'restaurant' ? 'bg-secondary text-on-secondary dark:bg-[#0e7476]' : 'bg-primary-container text-on-primary'}`}>
                         {listing.kind === 'restaurant' ? 'Restaurant' : 'Hotel'}
                       </span>
                       <button
@@ -409,7 +409,7 @@ export function DiningStaysPage() {
                 Showing <span className="font-bold text-on-surface">{visibleListings.length}</span> of <span className="font-bold text-on-surface">{filteredListings.length}</span> curated places
               </p>
               {visibleListings.length < filteredListings.length && (
-                <button type="button" onClick={() => setVisibleCount((count) => count + 6)} className="flex h-11 items-center gap-2 rounded-xl bg-secondary px-6 text-label-md text-on-secondary shadow-sm transition-colors hover:bg-secondary/90">
+                <button type="button" onClick={() => setVisibleCount((count) => count + 6)} className="flex h-11 items-center gap-2 rounded-xl bg-secondary px-6 text-label-md text-on-secondary shadow-sm transition-colors hover:bg-brand-hover dark:bg-[#0e7476]">
                   Load More Stays &amp; Dining
                   <Icon name="expand_more" className="text-[18px]!" />
                 </button>
@@ -432,14 +432,14 @@ export function DiningStaysPage() {
               type="button"
               aria-label="Close details"
               onClick={() => setSelectedListing(null)}
-              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-white/90 text-on-surface shadow-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-surface-container-lowest/90 text-on-surface shadow-sm transition-colors hover:bg-surface-container-lowest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Icon name="close" className="text-[20px]!" />
             </button>
             <img src={selectedListing.image} alt={selectedListing.imageAlt} className="h-56 w-full object-cover" />
             <div className="space-y-4 p-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-secondary px-2.5 py-1 text-label-sm text-on-secondary">{selectedListing.kind === 'restaurant' ? 'Restaurant' : 'Hotel'}</span>
+                <span className="rounded-full bg-secondary px-2.5 py-1 text-label-sm text-on-secondary dark:bg-[#0e7476]">{selectedListing.kind === 'restaurant' ? 'Restaurant' : 'Hotel'}</span>
                 <span className="text-label-md text-on-surface-variant">{selectedListing.city} · {selectedListing.neighborhood}</span>
               </div>
               <div>
@@ -450,7 +450,7 @@ export function DiningStaysPage() {
                 <span className="text-on-surface-variant">{typeLabels[selectedListing.type]} · {'$'.repeat(selectedListing.priceTier)}</span>
                 <span className="flex items-center gap-1 font-semibold text-on-surface"><Icon name="star" className="text-[16px]! text-tertiary" />{selectedListing.rating} ({selectedListing.reviews})</span>
               </div>
-              <Link to={paths.journey} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-label-md text-on-primary transition-colors hover:bg-primary-container">
+              <Link to={paths.journey} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary-container px-5 text-label-md text-on-primary transition-colors hover:bg-primary">
                 Plan a Visit
                 <Icon name="arrow_forward" className="text-[18px]!" />
               </Link>

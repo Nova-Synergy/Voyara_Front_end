@@ -641,7 +641,7 @@ export function TaxonomyPage() {
               <div className="flex items-center gap-space-sm pt-space-xs">
                 <button
                   type="button"
-                  className="flex h-11 flex-1 items-center justify-center gap-space-xs rounded-lg bg-primary text-body-md-medium text-on-primary shadow-sm transition-colors hover:bg-primary-container"
+                  className="flex h-11 flex-1 items-center justify-center gap-space-xs rounded-lg bg-primary-container text-body-md-medium text-on-primary shadow-sm transition-colors hover:bg-primary"
                   onClick={saveDraft}
                 >
                   <Icon>check</Icon>

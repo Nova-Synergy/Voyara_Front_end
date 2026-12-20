@@ -9,3 +9,141 @@
 .taxonomy-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr)}.taxonomy-list{min-width:0;border-right:1px solid #e2e8f0}@media(max-width:900px){.taxonomy-layout{grid-template-columns:1fr}.taxonomy-list{border-right:0;border-bottom:1px solid #e2e8f0}}
 .admin-page{color:#1e242b}.admin-page-header{margin-top:6px;margin-bottom:24px}.admin-breadcrumb{display:flex;align-items:center;gap:3px!important;margin:0 0 7px!important;color:#64748b!important;font-size:11px!important;font-weight:800!important;letter-spacing:.065em;text-transform:uppercase}.admin-breadcrumb .admin-icon{font-size:15px;color:#94a3b8}.admin-page-header h1{color:#0f172a;font-size:28px;font-weight:700;letter-spacing:-.02em}.admin-page-header>div>p:not(.admin-breadcrumb){color:#64748b}.admin-btn--primary{background:#a03818;box-shadow:0 1px 2px rgba(160,56,24,.18)}.admin-btn--primary:hover{background:#c1502e}.admin-btn--secondary{border-color:#e2e8f0;color:#334155}.admin-btn--secondary:hover{background:#fff8f5;border-color:#cbd5e1}.admin-panel{border-color:#e2e8f0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}.admin-panel p{color:#64748b}.admin-panel__head h2,.admin-panel h2{color:#0f172a}.admin-stat{border-color:#e2e8f0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}.admin-stat span,.admin-stat small{color:#64748b}.admin-stat strong{color:#0f172a}.admin-toolbar{background:#fff;border-color:#e2e8f0}.admin-search,.admin-toolbar select,.admin-form select,.admin-form input,.admin-form textarea,.admin-form-grid input,.admin-form-grid select,.admin-textarea-label textarea,.admin-settings-fields input,.admin-settings-fields select{border-color:#e2e8f0!important}.admin-search:focus-within{border-color:#c1502e;box-shadow:0 0 0 3px rgba(193,80,46,.14)}
 .admin-search{display:flex;align-items:center;gap:8px}.admin-search .material-symbols-outlined{margin:0}.admin-search input{border-radius:var(--admin-input-border-radius,12px)}.admin-toolbar select:focus,.admin-form select:focus,.admin-form input:focus,.admin-form textarea:focus,.admin-form-grid input:focus,.admin-form-grid select:focus,.admin-textarea-label textarea:focus,.admin-settings-fields input:focus,.admin-settings-fields select:focus{border-color:#c1502e!important;box-shadow:0 0 0 3px rgba(193,80,46,.14);outline:0}.admin-table-scroll th{background:#f8fafc;color:#475569}.admin-table-scroll td,.admin-table-scroll th{border-color:#f1f5f9}.admin-table-scroll tbody tr:hover{background:#fff8f5}.admin-person>span{background:#fff0ea;color:#a03818}.admin-pagination{background:rgba(255,248,245,.55)}.admin-destination-grid>article{border-color:#e2e8f0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:transform .15s,box-shadow .15s}.admin-destination-grid>article:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(15,23,42,.09)}.admin-destination-art{background:linear-gradient(135deg,#fff1e8,#f2dfd1)}.admin-destination-body h2{color:#0f172a}.admin-wizard{border-color:#e2e8f0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}.admin-wizard>ol,.admin-wizard__footer{border-color:#e2e8f0}.admin-wizard li.active,.admin-wizard li.done{color:#a03818}.admin-wizard li.active span,.admin-wizard li.done span{background:#a03818}.admin-wizard li.done:after{background:#a03818}.admin-modal{border-radius:12px}.admin-modal>header{border-color:#e2e8f0}.admin-taxonomy article{border-color:#f1f5f9}.admin-settings-nav{border-color:#e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.04)}.admin-settings-nav button.active{background:#fff0ea;color:#a03818}.admin-toggle-row{border-color:#f1f5f9}.admin-toggle-row input:checked+.admin-switch{background:#a03818}.admin-badge--teal{background:#d8f1f1;color:#0e696b}.admin-link{color:#a03818}.admin-period{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#fff;color:#334155;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}.admin-period:hover{background:#fff8f5}.admin-settings-icon{background:#a03818}.admin-toast{background:#0f172a}.admin-badge--brand{background:#d8f1f1;color:#0e696b}.admin-badge--gold{background:#fde6a7;color:#8c4a00}.admin-icon-btn--success{color:#15803D}.admin-icon-btn--success:hover{background:#ecfdf5}.admin-modal-backdrop{position:fixed;inset:0;z-index:60;display:flex;background:rgba(35,26,17,0.5)}
+
+/* Dark mode overrides for admin-* and stitch-* classes */
+.dark .admin-page { color: #f3ece6; }
+.dark .admin-page-header h1,
+.dark .admin-panel__head h2,
+.dark .admin-panel h2,
+.dark .admin-stat strong,
+.dark .admin-destination-body h2,
+.dark .admin-modal h2,
+.dark .admin-wizard__body h2,
+.dark .admin-review-card h3 { color: #f3ece6; }
+.dark .admin-page-header p,
+.dark .admin-page-header > div > p:not(.admin-breadcrumb),
+.dark .admin-panel p,
+.dark .admin-stat span,
+.dark .admin-stat small,
+.dark .admin-queue small,
+.dark .admin-activity small,
+.dark .admin-activity time,
+.dark .admin-person small,
+.dark .admin-pagination,
+.dark .admin-empty,
+.dark .admin-taxonomy b small,
+.dark .admin-destination-meta,
+.dark .admin-wizard__body > p,
+.dark .admin-map-placeholder,
+.dark .admin-upload span,
+.dark .admin-review-card p,
+.dark .admin-toggle-row small,
+.dark .admin-form label,
+.dark .admin-form-grid label,
+.dark .admin-textarea-label,
+.dark .admin-settings-fields label,
+.dark .admin-tags label,
+.dark .admin-breadcrumb { color: #c7b9ae !important; }
+.dark .admin-eyebrow { color: #9a887d !important; }
+.dark .admin-icon-btn { color: #c7b9ae; }
+.dark .admin-icon-btn:hover { background: #292420; color: #f3ece6; }
+.dark .admin-icon-btn.danger { color: #f87171; }
+.dark .admin-icon-btn--success { color: #34d399; }
+.dark .admin-icon-btn--success:hover { background: rgba(52, 211, 153, 0.14); }
+.dark .admin-btn--primary { background: #c44f29; color: #ffffff; }
+.dark .admin-btn--primary:hover { background: #d45c34; }
+.dark .admin-btn--secondary { background: #1b1815; border-color: #2f2a26 !important; color: #f3ece6; }
+.dark .admin-btn--secondary:hover { background: #292420; border-color: #4a4039 !important; }
+.dark .admin-btn--ghost { color: #2aa3a5; }
+.dark .admin-btn--danger { background: #c93434; color: #ffffff; }
+.dark .admin-panel,
+.dark .admin-stat,
+.dark .admin-modal,
+.dark .admin-wizard,
+.dark .admin-settings-nav,
+.dark .admin-destination-grid > article {
+  background: #1b1815;
+  border-color: #2f2a26;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.dark .admin-toolbar { background: #1b1815; border-color: #2f2a26; }
+.dark .admin-search,
+.dark .admin-toolbar select,
+.dark .admin-form select,
+.dark .admin-form input,
+.dark .admin-form textarea,
+.dark .admin-form-grid input,
+.dark .admin-form-grid select,
+.dark .admin-textarea-label textarea,
+.dark .admin-settings-fields input,
+.dark .admin-settings-fields select {
+  background: #211d1a;
+  color: #f3ece6;
+  border-color: #4a4039 !important;
+}
+.dark .admin-search input { background: transparent; color: #f3ece6; }
+.dark .admin-search input::placeholder { color: #9a887d; }
+.dark .admin-table-scroll th { background: #211d1a; color: #c7b9ae; }
+.dark .admin-table-scroll td,
+.dark .admin-table-scroll th,
+.dark .admin-activity > div,
+.dark .admin-taxonomy article,
+.dark .admin-modal > header,
+.dark .admin-wizard > ol,
+.dark .admin-wizard__footer,
+.dark .admin-setting-group,
+.dark .admin-toggle-row { border-color: #2f2a26; }
+.dark .admin-table-scroll tbody tr:hover { background: #241f1b; }
+.dark .admin-pagination { background: #211d1a; }
+.dark .admin-person > span { background: #4a1e10; color: #ffb5a0; }
+.dark .admin-link { color: #e07856; }
+.dark .admin-period { background: #1b1815; border-color: #2f2a26; color: #f3ece6; }
+.dark .admin-period:hover { background: #292420; }
+.dark .admin-badge--success { background: #0f3b2a; color: #6ee7b7; }
+.dark .admin-badge--danger { background: #4c1414; color: #fca5a5; }
+.dark .admin-badge--warning { background: #4a2d07; color: #fcd34d; }
+.dark .admin-badge--neutral { background: #292420; color: #c7b9ae; }
+.dark .admin-badge--teal,
+.dark .admin-badge--brand { background: #0f3f41; color: #88d3d5; }
+.dark .admin-badge--gold { background: #4a2804; color: #e5b95c; }
+.dark .admin-destination-art { background: linear-gradient(135deg, #292420, #192b2b); }
+.dark .admin-map-placeholder,
+.dark .admin-review-card { background: #211d1a; border-color: #4a4039; }
+.dark .admin-upload { border-color: #4a4039; color: #2aa3a5; }
+.dark .admin-tag-list button { background: #0f3f41; color: #98e6e7; }
+.dark .admin-publish-toggle { background: #292420; color: #c7b9ae; }
+.dark .admin-publish-toggle.is-on { background: #0f3b2a; color: #6ee7b7; }
+.dark .admin-settings-nav button { color: #c7b9ae; }
+.dark .admin-settings-nav button.active { background: #4a1e10; color: #ffb5a0; }
+.dark .admin-switch { background: #4a4039; }
+.dark .admin-toggle-row input:checked + .admin-switch { background: #c44f29; }
+.dark .admin-toast { background: #f3ece6; color: #1b1815; }
+.dark .admin-toast .admin-icon { color: #0e696b; }
+.dark .admin-modal-backdrop { background: rgba(0, 0, 0, 0.68); }
+.dark .taxonomy-list { border-color: #2f2a26; }
+
+/* Stitch shell & user drawer dark mode */
+.dark .stitch-admin-shell { background: #131110; color: #f3ece6; }
+.dark .stitch-card,
+.dark .stitch-user-drawer {
+  background: #1b1815;
+  border-color: #2f2a26;
+  color: #f3ece6;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+.dark .stitch-table-tools { border-color: #2f2a26; }
+.dark .stitch-table-tools label { border-color: #4a4039; color: #c7b9ae; background: #211d1a; }
+.dark .stitch-table-tools input { background: transparent; color: #f3ece6; }
+.dark .stitch-table-tools select,
+.dark .stitch-drawer-body select { background: #211d1a; border-color: #4a4039; color: #f3ece6; }
+.dark .stitch-table-footer,
+.dark .stitch-user-drawer > header,
+.dark .stitch-user-drawer > footer { background: #211d1a; border-color: #2f2a26; color: #c7b9ae; }
+.dark .stitch-table-footer button { color: #c7b9ae; }
+.dark .stitch-table-footer button.active { background: #c44f29; color: #ffffff; }
+.dark .stitch-dossier p { background: #211d1a; color: #f3ece6; }
+.dark .stitch-dossier span,
+.dark .stitch-drawer-body > label,
+.dark .stitch-drawer-body legend,
+.dark .stitch-drawer-body fieldset small { color: #a89f96; }
+.dark .stitch-drawer-body fieldset label:has(input:checked) { background: #292420; }

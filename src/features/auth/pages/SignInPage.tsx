@@ -62,7 +62,7 @@ export function SignInPage() {
   return (
     <div className="mx-auto max-w-[480px]">
       <PageBackground />
-      <div className="overflow-hidden rounded-xl bg-white shadow-xl">
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-surface-container-lowest shadow-xl">
         <div className="space-y-6 p-6 sm:p-10">
           <div className="space-y-2 text-center">
             <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-xl bg-primary-container"><Logo className="size-10" /></div>

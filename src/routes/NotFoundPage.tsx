@@ -19,13 +19,13 @@ export function NotFoundPage() {
               <path d="M34 78C34 56 41 46 50 46C59 46 66 56 66 78" opacity="0.6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" />
               <path d="M26 78V62M74 78V62" stroke="currentColor" strokeLinecap="round" strokeWidth="4.5" />
               <path d="M12 78H88" opacity="0.3" stroke="currentColor" strokeLinecap="round" strokeWidth="3" />
-              <circle cx="50" cy="18" fill="#0e696b" r="8" />
-              <circle cx="50" cy="18" fill="#ffffff" r="4" />
-              <circle cx="50" cy="6" fill="#0e696b" opacity="0.5" r="1.5" />
-              <circle cx="62" cy="10" fill="#0e696b" opacity="0.4" r="1.5" />
-              <circle cx="38" cy="10" fill="#0e696b" opacity="0.4" r="1.5" />
+              <circle cx="50" cy="18" className="fill-secondary" r="8" />
+              <circle cx="50" cy="18" className="fill-surface-container-lowest" r="4" />
+              <circle cx="50" cy="6" className="fill-secondary" opacity="0.5" r="1.5" />
+              <circle cx="62" cy="10" className="fill-secondary" opacity="0.4" r="1.5" />
+              <circle cx="38" cy="10" className="fill-secondary" opacity="0.4" r="1.5" />
             </svg>
-            <div className="absolute -bottom-2 flex items-center gap-1 rounded-full bg-secondary px-3 py-0.5 text-label-md tracking-wider text-on-secondary shadow-md">
+            <div className="absolute -bottom-2 flex items-center gap-1 rounded-full bg-secondary px-3 py-0.5 text-label-md tracking-wider text-on-secondary shadow-md dark:bg-[#0e7476]">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-secondary-fixed" />
               <span>404</span>
             </div>

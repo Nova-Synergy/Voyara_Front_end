@@ -17,7 +17,7 @@ const selectClass = 'h-11 appearance-none rounded-lg bg-surface-container-low ps
 
 function StatCard({ label, value, icon, tone, iconTone }: { label: string; value: number; icon: string; tone: string; iconTone: string }) {
   return (
-    <div className="flex flex-col justify-between rounded-xl bg-white p-4 shadow-sm">
+    <div className="flex flex-col justify-between rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm">
       <div className="flex items-center justify-between">
         <span className="text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">{label}</span>
         <span className={cn('rounded-lg p-1.5', iconTone)}><Icon name={icon} className="block text-[18px]!" /></span>
@@ -79,11 +79,11 @@ export function TourGuidesPage() {
         </div>
       )}
 
-      <div className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3 rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Icon name="search" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[20px]! text-on-surface-variant" />
           <input type="search" value={search} onChange={(event) => changeSearch(event.target.value)} aria-label={t('tourGuides.filters.search')} placeholder={t('tourGuides.filters.search')}
-            className="h-11 w-full rounded-lg bg-surface-container-low ps-10 pe-4 text-sm outline-brand placeholder:text-on-surface-variant/60 focus:bg-white" />
+            className="h-11 w-full rounded-lg bg-surface-container-low ps-10 pe-4 text-sm text-on-surface outline-brand placeholder:text-on-surface-variant/60 focus:bg-surface-container-lowest" />
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <select aria-label={t('tourGuides.filters.status')} value={filters.status} onChange={(event) => update({ status: event.target.value as AdminGuideFilters['status'] })} className={selectClass}>
@@ -110,7 +110,7 @@ export function TourGuidesPage() {
       {query.isError && <ErrorState onRetry={() => void query.refetch()} />}
       {data && (
         <div className={cn('flex flex-col items-start gap-6 transition-opacity xl:flex-row', query.isPlaceholderData && 'opacity-60')} aria-busy={query.isPlaceholderData}>
-          <div className="w-full overflow-hidden rounded-xl bg-white shadow-sm xl:flex-1">
+          <div className="w-full overflow-hidden rounded-xl border border-border/50 bg-surface-container-lowest shadow-sm xl:flex-1">
             {data.items.length === 0 ? (
               <p className="p-10 text-center text-sm text-on-surface-variant">{t('tourGuides.empty')}</p>
             ) : (

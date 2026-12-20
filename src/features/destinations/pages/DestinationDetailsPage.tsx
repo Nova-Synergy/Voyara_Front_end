@@ -38,11 +38,11 @@ function priceLabel(price: number) {
 
 function DestinationNotFound() {
   return (
-    <div className="mx-auto max-w-xl rounded-2xl bg-white p-10 text-center shadow-sm">
+    <div className="mx-auto max-w-xl rounded-2xl border border-border/50 bg-surface-container-lowest p-10 text-center shadow-sm">
       <Icon name="location_off" className="text-[44px]! text-outline" />
       <h1 className="mt-3 text-headline-md">Destination not found</h1>
       <p className="mt-2 text-body-md text-on-surface-variant">This destination may have been removed or the link may be incorrect.</p>
-      <Link to={paths.destinations} className="mt-5 inline-flex h-10 items-center rounded-lg bg-secondary px-4 text-label-md text-white hover:bg-primary">
+      <Link to={paths.destinations} className="mt-5 inline-flex h-10 items-center rounded-lg bg-secondary px-4 text-label-md text-white hover:bg-brand-hover dark:bg-[#0e7476]">
         Browse destinations
       </Link>
     </div>
@@ -179,7 +179,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
           <div className="grid h-auto grid-cols-1 gap-3 overflow-hidden rounded-2xl shadow-sm md:h-[420px] md:grid-cols-12">
             <div className="group relative h-[280px] overflow-hidden bg-surface-container-high md:col-span-8 md:h-full">
               <img src={gallery[0]} alt={`${destination.name} in ${destination.city}`} onError={(event) => { event.currentTarget.src = fallbackImage }} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-label-sm text-on-surface shadow-sm">
+              <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-surface-container-lowest/90 px-3 py-1 text-label-sm text-on-surface shadow-sm backdrop-blur-sm">
                 <Icon name="photo_camera" className="text-[15px]! text-primary" />
                 {destination.name}
               </span>
@@ -188,7 +188,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
               {gallery.slice(1).map((image, index) => (
                 <div key={`${image}-${index}`} className="group relative overflow-hidden bg-surface-container-high">
                   <img src={image} alt={`${destination.city} nearby view ${index + 1}`} onError={(event) => { event.currentTarget.src = fallbackImage }} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-label-sm text-on-surface">
+                  <span className="absolute bottom-2 left-2 rounded-full bg-surface-container-lowest/90 px-2.5 py-0.5 text-label-sm text-on-surface backdrop-blur-sm">
                     {nearby[index]?.name ?? `${destination.city} view`}
                   </span>
                 </div>
@@ -222,7 +222,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
                 <Icon name={isFavorite ? 'favorite' : 'favorite_border'} className={`text-[20px]! ${isFavorite ? "[font-variation-settings:'FILL'_1]" : ''}`} />
                 {isFavorite ? 'Saved' : 'Favorite'}
               </button>
-              <button type="button" onClick={onAddToJourney} disabled={addStop.isPending || (isAuthenticated && journey.isPending)} className={`inline-flex h-11 items-center gap-2 rounded-lg px-5 text-label-md text-white shadow-sm transition-colors active:scale-95 disabled:cursor-wait disabled:opacity-60 ${hasJourneyStop ? 'bg-secondary' : 'bg-primary-container hover:bg-primary'}`}>
+              <button type="button" onClick={onAddToJourney} disabled={addStop.isPending || (isAuthenticated && journey.isPending)} className={`inline-flex h-11 items-center gap-2 rounded-lg px-5 text-label-md text-white shadow-sm transition-colors active:scale-95 disabled:cursor-wait disabled:opacity-60 ${hasJourneyStop ? 'bg-secondary dark:bg-[#0e7476]' : 'bg-primary-container hover:bg-primary'}`}>
                 <Icon name={addStop.isPending ? 'progress_activity' : hasJourneyStop ? 'check' : 'add'} className={`text-[20px]! ${addStop.isPending ? 'animate-spin' : ''}`} />
                 {addStop.isPending ? 'Adding…' : hasJourneyStop ? 'Added to Journey' : '+ Add to Journey'}
               </button>
@@ -232,13 +232,13 @@ function DestinationDetails({ destination }: { destination: Destination }) {
           {addStop.isSuccess && <p role="status" className="text-sm text-secondary">{destination.name} was added to your journey.</p>}
         </section>
 
-        <section aria-label="Visitor information" className="grid grid-cols-1 gap-3 rounded-2xl bg-white p-4 shadow-sm md:grid-cols-3">
+        <section aria-label="Visitor information" className="grid grid-cols-1 gap-3 rounded-2xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm md:grid-cols-3">
           <InfoCard icon="schedule" label="Hours" value={hours} note={destination.open ? 'Open Now · confirm seasonal hours' : 'Closed today'} accent="teal" />
           <InfoCard icon="confirmation_number" label="Entry Ticket" value={entryTicket} note={studentTicket} accent="coral" />
           <InfoCard icon="wb_sunny" label="Best Time" value={bestTime} note={isKarnak ? '06:00 – 09:00 Optimal' : 'Avoid the midday heat'} accent="gold" />
         </section>
 
-        <section className="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-sm sm:p-7">
+        <section className="flex flex-col gap-2 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm sm:p-7">
           <h2 className="text-headline-sm">Overview</h2>
           <p className="text-body-lg text-on-surface-variant">{overview}</p>
           {descriptionExpanded && <p className="pt-1 text-body-lg text-on-surface-variant">{overviewExtra}</p>}
@@ -248,7 +248,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
           </button>
         </section>
 
-        <section className="overflow-hidden rounded-2xl bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-border/50 bg-surface-container-lowest shadow-sm">
           <button type="button" aria-expanded={goodToKnowExpanded} aria-controls="good-to-know-content" onClick={() => setGoodToKnowExpanded((expanded) => !expanded)} className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-surface-container-low/50 sm:p-6">
             <span className="flex items-center gap-3">
               <span className="flex size-8 items-center justify-center rounded-full bg-secondary-container text-secondary"><Icon name="info" className="text-[18px]!" /></span>
@@ -263,7 +263,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
           </div>
         </section>
 
-        <section id="visitor-reviews" className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm sm:p-7">
+        <section id="visitor-reviews" className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-headline-sm">Visitor Reviews ({destination.rating.toFixed(1)})</h2>
             <Link to={paths.writeReview.replace(':id', destination.id)} className="inline-flex h-9 items-center rounded-lg bg-surface-container-low px-3 text-label-md text-secondary shadow-sm transition-colors hover:bg-surface-container">
@@ -305,10 +305,10 @@ function DestinationDetails({ destination }: { destination: Destination }) {
           {nearby.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {nearby.map((place) => (
-                <article key={place.id} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md">
+                <article key={place.id} className="flex flex-col overflow-hidden rounded-2xl border border-border/50 bg-surface-container-lowest shadow-sm transition-shadow hover:shadow-md">
                   <div className="relative h-44 overflow-hidden bg-surface-container-high">
                     <img src={place.image} alt={place.name} onError={(event) => { event.currentTarget.src = fallbackImage }} loading="lazy" className="size-full object-cover transition-transform duration-500 hover:scale-105" />
-                    <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-label-sm font-bold text-secondary">{place.open ? 'Open Now' : 'Closed Today'}</span>
+                    <span className="absolute right-3 top-3 rounded-full bg-surface-container-lowest/90 px-2 py-0.5 text-label-sm font-bold text-secondary backdrop-blur-sm">{place.open ? 'Open Now' : 'Closed Today'}</span>
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-3 p-4">
                     <div className="space-y-1">
@@ -324,7 +324,7 @@ function DestinationDetails({ destination }: { destination: Destination }) {
               ))}
             </div>
           ) : (
-            <p className="rounded-xl bg-white p-5 text-body-md text-on-surface-variant">No other destinations in {destination.city} are listed yet.</p>
+            <p className="rounded-xl border border-border/50 bg-surface-container-lowest p-5 text-body-md text-on-surface-variant">No other destinations in {destination.city} are listed yet.</p>
           )}
         </section>
       </div>

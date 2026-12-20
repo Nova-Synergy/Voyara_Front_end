@@ -26,7 +26,7 @@ export function NotificationsPage() {
   return (
     <div className="mx-auto max-w-[776px] space-y-5">
       <PageBackground />
-      <header className="flex flex-wrap items-end justify-between gap-4 rounded-2xl bg-white p-6 shadow-sm">
+      <header className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
         <div>
           <p className="text-[11px] font-bold uppercase text-outline">{t('acc.notifications.kicker')}</p>
           <h1 className="text-3xl font-bold">{t('acc.notifications.title')}</h1>
@@ -40,7 +40,7 @@ export function NotificationsPage() {
       <div className="flex flex-wrap gap-2">
         {(Object.keys(filters) as Filter[]).map((key) => (
           <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}
-            className={cn('flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold', filter === key ? 'bg-brand text-white' : 'bg-white')}>
+            className={cn('flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold', filter === key ? 'bg-brand text-white dark:bg-[#0e7476]' : 'bg-surface-container-lowest text-on-surface')}>
             {t(`acc.notifications.filters.${key}`)}
             <span className={cn('rounded-full px-1.5', filter === key ? 'bg-white/20' : 'bg-surface-container')}>{items.filter(filters[key]).length}</span>
           </button>

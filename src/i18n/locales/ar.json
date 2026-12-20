@@ -16,7 +16,9 @@
     "safetyGuide": "دليل الأمان",
     "culture": "الثقافة والعادات",
     "findGuide": "ابحث عن مرشد",
-    "userMenu": "قائمة المستخدم"
+    "userMenu": "قائمة المستخدم",
+    "themeToDark": "التبديل إلى الوضع الداكن",
+    "themeToLight": "التبديل إلى الوضع الفاتح"
   },
   "home": {
     "title": "أهلاً بك في Voyara"

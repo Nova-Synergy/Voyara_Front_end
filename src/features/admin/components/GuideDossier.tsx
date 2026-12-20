@@ -37,11 +37,11 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
   const buttonClass = (action: Action) => cn(
     'h-11 flex-1 rounded-lg px-3 text-sm font-semibold transition-colors disabled:opacity-50',
     action === 'approve' ? 'bg-primary-container text-white hover:bg-primary' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest',
-    action === 'suspend' && 'bg-white text-error hover:bg-error-container/30',
+    action === 'suspend' && 'bg-surface-container-lowest text-error hover:bg-error-container/30',
   )
 
   return (
-    <aside aria-label={t('tourGuides.dossier.title')} className="flex w-full shrink-0 flex-col gap-6 rounded-xl bg-white p-6 shadow-md xl:w-[420px]">
+    <aside aria-label={t('tourGuides.dossier.title')} className="flex w-full shrink-0 flex-col gap-6 rounded-xl border border-border/50 bg-surface-container-lowest p-6 shadow-md xl:w-[420px]">
       <div className="flex items-start justify-between gap-2">
         <div>
           <span className="text-label-sm font-bold uppercase tracking-wider text-secondary">{t('tourGuides.dossier.title')}</span>
@@ -129,7 +129,7 @@ export function GuideDossier({ guide }: { guide: AdminGuide }) {
             <label className="block text-label-md">
               {t(`tourGuides.confirm.${confirming}`, { name: guide.name })}
               <textarea rows={2} maxLength={300} value={reason} onChange={(event) => setReason(event.target.value)} placeholder={t('tourGuides.confirm.reason')}
-                className="mt-1 w-full rounded-lg border border-outline bg-white p-2 text-sm font-normal outline-primary" />
+                className="mt-1 w-full rounded-lg border border-outline bg-surface-container-lowest p-2 text-sm font-normal text-on-surface outline-primary" />
             </label>
             <div className="flex gap-2">
               <button type="button" disabled={update.isPending} onClick={() => run(confirming)} className="h-10 flex-1 rounded-lg bg-danger text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50">
