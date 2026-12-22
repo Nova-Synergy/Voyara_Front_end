@@ -10,6 +10,7 @@ import { paths } from '@/routes/paths'
 import { Dropdown } from './Dropdown'
 import { LanguageButton } from './LanguageButton'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 import { expertsMenu, mainNav } from './navigation'
 
 const linkBase = 'whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:bg-sand hover:text-brand'
@@ -36,7 +37,7 @@ export function Navbar() {
   ))
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/95 shadow-sm backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface-container-lowest/95 shadow-sm backdrop-blur transition-colors duration-200">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to={paths.destinations} className="flex shrink-0 items-center gap-2.5">
           <Logo />
@@ -72,9 +73,10 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden sm:block"><LanguageButton /></div>
+          <ThemeToggle />
           <Link to={paths.notifications} aria-label={t('nav.notifications')} className={iconButtonClass}>
             <Icon name="notifications" className="text-[20px]!" />
-            <span className="absolute end-2 top-2 size-2 rounded-full bg-gold ring-2 ring-white" />
+            <span className="absolute end-2 top-2 size-2 rounded-full bg-gold ring-2 ring-surface-container-lowest" />
           </Link>
           <div className="border-s border-border ps-2">
             {isAuthenticated ? (
@@ -86,7 +88,7 @@ export function Navbar() {
                   profile?.avatarUrl ? (
                     <img src={profile.avatarUrl} alt="" className="size-8 rounded-full object-cover" />
                   ) : (
-                    <span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white dark:bg-[#0e7476]">
                       {profile ? getInitials(profile.fullName) : <Icon name="person" className="text-[18px]!" />}
                     </span>
                   )
@@ -119,7 +121,7 @@ export function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <nav className="flex flex-col gap-1 border-t border-border bg-white p-3 xl:hidden">
+        <nav className="flex flex-col gap-1 border-t border-border bg-surface-container-lowest p-3 xl:hidden">
           {mainNav.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass}>{t(item.key)}</NavLink>
           ))}

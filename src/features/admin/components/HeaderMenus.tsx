@@ -51,15 +51,15 @@ function HeaderPopover({ label, triggerClassName, panelClassName, trigger, child
       <button type="button" aria-label={label} aria-haspopup="true" aria-expanded={isOpen} onClick={() => setOpenedAt(isOpen ? null : key)} className={triggerClassName}>
         {trigger}
       </button>
-      {isOpen && <div className={cn('z-50 rounded-xl border border-[#e2e8f0] bg-white shadow-lg', panelClassName)}>{children(close)}</div>}
+      {isOpen && <div className={cn('z-50 rounded-xl border border-border bg-surface-container-lowest shadow-lg', panelClassName)}>{children(close)}</div>}
     </div>
   )
 }
 
 const toneStyles: Record<AdminNotification['tone'], string> = {
-  coral: 'bg-[#fde7e1] text-[#a03818]',
-  gold: 'bg-[#fff0cc] text-[#8c4a00]',
-  teal: 'bg-[#d8f1f1] text-[#0e696b]',
+  coral: 'bg-[#fde7e1] text-[#a03818] dark:bg-primary-fixed dark:text-on-primary-fixed',
+  gold: 'bg-[#fff0cc] text-[#8c4a00] dark:bg-tertiary-fixed dark:text-on-tertiary-fixed',
+  teal: 'bg-[#d8f1f1] text-[#0e696b] dark:bg-secondary-container dark:text-on-secondary-container',
 }
 
 /** With a real API there is no admin notification feed, so the bell lists the moderation queues that have work. */
@@ -87,32 +87,32 @@ export function AdminNotificationsMenu() {
   return (
     <HeaderPopover
       label={t('admin.notifications.title')}
-      triggerClassName="relative flex size-9 cursor-pointer items-center justify-center rounded-full text-[#475569] transition-colors hover:bg-[#fff8f5] hover:text-[#c1502e]"
+      triggerClassName="relative flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-container-low hover:text-primary"
       panelClassName="fixed inset-x-4 top-full mt-2 sm:absolute sm:inset-x-auto sm:end-0 sm:w-96"
       trigger={
         <>
           <Icon name="notifications" className="text-[20px]!" />
-          {unread > 0 && <span aria-label={t('admin.notifications.unreadCount', { count: unread })} className="absolute end-2 top-2 size-2 rounded-full bg-[#c1502e] ring-2 ring-white" />}
+          {unread > 0 && <span aria-label={t('admin.notifications.unreadCount', { count: unread })} className="absolute end-2 top-2 size-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest" />}
         </>
       }
     >
       {(close) => (
         <>
-          <div className="flex items-center justify-between gap-3 border-b border-[#f1f5f9] px-4 py-3">
-            <p className="text-sm font-bold text-[#0f172a]">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+            <p className="text-sm font-bold text-ink">
               {t('admin.notifications.title')}
-              {unread > 0 && <span className="ms-2 rounded-full bg-[#fff0ea] px-2 py-0.5 text-[11px] font-bold text-[#a03818]">{unread}</span>}
+              {unread > 0 && <span className="ms-2 rounded-full bg-primary-fixed px-2 py-0.5 text-[11px] font-bold text-primary">{unread}</span>}
             </p>
             <button
               type="button"
               disabled={unread === 0}
               onClick={() => setReadIds(notifications.map((item) => item.id))}
-              className="cursor-pointer text-xs font-semibold text-[#0e696b] hover:text-[#c1502e] disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer text-xs font-semibold text-brand hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t('admin.notifications.markAllRead')}
             </button>
           </div>
-          <ul className="max-h-96 divide-y divide-[#f1f5f9] overflow-y-auto">
+          <ul className="max-h-96 divide-y divide-border overflow-y-auto">
             {notifications.map((item) => {
               const isRead = readIds.includes(item.id)
               return (
@@ -123,18 +123,18 @@ export function AdminNotificationsMenu() {
                       setReadIds((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]))
                       close()
                     }}
-                    className={cn('flex gap-3 px-4 py-3 transition-colors hover:bg-[#fff8f5]', !isRead && 'bg-[#fffaf7]')}
+                    className={cn('flex gap-3 px-4 py-3 transition-colors hover:bg-surface-container-low', !isRead && 'bg-surface-container-low/60')}
                   >
                     <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg', toneStyles[item.tone])}>
                       <Icon name={item.icon} className="text-[18px]!" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
-                        <b className="truncate text-[13px] text-[#0f172a]">{item.title}</b>
-                        {!isRead && <span aria-label={t('admin.notifications.unread')} className="size-1.5 shrink-0 rounded-full bg-[#c1502e]" />}
+                        <b className="truncate text-[13px] text-ink">{item.title}</b>
+                        {!isRead && <span aria-label={t('admin.notifications.unread')} className="size-1.5 shrink-0 rounded-full bg-primary-container" />}
                       </span>
-                      <span className="mt-0.5 block text-xs text-[#475569]">{item.detail}</span>
-                      {USE_MOCKS && <time dateTime={new Date(now - item.minutesAgo * 60_000).toISOString()} className="mt-1 block text-[11px] text-[#8b716a]">
+                      <span className="mt-0.5 block text-xs text-muted">{item.detail}</span>
+                      {USE_MOCKS && <time dateTime={new Date(now - item.minutesAgo * 60_000).toISOString()} className="mt-1 block text-[11px] text-outline">
                         {formatRelative(new Date(now - item.minutesAgo * 60_000).toISOString(), i18n.language, now)}
                       </time>}
                     </span>
@@ -149,7 +149,7 @@ export function AdminNotificationsMenu() {
   )
 }
 
-const itemClass = 'flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#fff8f5] hover:text-[#a03818]'
+const itemClass = 'flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-start text-[13px] font-medium text-ink/85 transition-colors hover:bg-surface-container-low hover:text-primary'
 
 export function AdminAccountMenu() {
   const { t } = useTranslation()
@@ -163,35 +163,35 @@ export function AdminAccountMenu() {
   return (
     <HeaderPopover
       label={t('admin.account.menu')}
-      triggerClassName="flex cursor-pointer items-center gap-2.5 rounded-full border-s border-[#e2e8f0] ps-2 transition-colors hover:opacity-80"
+      triggerClassName="flex cursor-pointer items-center gap-2.5 rounded-full border-s border-border ps-2 transition-colors hover:opacity-80"
       panelClassName="absolute end-0 top-full mt-2 w-64"
       trigger={
         <>
-          <span className="flex size-8 items-center justify-center rounded-full bg-[#0e696b] text-xs font-bold text-white">{initials}</span>
+          <span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white dark:bg-[#0e7476]">{initials}</span>
           <span className="hidden flex-col text-start md:flex">
-            <span className="text-xs font-semibold leading-tight text-[#0f172a]">{displayName}</span>
-            <span className="text-[11px] leading-tight text-[#475569]">{t('adminAccount.role')}</span>
+            <span className="text-xs font-semibold leading-tight text-ink">{displayName}</span>
+            <span className="text-[11px] leading-tight text-muted">{t('adminAccount.role')}</span>
           </span>
         </>
       }
     >
       {(close) => (
         <div role="menu">
-          <div className="flex items-center gap-3 border-b border-[#f1f5f9] px-4 py-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0e696b] text-sm font-bold text-white">{initials}</span>
+          <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white dark:bg-[#0e7476]">{initials}</span>
             <span className="min-w-0">
-              <b className="block truncate text-sm text-[#0f172a]">{displayName}</b>
-              <small className="block truncate text-xs text-[#475569]">{me.data?.email ?? t('adminAccount.role')}</small>
+              <b className="block truncate text-sm text-ink">{displayName}</b>
+              <small className="block truncate text-xs text-muted">{me.data?.email ?? t('adminAccount.role')}</small>
             </span>
           </div>
           <div className="py-1.5">
             {/* /profile is tourist-only on the server, so admins get the settings page instead */}
             <Link role="menuitem" to={paths.adminSettings} onClick={close} className={itemClass}>
-              <Icon name="settings" className="text-[18px]! text-[#0e696b]" />
+              <Icon name="settings" className="text-[18px]! text-brand" />
               {t('admin.settings')}
             </Link>
           </div>
-          <div className="border-t border-[#f1f5f9] py-1.5">
+          <div className="border-t border-border py-1.5">
             <button
               type="button"
               role="menuitem"
@@ -200,7 +200,7 @@ export function AdminAccountMenu() {
                 signOut()
                 void navigate(paths.signIn)
               }}
-              className={cn(itemClass, 'text-[#ba1a1a] hover:text-[#ba1a1a]')}
+              className={cn(itemClass, 'text-danger hover:text-danger')}
             >
               <Icon name="logout" className="text-[18px]!" />
               {t('admin.account.signOut')}

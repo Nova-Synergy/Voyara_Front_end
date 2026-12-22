@@ -42,7 +42,7 @@ export function Dropdown({ trigger, label, className, align = 'start', children 
         <Icon name="expand_more" className={cn('text-[16px]! transition-transform', isOpen && 'rotate-180')} />
       </button>
       {isOpen && (
-        <div className={cn('absolute top-full z-50 mt-1.5 w-52 rounded-xl border border-border bg-white py-1.5 shadow-lg', align === 'end' ? 'end-0' : 'start-0')}>
+        <div className={cn('absolute top-full z-50 mt-1.5 w-52 rounded-xl border border-border bg-surface-container-lowest py-1.5 shadow-lg', align === 'end' ? 'end-0' : 'start-0')}>
           {children}
         </div>
       )}

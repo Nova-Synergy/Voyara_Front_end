@@ -57,7 +57,7 @@ export function Input({ label, error, className, id, ...props }: ComponentProps<
   return (
     <div className="admin-form space-y-1">
       <label htmlFor={inputId} className="block text-xs font-semibold text-muted">{label}</label>
-      <input id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn('w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-brand', error && 'border-danger', className)} {...props} />
+      <input id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn('w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-sm text-ink outline-brand', error && 'border-danger', className)} {...props} />
       {error && <p id={errorId} className="text-sm text-danger">{error}</p>}
     </div>
   )
@@ -78,7 +78,7 @@ export function PageHeader({ eyebrow, title, subtitle, actions }: { eyebrow?: st
 
 export function StatCard({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: string; icon: string }) {
   return (
-    <div className="flex items-start justify-between rounded-xl border border-border bg-white p-4 shadow-sm">
+    <div className="flex items-start justify-between rounded-xl border border-border bg-surface-container-lowest p-4 shadow-sm">
       <div className="min-w-0">
         <p className="text-[11px] font-bold uppercase tracking-wide text-muted">{label}</p>
         <p className="mt-1 text-2xl font-extrabold text-ink">{value}</p>
@@ -101,7 +101,7 @@ export function Tabs<T extends string>({ items, value, onChange }: { items: Arra
           onClick={() => onChange(item.key)}
           className={cn(
             'flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition',
-            item.key === value ? 'border-brand bg-brand text-white' : 'border-border bg-white text-muted hover:bg-sand',
+            item.key === value ? 'border-brand bg-brand text-white dark:border-[#0e7476] dark:bg-[#0e7476]' : 'border-border bg-surface-container-lowest text-muted hover:bg-sand',
           )}
         >
           {item.label}
@@ -115,7 +115,7 @@ export function Tabs<T extends string>({ items, value, onChange }: { items: Arra
 }
 
 export function FilterBar({ children }: { children: ReactNode }) {
-  return <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-border bg-white p-3 shadow-sm">{children}</div>
+  return <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-border bg-surface-container-lowest p-3 shadow-sm">{children}</div>
 }
 
 export function SearchBox({ label, className, ...props }: ComponentProps<'input'> & { label: string }) {
@@ -123,12 +123,12 @@ export function SearchBox({ label, className, ...props }: ComponentProps<'input'
     <label className={cn('admin-search relative flex items-center gap-2 w-full', className)}>
       <span className="sr-only">{label}</span>
       <Icon name="search" className="pointer-events-none flex-shrink-0 text-[20px]! text-muted" />
-      <input type="search" placeholder={label} className="w-full rounded-lg border border-border bg-white py-2 flex-1 outline-brand" {...props} />
+      <input type="search" placeholder={label} className="w-full flex-1 rounded-lg border border-border bg-surface-container-lowest py-2 text-ink outline-brand" {...props} />
     </label>
   )
 }
 
-const fieldClass = 'w-full rounded-lg border border-border bg-white px-3 py-2 text-sm outline-brand'
+const fieldClass = 'w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-sm text-ink outline-brand'
 
 export function SelectField({ label, children, className, ...props }: ComponentProps<'select'> & { label: string }) {
   return (
@@ -153,13 +153,13 @@ export function TextareaField({ label, error, className, ...props }: ComponentPr
 
 export function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (value: boolean) => void; label: string; description?: string }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-border bg-white p-3">
+    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-border bg-surface-container-lowest p-3">
       <span className="min-w-0">
         <span className="block text-sm font-semibold">{label}</span>
         {description && <span className="block text-xs text-muted">{description}</span>}
       </span>
       <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
-      <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-brand after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5" />
+      <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:outline-2 peer-focus-visible:outline-brand after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5 dark:bg-surface-container-highest dark:peer-checked:bg-[#0e7476] rtl:peer-checked:after:-translate-x-5" />
     </label>
   )
 }
@@ -199,7 +199,7 @@ export function QueryBoundary<T>({ query, isEmpty, children }: { query: UseQuery
 }
 
 export function TableCard({ children }: { children: ReactNode }) {
-  return <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm"><div className="overflow-x-auto">{children}</div></div>
+  return <div className="overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm"><div className="overflow-x-auto">{children}</div></div>
 }
 
 /** Modal dialog; with `side` it slides in from the end edge as a drawer. */
@@ -246,7 +246,7 @@ export function Dialog({ open, onClose, title, children, footer, side }: { open:
   if (!open) return null
   return (
     <div className={cn('admin-modal-backdrop', side ? 'justify-end' : 'items-center justify-center p-4')} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={cn('flex max-h-full w-full flex-col bg-white shadow-xl', side ? 'max-w-xl' : 'max-w-2xl rounded-2xl')}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className={cn('flex max-h-full w-full flex-col border border-border bg-surface-container-lowest text-ink shadow-xl', side ? 'max-w-xl' : 'max-w-2xl rounded-2xl')}>
         <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <h2 id={titleId} className="text-lg font-bold">{title}</h2>
           <IconButton icon="close" label={t('adminUi.close')} onClick={onClose} />

@@ -65,7 +65,7 @@ export function PlaceRequestsPage() {
         <SearchBox label={t('adminPlaces.search')} value={search} onChange={(e) => setSearch(e.target.value)} className="ms-auto max-w-xs" />
       </FilterBar>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm">
         <QueryBoundary query={requests} isEmpty={(d) => d.items.length === 0}>
           {(data) => (
             <>

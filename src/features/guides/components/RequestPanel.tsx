@@ -31,7 +31,7 @@ const schema = z.object({
 })
 type FormValues = z.infer<typeof schema>
 
-const card = 'rounded-2xl border border-border bg-white p-6 shadow-sm'
+const card = 'rounded-2xl border border-border bg-surface-container-lowest p-6 shadow-sm'
 const fieldBox = 'mt-1 w-full rounded-lg border border-outline bg-surface-container-low p-2.5 text-sm font-normal outline-primary'
 
 interface Props {

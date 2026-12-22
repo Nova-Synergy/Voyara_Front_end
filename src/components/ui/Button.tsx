@@ -8,9 +8,9 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants = {
   primary: 'bg-primary-container text-on-primary hover:bg-primary',
-  secondary: 'bg-brand text-white hover:bg-brand-hover',
-  outline: 'border border-border bg-white hover:bg-sand',
-  danger: 'bg-danger text-white hover:opacity-90',
+  secondary: 'bg-brand text-white hover:bg-brand-hover dark:bg-[#0e7476] dark:hover:bg-[#0a5b5d]',
+  outline: 'border border-border bg-surface-container-lowest text-ink hover:bg-sand',
+  danger: 'bg-danger text-white hover:opacity-90 dark:bg-[#c93434]',
 }
 
 export function Button({ variant = 'primary', isLoading, className, disabled, children, type = 'button', ...props }: Props) {

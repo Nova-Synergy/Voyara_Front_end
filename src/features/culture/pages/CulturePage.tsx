@@ -105,14 +105,14 @@ export function CulturePage() {
             Back to Voyara
           </Link>
 
-          <div className="grid h-auto grid-cols-1 gap-3 overflow-hidden rounded-xl border border-border bg-white shadow-sm md:h-[400px] md:grid-cols-12">
+          <div className="grid h-auto grid-cols-1 gap-3 overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm md:h-[400px] md:grid-cols-12">
             <div className="group relative h-[260px] overflow-hidden bg-surface-container md:col-span-8 md:h-full">
               <img
                 src={egyptImages.pyramids}
                 alt="The Great Pyramid of Giza in the Egyptian desert"
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-ink shadow-sm">
+              <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-surface-container-lowest/95 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
                 <Icon name="photo_camera" className="text-[15px]! text-brand" />
                 Giza Plateau
               </span>
@@ -124,7 +124,7 @@ export function CulturePage() {
                   alt="Temple columns on Philae Island in Aswan"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-2.5 left-2.5 hidden rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-ink shadow-sm sm:inline-flex">
+                <span className="absolute bottom-2.5 left-2.5 hidden rounded-full bg-surface-container-lowest/95 px-2.5 py-0.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm sm:inline-flex">
                   Island Temples
                 </span>
               </div>
@@ -134,7 +134,7 @@ export function CulturePage() {
                   alt="Pyramids on the Giza Plateau in the evening light"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-2.5 left-2.5 hidden rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-ink shadow-sm sm:inline-flex">
+                <span className="absolute bottom-2.5 left-2.5 hidden rounded-full bg-surface-container-lowest/95 px-2.5 py-0.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm sm:inline-flex">
                   Desert Heritage
                 </span>
               </div>
@@ -167,14 +167,14 @@ export function CulturePage() {
                 type="button"
                 aria-pressed={isSaved}
                 onClick={() => setIsSaved((saved) => !saved)}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-white px-4 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface-container-lowest px-4 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 <Icon name={isSaved ? 'bookmark' : 'bookmark_border'} className="text-[18px]! text-brand" />
                 {isSaved ? 'Saved' : 'Save Guide'}
               </button>
               <Link
                 to={paths.journey}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:bg-[#0e7476]"
               >
                 <Icon name="add" className="text-[18px]!" />
                 Plan Cultural Trip
@@ -183,7 +183,7 @@ export function CulturePage() {
           </div>
         </section>
 
-        <section aria-labelledby="culture-overview-title" className="overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+        <section aria-labelledby="culture-overview-title" className="overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-12">
             <div className="relative min-h-[220px] overflow-hidden bg-surface-container md:col-span-5">
               <img
@@ -218,7 +218,7 @@ export function CulturePage() {
           </div>
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {etiquette.map((item, index) => (
-              <article key={item.title} className="flex flex-col gap-2.5 rounded-xl border border-border bg-white p-5 shadow-sm">
+              <article key={item.title} className="flex flex-col gap-2.5 rounded-xl border border-border bg-surface-container-lowest p-5 shadow-sm">
                 <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${index % 2 === 0 ? 'bg-brand/10 text-brand' : 'bg-gold/20 text-gold'}`}>
                   <Icon name={item.icon} className="text-[20px]!" />
                 </span>
@@ -236,7 +236,7 @@ export function CulturePage() {
           </div>
           <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {experiences.map((item) => (
-              <article key={item.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
+              <article key={item.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm transition-shadow hover:shadow-md">
                 <div className="group h-40 w-full overflow-hidden bg-surface-container">
                   <img src={item.image} alt={item.alt} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                 </div>
@@ -257,10 +257,10 @@ export function CulturePage() {
           </div>
           <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
             {heritage.map((place) => (
-              <article key={place.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm transition-shadow hover:shadow-md">
+              <article key={place.title} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface-container-lowest shadow-sm transition-shadow hover:shadow-md">
                 <div className="group relative h-44 w-full overflow-hidden bg-surface-container">
                   <img src={place.image} alt={place.alt} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-bold text-brand shadow-sm">Open Now</span>
+                  <span className="absolute right-3 top-3 rounded-full bg-surface-container-lowest/95 px-2.5 py-0.5 text-xs font-bold text-brand shadow-sm backdrop-blur-sm">Open Now</span>
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-4">
                   <div className="flex flex-col gap-1">

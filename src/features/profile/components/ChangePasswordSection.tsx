@@ -49,7 +49,7 @@ export function ChangePasswordSection() {
         <Icon name="lock_reset" className="text-on-surface-variant" />
         <p className="flex-1 font-semibold">{t('acc.profile.security')}</p>
         {!mutation.isSuccess && (
-          <button type="button" aria-expanded={isOpen} disabled={mutation.isPending} onClick={toggle} className="rounded-lg bg-white px-4 py-2 text-sm shadow-sm">
+          <button type="button" aria-expanded={isOpen} disabled={mutation.isPending} onClick={toggle} className="rounded-lg bg-surface-container-lowest px-4 py-2 text-sm text-on-surface shadow-sm transition-colors hover:bg-surface-container">
             {t('acc.profile.changePassword')}
           </button>
         )}

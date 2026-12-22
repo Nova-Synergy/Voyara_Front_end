@@ -229,11 +229,11 @@ export function FairPricePage() {
             </div>
 
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" onClick={() => cameraInput.current?.click()} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary-container">
+              <button type="button" onClick={() => cameraInput.current?.click()} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-primary-container px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary">
                 <Icon name="photo_camera" className="text-[18px]!" />
                 {t('fairPrice.scanCamera')}
               </button>
-              <button type="button" onClick={() => galleryInput.current?.click()} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-surface-container-lowest px-4 text-label-md text-secondary shadow-[inset_0_0_0_1.5px_#0e696b] transition hover:bg-surface-container-low">
+              <button type="button" onClick={() => galleryInput.current?.click()} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-surface-container-lowest px-4 text-label-md text-secondary ring-[1.5px] ring-inset ring-secondary transition hover:bg-surface-container-low">
                 <Icon name="add_photo_alternate" className="text-[18px]!" />
                 {t('fairPrice.browseGallery')}
               </button>
@@ -265,7 +265,7 @@ export function FairPricePage() {
             <SampleItemArtwork icon={sampleScans[0].icon} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             <div className="absolute start-4 top-4 flex flex-wrap gap-2">
-              <span className="rounded-full bg-primary px-3 py-1 text-label-sm uppercase tracking-wider text-on-primary">{t('fairPrice.exampleBadge')}</span>
+              <span className="rounded-full bg-primary-container px-3 py-1 text-label-sm uppercase tracking-wider text-on-primary">{t('fairPrice.exampleBadge')}</span>
               <span className="rounded-full bg-surface-container-lowest/90 px-3 py-1 text-label-sm text-on-surface">{t('fairPrice.matchBadge')}</span>
             </div>
             <div className="absolute inset-x-4 bottom-4 text-white">
@@ -333,11 +333,11 @@ export function FairPricePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant/50 pt-4">
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={saveToJourney} disabled={!USE_MOCKS || addStop.isPending || journeyQuery.isPending} title={!USE_MOCKS ? 'This sample price reference is not a catalog destination.' : undefined} className="flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary-container disabled:cursor-wait disabled:opacity-60">
+                <button type="button" onClick={saveToJourney} disabled={!USE_MOCKS || addStop.isPending || journeyQuery.isPending} title={!USE_MOCKS ? 'This sample price reference is not a catalog destination.' : undefined} className="flex h-11 items-center gap-2 rounded-lg bg-primary-container px-4 text-label-md text-on-primary shadow-sm transition hover:bg-primary disabled:cursor-wait disabled:opacity-60">
                   <Icon name="bookmark_add" className="text-[18px]!" />
                   {t(addStop.isPending ? 'fairPrice.saving' : 'fairPrice.save')}
                 </button>
-                <button type="button" onClick={() => void shareValuation()} className="flex h-11 items-center gap-2 rounded-lg bg-surface-container-lowest px-4 text-label-md text-secondary shadow-[inset_0_0_0_1.5px_#0e696b] transition hover:bg-surface-container-low">
+                <button type="button" onClick={() => void shareValuation()} className="flex h-11 items-center gap-2 rounded-lg bg-surface-container-lowest px-4 text-label-md text-secondary ring-[1.5px] ring-inset ring-secondary transition hover:bg-surface-container-low">
                   <Icon name="share" className="text-[18px]!" />
                   {t('fairPrice.share')}
                 </button>
@@ -371,7 +371,7 @@ export function FairPricePage() {
               <article key={scan.id} className="flex flex-col gap-2 rounded-xl bg-surface-container-lowest p-4 shadow-sm transition-shadow hover:shadow-md">
                 <div className="relative h-40 overflow-hidden rounded-lg bg-surface-container">
                   <SampleItemArtwork icon={scan.icon} compact />
-                  <span className="absolute end-2 top-2 rounded-full bg-secondary px-2 py-0.5 text-label-sm text-on-secondary">{t('fairPrice.match', { match: scan.match })}</span>
+                  <span className="absolute end-2 top-2 rounded-full bg-secondary px-2 py-0.5 text-label-sm text-on-secondary dark:bg-[#0e7476]">{t('fairPrice.match', { match: scan.match })}</span>
                 </div>
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-headline-sm leading-tight text-on-surface">{t(`fairPrice.history.${scan.name}`)}</h3>
@@ -391,7 +391,7 @@ export function FairPricePage() {
 
       <section className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low p-5 shadow-sm md:flex-row sm:p-6">
         <div className="flex items-center gap-4">
-          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
+          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary shadow-sm">
             <Icon name="handshake" className="text-[28px]!" />
           </span>
           <div>
@@ -399,15 +399,15 @@ export function FairPricePage() {
             <p className="text-body-md text-on-surface-variant">{t('fairPrice.negotiationDescription')}</p>
           </div>
         </div>
-        <button type="button" onClick={() => { setPhraseMessage(''); setIsAssistantOpen(true) }} className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-surface-container-lowest px-5 text-label-md text-primary shadow-sm transition hover:bg-white">
+        <button type="button" onClick={() => { setPhraseMessage(''); setIsAssistantOpen(true) }} className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-surface-container-lowest px-5 text-label-md text-primary shadow-sm transition hover:bg-surface-container-high">
           <Icon name="chat" className="text-[18px]!" />
           {t('fairPrice.openNegotiation')}
         </button>
       </section>
 
       {isAssistantOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsAssistantOpen(false) }}>
-          <section role="dialog" aria-modal="true" aria-labelledby="negotiation-title" className="w-full max-w-lg space-y-4 rounded-2xl bg-surface-container-lowest p-6 shadow-2xl">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsAssistantOpen(false) }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="negotiation-title" className="w-full max-w-lg space-y-4 rounded-2xl border border-border bg-surface-container-lowest p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-label-sm uppercase tracking-wider text-primary">{t('fairPrice.negotiationKicker')}</p>
@@ -421,7 +421,7 @@ export function FairPricePage() {
             {(['phraseOne', 'phraseTwo'] as const).map((phraseKey) => (
               <div key={phraseKey} className="flex items-center justify-between gap-3 rounded-xl bg-surface-container-low p-4">
                 <p className="text-body-md-medium text-on-surface">{t(`fairPrice.${phraseKey}`)}</p>
-                <button type="button" onClick={() => void copyPhrase(t(`fairPrice.${phraseKey}`))} aria-label={t('fairPrice.copyPhrase')} className="flex size-9 shrink-0 items-center justify-center rounded-lg text-secondary hover:bg-white">
+                <button type="button" onClick={() => void copyPhrase(t(`fairPrice.${phraseKey}`))} aria-label={t('fairPrice.copyPhrase')} className="flex size-9 shrink-0 items-center justify-center rounded-lg text-secondary hover:bg-surface-container-lowest">
                   <Icon name="content_copy" />
                 </button>
               </div>

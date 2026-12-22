@@ -2,6 +2,7 @@
 @import "../features/admin/styles/admin.css";
 /* The Stitch exports in design/ are reference only: do not generate CSS from them */
 @source not "../../design";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * Design tokens taken from the Google Stitch export. The names match Stitch,
@@ -142,6 +143,85 @@
   --spacing-space-lg: 1.5rem;
 }
 
+.dark {
+  color-scheme: dark;
+
+  /* Core warm obsidian & basalt surfaces (avoiding pure #000000) */
+  --color-background: #131110;
+  --color-surface: #131110;
+  --color-surface-bright: #26211d;
+  --color-surface-dim: #0e0c0b;
+  --color-surface-variant: #3c352f;
+  --color-surface-container-lowest: #1b1815;
+  --color-surface-container-low: #211d1a;
+  --color-surface-container: #292420;
+  --color-surface-container-high: #322c27;
+  --color-surface-container-highest: #3c352f;
+  --color-surface-tint: #e07856;
+
+  /* Text & ink hierarchy */
+  --color-on-background: #f3ece6;
+  --color-on-surface: #f3ece6;
+  --color-on-surface-variant: #c7b9ae;
+  --color-ink: #f3ece6;
+  --color-muted: #a89f96;
+
+  /* Borders & outlines */
+  --color-border: #2f2a26;
+  --color-outline: #9a887d;
+  --color-outline-variant: #4a4039;
+
+  /* Inverse surfaces */
+  --color-inverse-surface: #f3ece6;
+  --color-inverse-on-surface: #1b1815;
+  --color-inverse-primary: #a03818;
+
+  /* Primary (Terracotta) */
+  --color-primary: #e07856;
+  --color-primary-container: #c44f29;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fffaf9;
+  --color-primary-fixed: #4a1e10;
+  --color-primary-fixed-dim: #ffb5a0;
+  --color-on-primary-fixed: #ffdbd1;
+  --color-on-primary-fixed-variant: #ffb5a0;
+
+  /* Secondary & Brand (Nile Teal) */
+  --color-secondary: #2aa3a5;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #0f3f41;
+  --color-on-secondary-container: #98e6e7;
+  --color-secondary-fixed: #0f3f41;
+  --color-secondary-fixed-dim: #88d3d5;
+  --color-on-secondary-fixed: #a4f0f1;
+  --color-on-secondary-fixed-variant: #88d3d5;
+  --color-brand: #2aa3a5;
+  --color-brand-hover: #1f8b8d;
+
+  /* Tertiary & Gold (Pharaonic Gold / Warm Amber) */
+  --color-tertiary: #e89c4a;
+  --color-tertiary-container: #b8680a;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #fffbfa;
+  --color-tertiary-fixed: #4a2804;
+  --color-tertiary-fixed-dim: #ffb77d;
+  --color-on-tertiary-fixed: #ffdcc3;
+  --color-on-tertiary-fixed-variant: #ffb77d;
+  --color-gold: #e5b95c;
+  --color-gold-light: #f2cf7e;
+
+  /* Warm dark sand */
+  --color-sand: #1e1a17;
+
+  /* Semantic status */
+  --color-error: #f87171;
+  --color-error-container: #4c1414;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #fecaca;
+  --color-danger: #f06565;
+  --color-success: #34d399;
+}
+
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-white font-sans text-ink antialiased transition-colors duration-200 dark:bg-background;
 }

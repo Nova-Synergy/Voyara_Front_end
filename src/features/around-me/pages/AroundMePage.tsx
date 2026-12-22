@@ -182,7 +182,7 @@ export function AroundMePage() {
             <Icon name={isLocating ? 'progress_activity' : 'my_location'} className={`text-[18px]! ${isLocating ? 'animate-spin' : ''}`} />
             {isLocating ? t('around.locating') : t('around.useLocation')}
           </button>
-          <label className="flex h-11 items-center gap-2 rounded-xl bg-white px-3 shadow-sm">
+          <label className="flex h-11 items-center gap-2 rounded-xl border border-border/50 bg-surface-container-lowest px-3 shadow-sm">
             <Icon name="explore" className="text-[18px]! text-secondary" />
             <span className="sr-only">{t('around.radius')}</span>
             <select
@@ -200,7 +200,7 @@ export function AroundMePage() {
 
       {locationMessage && <p role="alert" className="rounded-lg bg-error-container px-4 py-3 text-body-md text-on-error-container">{locationMessage}</p>}
 
-      <div className="flex items-start gap-2 rounded-xl border border-outline-variant/60 bg-white/70 px-4 py-3 text-body-md text-on-surface-variant">
+      <div className="flex items-start gap-2 rounded-xl border border-outline-variant/60 bg-surface-container-lowest/70 px-4 py-3 text-body-md text-on-surface-variant">
         <Icon name="info" className="mt-0.5 text-[18px]! text-secondary" />
         <p>{t('around.sampleNotice')}</p>
       </div>
@@ -213,7 +213,7 @@ export function AroundMePage() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t('around.searchPlaceholder')}
-          className="h-12 w-full rounded-xl bg-white ps-12 pe-4 text-body-md text-on-surface shadow-sm outline-none transition placeholder:text-outline focus:ring-2 focus:ring-primary/40"
+          className="h-12 w-full rounded-xl border border-border/50 bg-surface-container-lowest ps-12 pe-4 text-body-md text-on-surface shadow-sm outline-none transition placeholder:text-outline focus:ring-2 focus:ring-primary/40"
         />
       </label>
 
@@ -222,7 +222,7 @@ export function AroundMePage() {
           type="button"
           aria-pressed={category === 'all'}
           onClick={() => setCategory('all')}
-          className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-label-md transition ${category === 'all' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:bg-surface-container'}`}
+          className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-label-md transition ${category === 'all' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container'}`}
         >
           <Icon name="travel_explore" className="text-[16px]!" />
           {t('around.categories.all', { count: radiusPlaces.length })}
@@ -235,7 +235,7 @@ export function AroundMePage() {
               type="button"
               aria-pressed={category === key}
               onClick={() => setCategory(category === key ? 'all' : key)}
-              className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-label-md transition ${category === key ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-white text-on-surface-variant hover:bg-surface-container'}`}
+              className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-label-md transition ${category === key ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container'}`}
             >
               <Icon name={key === 'police' ? 'local_police' : key === 'pharmacy' ? 'medical_services' : key === 'dining' ? 'restaurant' : key === 'landmark' ? 'temple_hindu' : key === 'transit' ? 'directions_boat' : 'local_atm'} className="text-[16px]! text-primary" />
               {t(`around.categories.${key}`)} ({count})
@@ -245,12 +245,12 @@ export function AroundMePage() {
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-12">
-        <section aria-label={t('around.mapLabel')} className="relative h-[440px] overflow-hidden rounded-2xl bg-[#f7f1e7] shadow-sm sm:h-[540px] lg:sticky lg:top-20 lg:col-span-7 lg:h-[680px]">
+        <section aria-label={t('around.mapLabel')} className="relative h-[440px] overflow-hidden rounded-2xl border border-border/50 bg-[#f7f1e7] shadow-sm dark:bg-[#1a1d1c] sm:h-[540px] lg:sticky lg:top-20 lg:col-span-7 lg:h-[680px]">
           <div className="absolute inset-3 z-10 flex items-start justify-between gap-2">
-            <div className="rounded-xl bg-white/90 px-3 py-2 text-label-sm font-bold text-on-surface shadow-md backdrop-blur">
+            <div className="rounded-xl bg-surface-container-lowest/90 px-3 py-2 text-label-sm font-bold text-on-surface shadow-md backdrop-blur">
               <span className="me-1.5 inline-block size-2 rounded-full bg-secondary" />{t('around.mapRegion')}
             </div>
-            <div className="flex gap-1 rounded-xl bg-white/90 p-1 shadow-md backdrop-blur">
+            <div className="flex gap-1 rounded-xl bg-surface-container-lowest/90 p-1 shadow-md backdrop-blur">
               <button type="button" aria-label={t('around.zoomIn')} disabled={zoom >= 1.5} onClick={() => setZoom((value) => Math.min(1.5, value + 0.1))} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-container disabled:opacity-40">
                 <Icon name="add" />
               </button>
@@ -264,18 +264,18 @@ export function AroundMePage() {
             <svg aria-hidden="true" className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 800 1000">
               <defs>
                 <pattern id="around-map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e6dCCE" strokeWidth="1" />
+                  <path d="M 40 0 L 0 0 0 40" fill="none" className="stroke-[#e6dcce] dark:stroke-[#2c2a27]" strokeWidth="1" />
                 </pattern>
                 <linearGradient id="around-nile" x1="0%" x2="100%" y1="0%" y2="100%">
                   <stop offset="0%" stopColor="#146c6e" stopOpacity=".28" />
-                  <stop offset="100%" stopColor="#0e4c4e" stopOpacity=".4" />
+                  <stop offset="100%" stopColor="#0e4c4e" stopOpacity=".45" />
                 </linearGradient>
               </defs>
               <rect width="100%" height="100%" fill="url(#around-map-grid)" />
               <path d="M 120 0 C 180 200 240 320 210 500 C 180 680 260 840 310 1000 L 160 1000 C 100 850 40 700 80 500 C 110 350 40 200 10 0 Z" fill="url(#around-nile)" />
-              <path d="M 230 0 C 270 210 320 330 290 510 C 260 690 330 850 380 1000" fill="none" stroke="#dec0b8" strokeWidth="6" />
-              <path d="M 230 0 C 270 210 320 330 290 510 C 260 690 330 850 380 1000" fill="none" stroke="#fffaf5" strokeWidth="2" />
-              <path d="M 280 220 L 780 260 M 270 410 L 790 440 M 285 580 L 800 620 M 340 780 L 800 790 M 450 100 L 490 950 M 630 80 L 670 950" fill="none" stroke="#e5d9cb" strokeWidth="3" />
+              <path d="M 230 0 C 270 210 320 330 290 510 C 260 690 330 850 380 1000" fill="none" className="stroke-[#dec0b8] dark:stroke-[#3e3630]" strokeWidth="6" />
+              <path d="M 230 0 C 270 210 320 330 290 510 C 260 690 330 850 380 1000" fill="none" className="stroke-[#fffaf5] dark:stroke-[#26211d]" strokeWidth="2" />
+              <path d="M 280 220 L 780 260 M 270 410 L 790 440 M 285 580 L 800 620 M 340 780 L 800 790 M 450 100 L 490 950 M 630 80 L 670 950" fill="none" className="stroke-[#e5d9cb] dark:stroke-[#2f2b27]" strokeWidth="3" />
               <circle cx="430" cy="520" r="280" fill="#c1502e" fillOpacity=".035" stroke="#c1502e" strokeDasharray="8 8" strokeOpacity=".35" strokeWidth="2" />
               <circle cx="430" cy="520" r="140" fill="#c1502e" fillOpacity=".035" stroke="#c1502e" strokeOpacity=".35" strokeWidth="2" />
             </svg>
@@ -283,11 +283,11 @@ export function AroundMePage() {
             <div className="absolute left-[54%] top-[52%] z-10 -translate-x-1/2 -translate-y-1/2 text-center">
               <span className="relative mx-auto flex size-8">
                 <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-50" />
-                <span className="relative flex size-8 items-center justify-center rounded-full bg-primary text-white ring-4 ring-white">
+                <span className="relative flex size-8 items-center justify-center rounded-full bg-primary-container text-white ring-4 ring-surface-container-lowest">
                   <Icon name="person_pin_circle" className="text-[17px]!" />
                 </span>
               </span>
-              <span className="mt-1 inline-block whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface shadow">Luxor area</span>
+              <span className="mt-1 inline-block whitespace-nowrap rounded-full bg-surface-container-lowest px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-surface shadow">Luxor area</span>
             </div>
 
             {visiblePlaces.map((place) => (
@@ -298,7 +298,7 @@ export function AroundMePage() {
                 aria-pressed={selectedPlace === place.id}
                 onClick={() => setSelectedPlace(place.id)}
                 style={place.position}
-                className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-xl bg-white px-2 py-1.5 text-start shadow-md transition hover:scale-105 ${selectedPlace === place.id ? 'ring-2 ring-primary' : ''}`}
+                className={`absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-xl bg-surface-container-lowest px-2 py-1.5 text-start shadow-md transition hover:scale-105 ${selectedPlace === place.id ? 'ring-2 ring-primary' : ''}`}
               >
                 <span className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${place.tone}`}><Icon name={place.icon} className="text-[16px]!" /></span>
                 <span className="hidden min-w-0 flex-col sm:flex">
@@ -311,11 +311,11 @@ export function AroundMePage() {
           </div>
 
           <div className="absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-2">
-            <div className="flex items-center gap-2 rounded-xl bg-white/95 px-3 py-2 text-label-sm text-on-surface shadow-md backdrop-blur">
+            <div className="flex items-center gap-2 rounded-xl bg-surface-container-lowest/95 px-3 py-2 text-label-sm text-on-surface shadow-md backdrop-blur">
               <Icon name="info" className="text-[18px]! text-secondary" />
               <span>{t('around.mapDisclaimer')}</span>
             </div>
-            <button type="button" onClick={() => setSelectedPlace(null)} className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/95 text-secondary shadow-md hover:bg-white" aria-label={t('around.clearSelection')}>
+            <button type="button" onClick={() => setSelectedPlace(null)} className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-container-lowest/95 text-secondary shadow-md hover:bg-surface-container-lowest" aria-label={t('around.clearSelection')}>
               <Icon name="near_me" />
             </button>
           </div>
@@ -331,7 +331,7 @@ export function AroundMePage() {
           </div>
 
           {visiblePlaces.length === 0 ? (
-            <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
+            <div className="rounded-2xl border border-border/50 bg-surface-container-lowest p-8 text-center shadow-sm">
               <Icon name="location_off" className="text-[40px]! text-outline" />
               <h3 className="mt-2 text-headline-sm text-on-surface">{t('around.emptyTitle')}</h3>
               <p className="mt-1 text-body-md text-on-surface-variant">{t('around.emptyDescription')}</p>
@@ -340,7 +340,7 @@ export function AroundMePage() {
           ) : visiblePlaces.map((place) => (
             <article
               key={place.id}
-              className={`flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md ${selectedPlace === place.id ? 'ring-2 ring-primary/40' : ''}`}
+              className={`flex flex-col gap-3 rounded-2xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm transition-shadow hover:shadow-md ${selectedPlace === place.id ? 'ring-2 ring-primary/40' : ''}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-3">
@@ -381,13 +381,13 @@ export function AroundMePage() {
 
       <aside className="flex flex-col items-start gap-3 rounded-2xl bg-surface-container-high p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-on-secondary"><Icon name="shield" className="text-[24px]!" /></span>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-on-secondary dark:bg-[#0e7476]"><Icon name="shield" className="text-[24px]!" /></span>
           <div>
             <h2 className="text-headline-sm text-on-surface">{t('around.safetyTitle')}</h2>
             <p className="text-body-md text-on-surface-variant">{t('around.safetyDescription')}</p>
           </div>
         </div>
-        <a href="tel:126" className="shrink-0 rounded-xl bg-white px-4 py-2.5 text-label-md text-on-surface shadow-sm transition hover:bg-surface">{t('around.safetyLink')}</a>
+        <a href="tel:126" className="shrink-0 rounded-xl bg-surface-container-lowest px-4 py-2.5 text-label-md text-on-surface shadow-sm transition hover:bg-surface">{t('around.safetyLink')}</a>
       </aside>
     </div>
   )

@@ -24,7 +24,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
     <aside
       id="admin-sidebar"
       className={cn(
-        'fixed inset-y-0 start-0 z-50 h-full w-72 flex-col justify-between border-r border-white/10 bg-[#0e696b] font-sans text-white shadow-[2px_0_16px_rgba(30,36,43,0.08)] lg:flex',
+        'fixed inset-y-0 start-0 z-50 h-full w-72 flex-col justify-between border-r border-white/10 bg-[#0e696b] font-sans text-white shadow-[2px_0_16px_rgba(30,36,43,0.08)] transition-colors duration-200 dark:border-border dark:bg-[#0b2e30] lg:flex',
         isOpen ? 'flex' : 'hidden',
       )}
     >

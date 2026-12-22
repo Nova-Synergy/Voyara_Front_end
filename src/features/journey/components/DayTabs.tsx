@@ -17,7 +17,7 @@ interface Props {
 }
 
 const shape = { pill: 'rounded-full px-4 py-2.5 text-label-md', card: 'h-11 rounded-xl px-4 text-body-md-medium' }
-const active = { pill: 'bg-primary text-on-primary shadow-sm', card: 'bg-primary-container text-on-primary shadow-sm' }
+const active = { pill: 'bg-primary-container text-on-primary shadow-sm', card: 'bg-primary-container text-on-primary shadow-sm' }
 const idle = {
   pill: 'bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface',
   card: 'bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container',

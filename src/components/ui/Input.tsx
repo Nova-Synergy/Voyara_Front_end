@@ -13,7 +13,7 @@ export function Input({ label, error, className, id, 'aria-describedby': ariaDes
         id={inputId}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${inputId}-error` : ariaDescribedBy}
-        className={cn('w-full rounded-lg border border-border bg-white px-3 py-2 outline-brand', error && 'border-danger', className)}
+        className={cn('w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-ink outline-brand placeholder:text-muted/70', error && 'border-danger', className)}
         {...props}
       />
       {error && <p id={`${inputId}-error`} role="alert" className="text-sm text-danger">{error}</p>}

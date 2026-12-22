@@ -23,12 +23,12 @@ const availabilityStyle: Record<AvailabilityState, string> = {
   booked: 'border-border bg-sand opacity-60',
 }
 const availabilityBadge: Record<AvailabilityState, string> = {
-  available: 'bg-brand text-white',
-  partial: 'bg-gold text-ink',
+  available: 'bg-brand text-white dark:bg-[#0e7476]',
+  partial: 'bg-gold text-[#1e242b]',
   booked: 'bg-muted/60 text-white',
 }
 
-const section = 'rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-7'
+const section = 'rounded-2xl border border-border bg-surface-container-lowest p-6 shadow-sm sm:p-7'
 
 export function GuideRequestPage() {
   const { t, i18n } = useTranslation()
@@ -69,7 +69,7 @@ export function GuideRequestPage() {
         <div className="md:col-span-4">
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-surface-container shadow-md">
             <GuideAvatar name={guide.name} src={guide.avatarUrl} className="size-full rounded-none text-7xl" />
-            <span className="absolute start-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand shadow-sm">
+            <span className="absolute start-3 top-3 flex items-center gap-1 rounded-full bg-surface-container-lowest/95 px-3 py-1 text-xs font-bold text-brand shadow-sm backdrop-blur-sm">
               <Icon name="verified" className="text-[16px]! [font-variation-settings:'FILL'_1]" />
               {t('guides.verifiedGuide')}
             </span>
@@ -222,7 +222,7 @@ export function GuideRequestPage() {
 
           <RequestPanel guide={guide} preferredDate={preferredDate} />
 
-          <section className="rounded-2xl border border-border bg-gradient-to-br from-white to-sand p-5 shadow-sm">
+          <section className="rounded-2xl border border-border bg-gradient-to-br from-surface-container-lowest to-sand p-5 shadow-sm">
             <div className="mb-2 flex items-center gap-3">
               <Icon name="shield" className="text-2xl! text-brand" />
               <h3 className="text-sm font-bold">{t('guides.protection.title', { name: APP_NAME })}</h3>

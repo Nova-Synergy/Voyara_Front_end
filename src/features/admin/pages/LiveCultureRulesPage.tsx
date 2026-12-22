@@ -52,7 +52,7 @@ export function LiveCultureRulesPage() {
   return <div className="admin-page">
     <PageHeader eyebrow="Administration" title="Culture rules" subtitle="Manage the backend rule kinds, scope IDs, and language translations."
       actions={<Button onClick={beginCreate}>Add rule</Button>} />
-    {notice && <p role="status" className="mb-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+    {notice && <p role="status" className="mb-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">{notice}</p>}
     {error && !editing && <p role="alert" className="mb-3 rounded-lg bg-danger/10 p-3 text-sm text-danger">{error}</p>}
     <TableCard><QueryBoundary query={query} isEmpty={(rows) => rows.length === 0}>{(rows) => <table className="w-full min-w-[58rem]">
       <thead className="border-b border-border bg-sand"><tr>{['Kind','Type','Scope','Official','Source','Translations','Last reviewed','Actions'].map((h) => <th key={h} className={thClass}>{h}</th>)}</tr></thead>
@@ -65,14 +65,14 @@ export function LiveCultureRulesPage() {
       </tr>)}</tbody></table>}</QueryBoundary></TableCard>
     <Dialog open={editing !== false} onClose={() => setEditing(false)} side title={editing ? 'Edit rule and translation' : 'Create rule'}>
       {editing !== false && <form onSubmit={submit} className="space-y-3">
-        {!editing && <label className="block text-sm">Rule collection<select className="mt-1 w-full rounded border p-2" value={values.kind} onChange={(e) => updateValue('kind', e.target.value as RuleCollection)}>{(['culture','customs','local-rules'] as const).map((v) => <option key={v}>{v}</option>)}</select></label>}
-        <label className="block text-sm">Rule type<select className="mt-1 w-full rounded border p-2" value={values.type} onChange={(e) => updateValue('type', e.target.value as BackendRuleType)}>{types.map((v) => <option key={v}>{v}</option>)}</select></label>
-        {!editing && <><label className="block text-sm">Scope type<select className="mt-1 w-full rounded border p-2" value={values.scopeType} onChange={(e) => updateValue('scopeType', e.target.value as BackendScopeType)}>{scopes.map((v) => <option key={v}>{v}</option>)}</select></label><label className="block text-sm">Scope ID<input className="mt-1 w-full rounded border p-2" value={values.scopeId} onChange={(e) => updateValue('scopeId', e.target.value)} required /></label></>}
+        {!editing && <label className="block text-sm">Rule collection<select className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.kind} onChange={(e) => updateValue('kind', e.target.value as RuleCollection)}>{(['culture','customs','local-rules'] as const).map((v) => <option key={v}>{v}</option>)}</select></label>}
+        <label className="block text-sm">Rule type<select className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.type} onChange={(e) => updateValue('type', e.target.value as BackendRuleType)}>{types.map((v) => <option key={v}>{v}</option>)}</select></label>
+        {!editing && <><label className="block text-sm">Scope type<select className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.scopeType} onChange={(e) => updateValue('scopeType', e.target.value as BackendScopeType)}>{scopes.map((v) => <option key={v}>{v}</option>)}</select></label><label className="block text-sm">Scope ID<input className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.scopeId} onChange={(e) => updateValue('scopeId', e.target.value)} required /></label></>}
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={values.isOfficial} onChange={(e) => updateValue('isOfficial', e.target.checked)} />Official rule</label>
-        <label className="block text-sm">Source<input className="mt-1 w-full rounded border p-2" value={values.source} onChange={(e) => updateValue('source', e.target.value)} /></label>
-        <label className="block text-sm">Language code<input className="mt-1 w-full rounded border p-2" value={values.languageCode} onChange={(e) => updateValue('languageCode', e.target.value)} required /></label>
-        <label className="block text-sm">Title<input className="mt-1 w-full rounded border p-2" value={values.title} onChange={(e) => updateValue('title', e.target.value)} required /></label>
-        <label className="block text-sm">Content<textarea className="mt-1 w-full rounded border p-2" rows={5} value={values.content} onChange={(e) => updateValue('content', e.target.value)} required /></label>
+        <label className="block text-sm">Source<input className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.source} onChange={(e) => updateValue('source', e.target.value)} /></label>
+        <label className="block text-sm">Language code<input className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.languageCode} onChange={(e) => updateValue('languageCode', e.target.value)} required /></label>
+        <label className="block text-sm">Title<input className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" value={values.title} onChange={(e) => updateValue('title', e.target.value)} required /></label>
+        <label className="block text-sm">Content<textarea className="mt-1 w-full rounded border border-border bg-surface-container-lowest p-2 text-ink" rows={5} value={values.content} onChange={(e) => updateValue('content', e.target.value)} required /></label>
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}<div className="flex gap-2"><Button type="submit" variant="secondary" isLoading={write.isPending}>Save</Button><Button variant="outline" onClick={() => setEditing(false)}>Cancel</Button></div>
       </form>}
     </Dialog>

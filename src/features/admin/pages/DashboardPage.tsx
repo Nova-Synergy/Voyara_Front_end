@@ -7,7 +7,7 @@ import { USE_MOCKS } from '@/lib/mock'
 import { paths } from '@/routes/paths'
 import { dashboardApi, REPORT_STATUS_NAMES, REVIEW_STATUS_NAMES, statusCount, SUGGESTION_STATUS_NAMES } from '../api/dashboard'
 
-const card = 'rounded-xl border border-[#e2e8f0] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]'
+const card = 'rounded-xl border border-border bg-surface-container-lowest shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-colors duration-200'
 
 const metrics = [
   { label: 'Total Users', value: '14,820', trend: '+12.4%' },
@@ -202,9 +202,9 @@ function LiveDashboard() {
             <span className="inline-block size-2 rounded-full bg-secondary" />
             Operational Telemetry · Live platform data
           </div>
-          <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#0f172a] sm:text-[1.75rem]">Admin Overview</h1>
+          <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">Admin Overview</h1>
         </div>
-        <button type="button" disabled={!stats} onClick={exportLive} className="flex items-center gap-1 self-start rounded-lg bg-primary px-4 py-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-primary shadow-sm transition-opacity hover:opacity-95 disabled:opacity-50">
+        <button type="button" disabled={!stats} onClick={exportLive} className="flex items-center gap-1 self-start rounded-lg bg-primary-container px-4 py-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-primary shadow-sm transition-opacity hover:opacity-95 disabled:opacity-50">
           <Symbol name="file_download" className="text-[18px]" />
           Export Report
         </button>
@@ -312,14 +312,14 @@ function MockDashboard() {
             <span className="inline-block size-2 rounded-full bg-secondary" />
             Operational Telemetry · Realtime Infrastructure
           </div>
-          <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-[#0f172a] sm:text-[1.75rem]">Admin Overview</h1>
+          <h1 className="text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[1.75rem]">Admin Overview</h1>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 rounded-lg bg-surface-container-low px-4 py-1 shadow-sm">
             <Symbol name="calendar_today" className="text-[18px] text-secondary" />
             <span className="text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-surface">Last 30 Days</span>
           </div>
-          <button type="button" onClick={exportReport} className="flex items-center gap-1 rounded-lg bg-primary px-4 py-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-primary shadow-sm transition-opacity hover:opacity-95">
+          <button type="button" onClick={exportReport} className="flex items-center gap-1 rounded-lg bg-primary-container px-4 py-1 text-[13px] font-semibold leading-[18px] tracking-[0.01em] text-on-primary shadow-sm transition-opacity hover:opacity-95">
             <Symbol name="file_download" className="text-[18px]" />
             Export Report
           </button>
@@ -389,15 +389,15 @@ function MockDashboard() {
           </div>
           <div className="relative mt-2 h-64 w-full">
             <svg className="h-full w-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 380 200">
-              <line stroke="#f2dfd1" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="40" y2="40" />
-              <line stroke="#f2dfd1" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="90" y2="90" />
-              <line stroke="#f2dfd1" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="140" y2="140" />
-              <line stroke="#f2dfd1" strokeWidth="1" x1="0" x2="380" y1="190" y2="190" />
-              <path d="M0,165 Q45,155 90,140 T190,110 T290,70 T380,45" fill="none" stroke="#0e696b" strokeLinecap="round" strokeWidth="2.5" />
-              <path d="M0,175 Q45,160 90,148 T190,125 T290,95 T380,80" fill="none" stroke="#c1502e" strokeLinecap="round" strokeWidth="2.5" />
-              <line stroke="#dec0b8" strokeDasharray="2 2" strokeWidth="1.5" x1="280" x2="280" y1="20" y2="190" />
-              <circle cx="280" cy="74" fill="#0e696b" r="4.5" stroke="#ffffff" strokeWidth="2" />
-              <circle cx="280" cy="98" fill="#c1502e" r="4.5" stroke="#ffffff" strokeWidth="2" />
+              <line className="stroke-surface-variant" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="40" y2="40" />
+              <line className="stroke-surface-variant" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="90" y2="90" />
+              <line className="stroke-surface-variant" strokeDasharray="3 3" strokeWidth="1" x1="0" x2="380" y1="140" y2="140" />
+              <line className="stroke-surface-variant" strokeWidth="1" x1="0" x2="380" y1="190" y2="190" />
+              <path d="M0,165 Q45,155 90,140 T190,110 T290,70 T380,45" fill="none" stroke="#2aa3a5" strokeLinecap="round" strokeWidth="2.5" />
+              <path d="M0,175 Q45,160 90,148 T190,125 T290,95 T380,80" fill="none" stroke="#e07856" strokeLinecap="round" strokeWidth="2.5" />
+              <line className="stroke-outline-variant" strokeDasharray="2 2" strokeWidth="1.5" x1="280" x2="280" y1="20" y2="190" />
+              <circle cx="280" cy="74" fill="#2aa3a5" r="4.5" className="stroke-surface-container-lowest" strokeWidth="2" />
+              <circle cx="280" cy="98" fill="#e07856" r="4.5" className="stroke-surface-container-lowest" strokeWidth="2" />
               <g transform="translate(205, 15)">
                 <rect fill="#231a11" height="48" opacity="0.92" rx="6" width="130" />
                 <text fill="#fff8f5" fontFamily="Plus Jakarta Sans" fontSize="10" fontWeight="700" x="8" y="18">Day 22 · Summary</text>
@@ -469,7 +469,7 @@ function MockDashboard() {
           </div>
           <div className="relative my-1 flex items-center justify-center">
             <svg className="size-48 -rotate-90 transform" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" fill="transparent" r="46" stroke="#f2dfd1" strokeWidth="16" />
+              <circle cx="60" cy="60" fill="transparent" r="46" className="stroke-surface-variant" strokeWidth="16" />
               <circle cx="60" cy="60" fill="transparent" r="46" stroke="#15803D" strokeDasharray="289.02" strokeDashoffset="80.92" strokeLinecap="round" strokeWidth="16" />
               <circle cx="60" cy="60" fill="transparent" r="46" stroke="#D97706" strokeDasharray="289.02" strokeDashoffset="236.99" strokeWidth="16" transform="rotate(259.2 60 60)" />
               <circle cx="60" cy="60" fill="transparent" r="46" stroke="#B91C1C" strokeDasharray="289.02" strokeDashoffset="268.78" strokeWidth="16" transform="rotate(324 60 60)" />

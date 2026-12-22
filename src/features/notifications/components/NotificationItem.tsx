@@ -26,7 +26,7 @@ export function NotificationItem({ item, isBusy, onRead, onDismiss }: Props) {
   const { t, i18n } = useTranslation()
   const style = styles[item.type]
   return (
-    <li aria-busy={isBusy} className={cn('flex gap-4 rounded-xl border-s-4 bg-white p-4 shadow-sm', isBusy && 'opacity-60', item.isRead ? 'border-s-transparent' : style.edge)}>
+    <li aria-busy={isBusy} className={cn('flex gap-4 rounded-xl border border-border/40 border-s-4 bg-surface-container-lowest p-4 shadow-sm', isBusy && 'opacity-60', item.isRead ? 'border-s-transparent' : style.edge)}>
       <span className={cn('flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-container', style.accent)}><Icon name={style.icon} /></span>
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">

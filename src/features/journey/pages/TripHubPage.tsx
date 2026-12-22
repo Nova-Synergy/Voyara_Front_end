@@ -70,7 +70,7 @@ function TripHub({ journey }: { journey: Journey }) {
             {t(share.status === 'copied' ? 'journey.linkCopied' : share.status === 'failed' ? 'journey.copyFailed' : 'journey.hub.share')}
           </button>
           {day && (
-            <button type="button" onClick={() => setAdding(true)} className="flex h-10 items-center gap-1.5 rounded-lg bg-secondary px-4 text-label-md text-on-secondary shadow-sm transition-all hover:opacity-90">
+            <button type="button" onClick={() => setAdding(true)} className="flex h-10 items-center gap-1.5 rounded-lg bg-secondary px-4 text-label-md text-on-secondary shadow-sm transition-all hover:opacity-90 dark:bg-[#0e7476]">
               <Icon name="add_location_alt" className="text-[18px]!" />{t('journey.hub.addPlace')}
             </button>
           )}

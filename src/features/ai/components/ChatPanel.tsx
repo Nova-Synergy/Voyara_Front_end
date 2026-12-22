@@ -58,7 +58,7 @@ export function ChatPanel({ messages, blueprint, step, isTyping, isError, onSend
           if (message.role === 'user') {
             return (
               <div key={message.id} className="flex justify-end">
-                <p dir="auto" className="max-w-[80%] rounded-2xl rounded-se-sm bg-primary px-4 py-3 text-body-md-medium text-on-primary shadow-sm">{message.text}</p>
+                <p dir="auto" className="max-w-[80%] rounded-2xl rounded-se-sm bg-primary-container px-4 py-3 text-body-md-medium text-on-primary shadow-sm">{message.text}</p>
               </div>
             )
           }
@@ -84,7 +84,7 @@ export function ChatPanel({ messages, blueprint, step, isTyping, isError, onSend
                             onClick={() => onChoose(group.id, value)}
                             className={cn(
                               'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-label-md transition active:scale-95 disabled:cursor-default disabled:active:scale-100',
-                              isSelected ? 'bg-secondary text-on-secondary shadow-sm' : 'bg-surface-container text-on-surface enabled:hover:bg-surface-container-high',
+                              isSelected ? 'bg-secondary text-on-secondary shadow-sm dark:bg-[#0e7476]' : 'bg-surface-container text-on-surface enabled:hover:bg-surface-container-high',
                             )}
                           >
                             {t(`assistant.chips.${value}`)}
@@ -96,7 +96,7 @@ export function ChatPanel({ messages, blueprint, step, isTyping, isError, onSend
                   </div>
                 ))}
                 {groups.length > 0 && isActive && (
-                  <button type="button" disabled={!isStepReady(step, blueprint)} onClick={() => onConfirm(summary)} className="mt-1 flex h-9 items-center gap-1.5 self-start rounded-lg bg-primary px-4 text-label-md text-on-primary transition hover:bg-primary-container disabled:opacity-50">
+                  <button type="button" disabled={!isStepReady(step, blueprint)} onClick={() => onConfirm(summary)} className="mt-1 flex h-9 items-center gap-1.5 self-start rounded-lg bg-primary-container px-4 text-label-md text-on-primary transition hover:bg-primary disabled:opacity-50">
                     {t('assistant.continue')}<Icon name="arrow_forward" className="text-[16px]! rtl:-scale-x-100" />
                   </button>
                 )}
@@ -129,7 +129,7 @@ export function ChatPanel({ messages, blueprint, step, isTyping, isError, onSend
             placeholder={t('assistant.placeholder')}
             className="flex-1 bg-transparent px-2 py-2 text-body-md text-on-surface outline-none placeholder:text-outline"
           />
-          <button type="submit" disabled={isTyping || !draft.trim()} aria-label={t('assistant.send')} className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary shadow-sm transition-colors hover:bg-primary-container disabled:opacity-50">
+          <button type="submit" disabled={isTyping || !draft.trim()} aria-label={t('assistant.send')} className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-container text-on-primary shadow-sm transition-colors hover:bg-primary disabled:opacity-50">
             <Icon name="arrow_forward" className="text-[20px]! rtl:-scale-x-100" />
           </button>
         </form>

@@ -18,7 +18,7 @@ export function FavoriteCard({ place, onRemove, isRemoving }: { place: FavoriteP
   const { t } = useTranslation()
   const to = paths.destinationDetails.replace(':id', place.id)
   return (
-    <li className={cn('relative overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
+    <li className={cn('relative overflow-hidden rounded-xl border border-border/50 bg-surface-container-lowest shadow-sm transition hover:shadow-md', isRemoving && 'opacity-50')}>
       <Link to={to} className="block">
         <div className="h-48 bg-surface-container">
           <PlaceImage key={place.imageUrl ?? 'none'} src={place.imageUrl} name={place.name} />
@@ -42,10 +42,10 @@ export function FavoriteCard({ place, onRemove, isRemoving }: { place: FavoriteP
         </div>
       </Link>
       {place.isOpen !== undefined && (
-        <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold">{t(place.isOpen ? 'acc.favorites.open' : 'acc.favorites.closed')}</span>
+        <span className="absolute start-3 top-3 rounded-full bg-surface-container-lowest/95 px-2.5 py-1 text-[11px] font-bold text-on-surface backdrop-blur-sm">{t(place.isOpen ? 'acc.favorites.open' : 'acc.favorites.closed')}</span>
       )}
       <button type="button" onClick={onRemove} disabled={isRemoving} aria-label={t('acc.favorites.remove', { name: place.name })}
-        className="absolute end-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-primary shadow">
+        className="absolute end-3 top-3 flex size-9 items-center justify-center rounded-full bg-surface-container-lowest/95 text-primary shadow backdrop-blur-sm">
         <Icon name="favorite" className="text-[20px]! [font-variation-settings:'FILL'_1]" />
       </button>
     </li>

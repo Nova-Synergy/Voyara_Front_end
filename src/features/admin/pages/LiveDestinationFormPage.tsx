@@ -117,7 +117,7 @@ function DestinationForm({ destination, translations, cities, categories }: {
         subtitle={destination ? `Status: ${destination.status}` : 'Saved as a draft until you publish it.'}
         actions={<Link className="admin-btn admin-btn--secondary" to="/admin/destinations">Back to destinations</Link>}
       />
-      <form onSubmit={submit} noValidate className="max-w-3xl space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm">
+      <form onSubmit={submit} noValidate className="max-w-3xl space-y-4 rounded-xl border border-border bg-surface-container-lowest p-5 shadow-sm">
         <Input label="Name (English)" value={form.nameEn} maxLength={200} onChange={(e) => set({ nameEn: e.target.value })} />
         <TextareaField label="Description (English)" value={form.descriptionEn} maxLength={4000} onChange={(e) => set({ descriptionEn: e.target.value })} />
         <TextareaField label="Culture notes (English)" value={form.cultureNotesEn} maxLength={4000} onChange={(e) => set({ cultureNotesEn: e.target.value })} />

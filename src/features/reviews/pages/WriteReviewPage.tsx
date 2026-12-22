@@ -63,7 +63,7 @@ function WriteReview({ id }: { id: string }) {
         <span className="text-sm font-normal">{t('acc.review.crumb')}</span>
       </nav>
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        <section className="space-y-5 rounded-xl bg-white p-6 shadow-sm">
+        <section className="space-y-5 rounded-xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h1 className="text-3xl font-bold">{t('acc.review.title', { name: place.name })}</h1>
@@ -79,7 +79,7 @@ function WriteReview({ id }: { id: string }) {
         <div className="space-y-5">
           <MyReviews onEdit={edit}
             onDeleted={(deleted) => { if (editing?.id === deleted) reset() }} />
-          <Link to={paths.help} className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
+          <Link to={paths.help} className="flex items-center gap-3 rounded-xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm">
             <Icon name="flag" className="text-brand" />
             <span className="flex-1"><span className="block text-xs font-semibold">{t('acc.review.guidelines')}</span><span className="text-xs text-on-surface-variant">{t('acc.review.guidelinesHint')}</span></span>
             <Icon name="arrow_forward" className="text-[18px]! rtl:-scale-x-100" />

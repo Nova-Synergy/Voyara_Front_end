@@ -59,7 +59,7 @@ export function ChatMessages({ messages, guideName, guideAvatarUrl }: Props) {
                 {!mine && <GuideAvatar name={guideName} src={guideAvatarUrl} className="mb-5 size-8 rounded-full ring-1 ring-outline-variant/50" />}
                 <div className={cn('flex flex-col gap-1', mine ? 'items-end' : 'items-start')}>
                   <p className={cn('whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm',
-                    mine ? 'rounded-ee-sm bg-primary text-on-primary' : 'rounded-es-sm border border-outline-variant/60 bg-white text-on-surface')}>
+                    mine ? 'rounded-ee-sm bg-primary-container text-on-primary' : 'rounded-es-sm border border-outline-variant/60 bg-surface-container-lowest text-on-surface')}>
                     {message.text}
                   </p>
                   <span className="px-1 text-code-sm text-on-surface-variant/70">{formatTime(message.createdAt, i18n.language)}</span>

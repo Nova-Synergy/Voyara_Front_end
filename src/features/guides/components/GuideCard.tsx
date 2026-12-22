@@ -10,15 +10,15 @@ export function GuideCard({ guide }: { guide: Guide }) {
   const { t, i18n } = useTranslation()
   return (
     <li>
-      <Link to={guideProfilePath(guide.id)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md">
+      <Link to={guideProfilePath(guide.id)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/50 bg-surface-container-lowest shadow-sm transition hover:shadow-md">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface-container-low">
           <GuideAvatar name={guide.name} src={guide.avatarUrl} className="size-full rounded-none text-5xl object-top transition-transform duration-500 group-hover:scale-[1.02]" />
-          <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-label-sm text-secondary shadow-sm">
+          <span className="absolute start-3 top-3 flex items-center gap-1.5 rounded-full bg-surface-container-lowest/90 px-2.5 py-1 text-label-sm text-secondary shadow-sm backdrop-blur-sm">
             <Icon name="verified" className="text-[14px]! [font-variation-settings:'FILL'_1]" />
             {t('guides.license', { number: guide.licenseNo })}
           </span>
           {guide.availableToday && (
-            <span className="absolute bottom-3 end-3 flex items-center gap-1.5 rounded-lg bg-white/90 px-2.5 py-1 text-label-sm shadow-sm">
+            <span className="absolute bottom-3 end-3 flex items-center gap-1.5 rounded-lg bg-surface-container-lowest/90 px-2.5 py-1 text-label-sm text-on-surface shadow-sm backdrop-blur-sm">
               <span className="size-2 rounded-full bg-success" />
               {t('guides.availableToday')}
             </span>

@@ -49,7 +49,7 @@ export function GuideFilters({ filters, availableCount, onChange }: Props) {
         <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('guides.filters.category')}>
           {(['all', ...guideCategories] as const).map((category) => (
             <button key={category} type="button" aria-pressed={filters.category === category} onClick={() => onChange({ category })}
-              className={cn('shrink-0 rounded-full px-4 py-2 text-label-md transition', filters.category === category ? 'bg-primary-container text-white shadow-sm' : 'bg-white hover:bg-surface-container')}>
+              className={cn('shrink-0 rounded-full px-4 py-2 text-label-md transition', filters.category === category ? 'bg-primary-container text-white shadow-sm' : 'bg-surface-container-lowest text-on-surface hover:bg-surface-container')}>
               {t(`guides.categories.${category}`)}
             </button>
           ))}
@@ -61,7 +61,7 @@ export function GuideFilters({ filters, availableCount, onChange }: Props) {
           </span>
         )}
       </div>
-      <div className="grid grid-cols-1 items-end gap-2 rounded-2xl bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 items-end gap-2 rounded-2xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
         <FilterSelect label={t('guides.filters.destination')} icon="location_on" value={filters.city} onChange={(city) => onChange({ city })}>
           <option value="all">{t('guides.filters.allEgypt')}</option>
           {destinations.map((slug) => <option key={slug} value={slug}>{t(`guides.cities.${slug}`)}</option>)}
