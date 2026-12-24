@@ -15,6 +15,7 @@ import type { AdminNotification } from '../types'
 
 interface PopoverProps {
   label: string
+  wrapperClassName?: string
   triggerClassName: string
   panelClassName: string
   trigger: ReactNode
@@ -22,7 +23,7 @@ interface PopoverProps {
 }
 
 /** Click to open. Closes on outside click, Escape or page change. */
-function HeaderPopover({ label, triggerClassName, panelClassName, trigger, children }: PopoverProps) {
+function HeaderPopover({ label, wrapperClassName, triggerClassName, panelClassName, trigger, children }: PopoverProps) {
   const { key } = useLocation()
   // Remember the page the menu was opened on, so navigating closes it
   const [openedAt, setOpenedAt] = useState<string | null>(null)
@@ -47,7 +48,7 @@ function HeaderPopover({ label, triggerClassName, panelClassName, trigger, child
   }, [isOpen])
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={cn('relative', wrapperClassName)}>
       <button type="button" aria-label={label} aria-haspopup="true" aria-expanded={isOpen} onClick={() => setOpenedAt(isOpen ? null : key)} className={triggerClassName}>
         {trigger}
       </button>
@@ -163,11 +164,12 @@ export function AdminAccountMenu() {
   return (
     <HeaderPopover
       label={t('admin.account.menu')}
-      triggerClassName="flex cursor-pointer items-center gap-2.5 rounded-full border-s border-border ps-2 transition-colors hover:opacity-80"
+      wrapperClassName="border-s border-border ps-2"
+      triggerClassName="flex cursor-pointer items-center gap-2.5 rounded-full transition-colors hover:opacity-80"
       panelClassName="absolute end-0 top-full mt-2 w-64"
       trigger={
         <>
-          <span className="flex size-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white dark:bg-[#0e7476]">{initials}</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold leading-none text-white dark:bg-[#0e7476]">{initials}</span>
           <span className="hidden flex-col text-start md:flex">
             <span className="text-xs font-semibold leading-tight text-ink">{displayName}</span>
             <span className="text-[11px] leading-tight text-muted">{t('adminAccount.role')}</span>
