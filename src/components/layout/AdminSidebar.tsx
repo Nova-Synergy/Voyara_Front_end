@@ -71,7 +71,7 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                   className={({ isActive }) =>
                     cn(
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-150',
-                      isActive ? 'bg-[#c9932e] font-semibold text-[#1e242b] shadow-sm' : 'font-medium text-white/85 hover:bg-white/10 hover:text-white',
+                      isActive ? 'font-semibold shadow-sm bg-[#c9932e] text-[#1e242b] dark:bg-slate-600 dark:text-white dark:shadow-sm' : 'font-medium text-white/85 hover:text-white hover:bg-white/10 dark:hover:bg-slate-700/40',
                     )
                   }
                 >
@@ -106,3 +106,4 @@ export function AdminSidebar({ isOpen, onClose }: { isOpen: boolean; onClose: ()
     </aside>
   )
 }
+
