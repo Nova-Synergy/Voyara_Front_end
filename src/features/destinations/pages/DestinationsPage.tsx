@@ -6,6 +6,7 @@ import { PageBackground } from '@/components/ui/PageBackground'
 import fallbackImage from '@/features/favorites/assets/philae.jpg'
 import { paths } from '@/routes/paths'
 import { getDestinations } from '../api/destinations'
+import { NearbyMapSection } from '../components/NearbyMapSection'
 
 export type DestinationCategory =
   | 'Ancient Temples'
@@ -190,14 +191,6 @@ const stays = [
   { name: 'Nile Breeze Pavilion', type: 'Restaurant', city: 'Aswan', rating: '4.7', price: '$$', image: destinations[11].image, description: 'Garden dining and authentic Egyptian mezze.' },
 ]
 
-const nearbyPlaces = [
-  { name: 'Nile Palace Hotel', type: 'Hotels', distance: '0.6 km', icon: 'hotel' },
-  { name: 'Karnak', type: 'Attractions', distance: '1.2 km', icon: 'account_balance' },
-  { name: 'Al-Diwan Terrace', type: 'Restaurants', distance: '0.4 km', icon: 'restaurant' },
-  { name: 'Luxor Temple', type: 'Attractions', distance: '0.8 km', icon: 'temple_hindu' },
-  { name: 'Ferry Pier', type: 'Transport', distance: '0.3 km', icon: 'directions_boat' },
-]
-
 const pageSize = 6
 const formatPrice = (price: number) => price === 0 ? 'Free entry' : `From ${price} EGP`
 
@@ -214,8 +207,6 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
   const [sort, setSort] = useState('top-rated')
   const [page, setPage] = useState(1)
   const [selectedStay, setSelectedStay] = useState<(typeof stays)[number] | null>(null)
-  const [activeNearby, setActiveNearby] = useState('Hotels')
-  const [selectedNearby, setSelectedNearby] = useState<string | null>(null)
   const [showPriceDemo, setShowPriceDemo] = useState(false)
   const [pricePhoto, setPricePhoto] = useState<File | null>(null)
   const [priceMessage, setPriceMessage] = useState('')
@@ -268,7 +259,6 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
   const totalCount = destinationQuery.data?.totalCount ?? filteredDestinations.length
   const pageCount = Math.max(1, Math.ceil(totalCount / pageSize))
   const pageItems = filteredDestinations
-  const visibleNearby = nearbyPlaces.filter((place) => place.type === activeNearby)
   const resultStart = pageItems.length === 0 ? 0 : (page - 1) * pageSize + 1
   const resultEnd = pageItems.length === 0 ? 0 : resultStart + pageItems.length - 1
 
@@ -511,45 +501,7 @@ function DestinationBrowser({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
-      <section className="border-t border-gold/20 bg-[#ede6d6]/50 py-14 dark:bg-surface-container-low/60">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <header className="mx-auto mb-7 max-w-2xl text-center">
-            <span className="mb-2 block text-label-sm uppercase tracking-[0.2em] text-gold">Live &amp; Nearby</span>
-            <h2 className="mb-2 text-3xl font-bold text-ink">Explore Wonders Around You</h2>
-            <p className="text-base leading-relaxed text-on-surface-variant">Find verified monuments, curated dining, and river docks wherever your journey leads.</p>
-          </header>
-          <div className="mb-7 flex flex-wrap items-center justify-center gap-2">
-            {['Hotels', 'Restaurants', 'Attractions', 'Transport'].map((item) => (
-              <button key={item} type="button" aria-pressed={activeNearby === item} onClick={() => { setActiveNearby(item); setSelectedNearby(null) }} className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition ${activeNearby === item ? 'border-gold/40 bg-[#1e242b] text-white dark:bg-primary-container' : 'border-ink/10 bg-[#ede6d6] text-ink hover:border-gold dark:bg-surface-container'}`}>
-                {item}
-              </button>
-            ))}
-          </div>
-          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-[#ede6d6] p-5 shadow-lg dark:bg-surface-container-lowest sm:p-6">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-15" style={{ backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-            <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-[#1e242b]/85 px-3 py-1.5 text-xs text-white"><Icon name="near_me" className="text-[16px]! text-gold" /> Luxor Historic Center · Demo Map</span>
-              <span className="rounded-md border border-gold/30 bg-[#faf7f0]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink dark:bg-surface-container/90">Nearby places</span>
-            </div>
-            <div className="relative z-10 my-8 flex flex-wrap items-center justify-around gap-5">
-              {visibleNearby.length > 0 ? visibleNearby.map((place) => (
-                <button key={place.name} type="button" onClick={() => setSelectedNearby(place.name)} className="flex flex-col items-center gap-1 rounded-lg p-2 transition hover:bg-surface-container-lowest/60 focus-visible:outline-2 focus-visible:outline-secondary">
-                  <span className={`flex size-10 items-center justify-center rounded-full border-2 border-white text-white shadow-lg ${place.type === 'Restaurants' ? 'bg-secondary dark:bg-[#0e7476]' : place.type === 'Transport' ? 'bg-primary-container' : 'bg-primary-container'}`}><Icon name={place.icon} className="text-[18px]!" /></span>
-                  <span className="rounded bg-[#faf7f0] px-2 py-0.5 text-[10px] font-bold text-ink shadow-sm dark:bg-surface-container">{place.name} ({place.distance})</span>
-                </button>
-              )) : (
-                <p className="rounded-xl bg-surface-container-lowest/85 px-4 py-3 text-sm text-on-surface-variant">No {activeNearby.toLowerCase()} pins are available in this demo area.</p>
-              )}
-            </div>
-            <div className="relative z-10 flex flex-col items-center gap-3">
-              {selectedNearby && <p aria-live="polite" className="rounded-lg bg-surface-container-lowest/90 px-3 py-1.5 text-sm font-semibold text-ink">{selectedNearby} selected</p>}
-              <Link to={paths.aroundMe} className="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-[#ede6d6] px-6 py-2.5 text-xs font-semibold text-ink shadow-sm transition hover:border-gold hover:bg-[#faf7f0] dark:bg-surface-container dark:hover:bg-surface-container-high">
-                Explore What&apos;s Nearby <Icon name="explore" className="text-[16px]!" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NearbyMapSection />
 
       <section className="border-t border-gold/20 bg-[#faf7f0] py-14 dark:bg-background">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
