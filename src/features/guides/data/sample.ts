@@ -94,7 +94,7 @@ export const guideStore: AdminGuide[] = [
   }),
   guide({
     id: 'mona-adel', name: 'Mona Adel', title: 'Red Sea Diving & Snorkel Host', category: 'assistant', licenseNo: 'RS-1840',
-    city: 'red-sea', area: 'Hurghada, Sinai',
+    city: 'hurghada', area: 'Hurghada, Sinai',
     bio: 'Local assistant for reef trips, hotel check-ins and family-friendly days along the Red Sea coast.',
     specialties: ['Reef Trips', 'Family Days'],
     languages: [{ code: 'ar', level: 'native' }, { code: 'en', level: 'fluent' }, { code: 'it', level: 'fluent' }],

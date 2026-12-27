@@ -1,9 +1,28 @@
 import type { AdminGuideFilters, GuideCategory, GuideFilters, GuideSort, GuideStatus, PriceRange, RatingFilter } from './types'
 
 export const guideCategories: GuideCategory[] = ['guide', 'translator', 'driver', 'photographer', 'assistant']
-/** Destination slugs. The labels are in the locale files under guides.cities. */
-export const destinations = ['luxor', 'cairo', 'aswan', 'alexandria', 'red-sea']
-export const languageCodes = ['en', 'ar', 'fr', 'de', 'es', 'it']
+/**
+ * Egyptian tourist cities, grouped by region. The API identifies a city by id only, so `key` is the number
+ * at the end of its id in the backend file SeedData/Geography/cities.json.
+ * The labels are in the locale files under guides.cities and guides.regions.
+ */
+export const guideCityGroups: ReadonlyArray<{ region: string; cities: ReadonlyArray<readonly [slug: string, key: number]> }> = [
+  { region: 'north', cities: [['cairo', 1], ['alexandria', 5], ['el-alamein', 6], ['marsa-matrouh', 7], ['rosetta', 8], ['port-said', 9], ['ismailia', 10]] },
+  { region: 'upper', cities: [['luxor', 2], ['aswan', 11], ['abu-simbel', 12], ['qena', 13], ['sohag', 14], ['minya', 15]] },
+  { region: 'redSea', cities: [['hurghada', 16], ['el-gouna', 17], ['safaga', 18], ['marsa-alam', 19], ['ain-sokhna', 20], ['sharm-el-sheikh', 21], ['dahab', 22], ['nuweiba', 23], ['taba', 24], ['saint-catherine', 25]] },
+  { region: 'oases', cities: [['fayoum', 26], ['siwa', 27], ['bahariya', 28], ['dakhla', 29], ['kharga', 30]] },
+]
+
+const guideCities = guideCityGroups.flatMap((group) => group.cities.map(([slug, key]) => ({ slug, id: `11000000-0000-4000-8000-${String(key).padStart(12, '0')}` })))
+
+/** City id the API expects, or undefined for "all" */
+export const guideCityId = (slug: string) => guideCities.find((city) => city.slug === slug)?.id
+/** Slug of the city with this API id */
+export const guideCitySlug = (id: string | undefined) => guideCities.find((city) => city.id === id?.toLowerCase())?.slug
+
+/** Destination slugs */
+export const destinations: string[] = guideCities.map((city) => city.slug)
+export const languageCodes = ['ar', 'en']
 export const priceRanges: PriceRange[] = ['all', 'budget', 'standard', 'premium']
 export const ratingFilters: RatingFilter[] = ['all', '4.8', '4.5', 'top']
 export const sortOptions: GuideSort[] = ['recommended', 'rating', 'priceLow', 'priceHigh']
@@ -19,7 +38,8 @@ const pageOf = (value: string | null) => Math.max(1, Math.floor(Number(value)) |
 export function parseGuideFilters(params: URLSearchParams): GuideFilters {
   const d = defaultGuideFilters
   return {
-    category: pick(params.get('category'), ['all', ...guideCategories], d.category),
+    // This version lists tour guides only, so there is no category to read from the address
+    category: d.category,
     city: pick(params.get('city'), ['all', ...destinations], d.city),
     language: pick(params.get('language'), ['any', ...languageCodes], d.language),
     price: pick(params.get('price'), priceRanges, d.price),

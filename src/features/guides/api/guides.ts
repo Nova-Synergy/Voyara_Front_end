@@ -2,6 +2,7 @@ import { api } from '@/api/client'
 import { type BackendPagedResult, extractCollection, isRecord, mapEnumValue, normalizePagedResult } from '@/api/responses'
 import { mockResponse, USE_MOCKS } from '@/lib/mock'
 import { guideStore, requestStore, sampleAvailability, sampleReviews } from '../data/sample'
+import { guideCityId, guideCitySlug } from '../options'
 import type { AvailabilityDay, CreateGuideRequest, Guide, GuideDetails, GuideFilters, GuideLanguage, GuideListResult, GuideRequest, GuideReview, LanguageLevel, TimeSlot } from '../types'
 import { GUIDES_PAGE_SIZE, toParams } from './params'
 
@@ -14,9 +15,8 @@ const ratingMatches = (guide: Guide, rating: GuideFilters['rating']) =>
 const toPublicGuide = (guide: (typeof guideStore)[number]): Guide => guide as Guide
 
 function filterSample(filters: GuideFilters): GuideListResult {
-  const approved = guideStore.filter((guide) => guide.status === 'approved')
+  const approved = guideStore.filter((guide) => guide.status === 'approved' && guide.category === 'guide')
   const matches = approved
-    .filter((guide) => filters.category === 'all' || guide.category === filters.category)
     .filter((guide) => filters.city === 'all' || guide.city === filters.city)
     .filter((guide) => filters.language === 'any' || (guide.languages ?? []).some((language) => language.code === filters.language))
     .filter((guide) => guide.rate !== undefined && guide.rating !== undefined && guide.reviewCount !== undefined && priceMatches(guide.rate, filters.price) && ratingMatches(toPublicGuide(guide), filters.rating))
@@ -106,15 +106,23 @@ function pricingUnitHours(unit: unknown): number {
   return 1
 }
 
+/** The price a card shows. Same choice as the server's price filter: EGP, half day, then per hour, then full day. */
+function sessionPricing(pricing: BackendGuidePricingDto[] | undefined) {
+  if (!Array.isArray(pricing)) return undefined
+  const inEgp = pricing.filter((price) => price.currency === 'EGP')
+  const ofHours = (hours: number) => inEgp.find((price) => pricingUnitHours(price.unit) === hours)
+  return ofHours(4) ?? ofHours(1) ?? ofHours(8) ?? pricing[0]
+}
+
 function toGuide(dto: BackendGuideListItemDto): Guide {
-  const primaryPricing = Array.isArray(dto.pricing) ? dto.pricing[0] : undefined
+  const primaryPricing = sessionPricing(dto.pricing)
   return {
     id: dto.id,
     name: dto.name ?? dto.fullName ?? '',
     title: dto.title ?? '',
     category: 'guide',
     licenseNo: dto.licenseNo ?? '',
-    city: dto.city ?? dto.cityId ?? '',
+    city: dto.city ?? guideCitySlug(dto.cityId) ?? '',
     area: dto.area ?? '',
     bio: dto.bio ?? '',
     specialties: Array.isArray(dto.specialties) ? dto.specialties : [],
@@ -147,10 +155,28 @@ function toGuideDetails(dto: BackendGuideDetailsDto): GuideDetails {
   }
 }
 
+// How each filter choice is asked of GET /guides
+const PRICE_PARAMS: Record<GuideFilters['price'], { minPrice?: number; maxPrice?: number }> = {
+  all: {}, budget: { maxPrice: 799.99 }, standard: { minPrice: 800, maxPrice: 1500 }, premium: { minPrice: 1500.01 },
+}
+const RATING_PARAMS: Record<GuideFilters['rating'], { minRating?: number; minReviewCount?: number }> = {
+  all: {}, '4.5': { minRating: 4.5 }, '4.8': { minRating: 4.8 }, top: { minReviewCount: 50 },
+}
+const SORT_PARAMS: Record<GuideFilters['sort'], string> = {
+  recommended: 'Recommended', rating: 'Rating', priceLow: 'PriceLow', priceHigh: 'PriceHigh',
+}
+
 export async function getGuides(filters: GuideFilters): Promise<GuideListResult> {
   if (USE_MOCKS) return mockResponse(filterSample(filters))
   const { data } = await api.get<BackendPagedResult<BackendGuideListItemDto> & { availableCount?: number }>('/guides', {
-    params: { ...toParams(filters), pageSize: GUIDES_PAGE_SIZE },
+    params: {
+      ...toParams({ cityId: guideCityId(filters.city), language: filters.language, page: filters.page }),
+      ...PRICE_PARAMS[filters.price],
+      ...RATING_PARAMS[filters.rating],
+      sortBy: SORT_PARAMS[filters.sort],
+      currency: 'EGP',
+      pageSize: GUIDES_PAGE_SIZE,
+    },
   })
   const page = normalizePagedResult<BackendGuideListItemDto, Guide>(data, '/guides', toGuide)
   return {
