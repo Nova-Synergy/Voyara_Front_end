@@ -7,11 +7,13 @@ import { Icon } from '@/components/ui/Icon'
 import { PageBackground } from '@/components/ui/PageBackground'
 import { useAuth } from '@/features/auth/context'
 import fallbackImage from '@/features/favorites/assets/philae.jpg'
+import type { Coords } from '@/features/location/geo'
 import { useAddFavorite, useFavorites, useRemoveFavorite } from '@/features/favorites/hooks/useFavorites'
 import { useAddStop, useJourney } from '@/features/journey/hooks/useJourney'
 import { paths } from '@/routes/paths'
 import { type Destination } from './DestinationsPage'
 import { getDestination } from '../api/destinations'
+import { DestinationMap } from '../components/DestinationMap'
 
 const aliases: Record<string, string> = { 'valley-kings': 'valley-of-the-kings' }
 
@@ -72,10 +74,12 @@ export function DestinationDetailsPage() {
     image: dto.coverImageUrl || fallbackImage,
     description: dto.description || '',
   }
-  return <DestinationDetails key={destination.id} destination={destination} />
+  const { latitude, longitude } = dto
+  const position = typeof latitude === 'number' && typeof longitude === 'number' && (latitude !== 0 || longitude !== 0) ? { latitude, longitude } : null
+  return <DestinationDetails key={destination.id} destination={destination} position={position} />
 }
 
-function DestinationDetails({ destination }: { destination: Destination }) {
+function DestinationDetails({ destination, position }: { destination: Destination; position: Coords | null }) {
   const navigate = useNavigate()
   const { isAuthenticated } = useAuth()
   const [descriptionExpanded, setDescriptionExpanded] = useState(false)
@@ -262,6 +266,8 @@ function DestinationDetails({ destination }: { destination: Destination }) {
             <Note icon="directions_car" title="Transit & Arrival" text={`Check local transport options and accessibility information for ${destination.city} before setting out.`} color="text-secondary" />
           </div>
         </section>
+
+        {position && <DestinationMap name={destination.name} position={position} />}
 
         <section id="visitor-reviews" className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-surface-container-lowest p-6 shadow-sm sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,0 +1,22 @@
+.voyara-map .leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-surface-container-low);
+}
+
+/* OpenStreetMap has no dark tiles, so the light ones are inverted in dark mode. */
+.dark .voyara-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+.dark .voyara-map .leaflet-bar a,
+.dark .voyara-map .leaflet-control-attribution,
+.dark .voyara-map .leaflet-popup-content-wrapper,
+.dark .voyara-map .leaflet-popup-tip {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  border-color: var(--color-border);
+}
+
+.dark .voyara-map .leaflet-control-attribution a {
+  color: var(--color-secondary);
+}

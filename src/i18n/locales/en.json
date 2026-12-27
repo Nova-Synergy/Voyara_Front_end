@@ -297,18 +297,16 @@
     },
     "map": {
       "title": "Help points around central Luxor",
-      "notice": "Illustrative locations · not live GPS",
-      "landmark": "Luxor",
-      "illustration": "Illustrative map",
+      "titleNearYou": "Help points near you",
+      "notice": "From OpenStreetMap · check before you go",
+      "label": "Map of police, hospitals and clinics",
       "directions": "Open directions"
     },
     "points": {
       "kicker": "Help point directory",
       "title": "Nearby Help Points",
-      "disclaimer": "Locations and distances are examples, not verified live listings. Check the map for current locations, hours, and directions.",
-      "police": { "name": "Tourist Police", "address": "Luxor Temple area", "distance": "350 m" },
-      "hospital": { "name": "Luxor International Hospital", "address": "Luxor city centre", "distance": "1.2 km" },
-      "clinic": { "name": "Nile Walk Medical Clinic", "address": "Luxor Corniche", "distance": "600 m" }
+      "disclaimer": "Listings come from OpenStreetMap and may be out of date. In an emergency, call the numbers above.",
+      "none": "No police station, hospital or clinic was found within {{radius}} km. Use the emergency numbers above."
     },
     "offlineKit": {
       "title": "Egypt Offline Emergency Kit",

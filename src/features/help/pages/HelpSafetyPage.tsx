@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { AppMap } from '@/components/map/AppMap'
 import { Icon } from '@/components/ui/Icon'
+import { useUserLocation } from '@/features/location/context'
+import { directionsUrl, formatDistance } from '@/features/location/geo'
+import { LocationBar } from '@/features/location/LocationControls'
+import { placeName } from '@/features/places/api/nearby'
+import { categoryStyles, type PlaceCategory } from '@/features/places/categories'
+import { PlacesNotice } from '@/features/places/components/PlacesNotice'
+import { useNearbyPlaces } from '@/features/places/hooks/useNearbyPlaces'
 import { downloadFile } from '@/lib/download'
 import { paths } from '@/routes/paths'
 
 type HotlineId = 'police' | 'ambulance' | 'fire'
-type HelpPointId = 'police' | 'hospital' | 'clinic'
 type EmbassyId = 'us' | 'uk' | 'de' | 'fr' | 'au'
 
 const hotlines: Array<{ id: HotlineId; phone: string; icon: string; tone: string }> = [
@@ -23,21 +30,31 @@ const embassies: Record<EmbassyId, { name: string; address: string; phone: strin
   au: { name: 'Australian Embassy Cairo', address: 'World Trade Centre, 1191 Corniche El Nil, Cairo', phone: '+20 2 2770-6600' },
 }
 
-const helpPoints: Array<{ id: HelpPointId; icon: string }> = [
-  { id: 'police', icon: 'local_police' },
-  { id: 'hospital', icon: 'medical_services' },
-  { id: 'clinic', icon: 'local_hospital' },
-]
+const helpCategories: PlaceCategory[] = ['police', 'hospital', 'clinic']
+const helpRadiusKm = 10
+const pointsPerCategory = 3
 
 const passportSteps = ['police', 'embassy', 'immigration', 'airline'] as const
 const safetyTips = ['solicitations', 'transport', 'tickets'] as const
 
 export function HelpSafetyPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { coords, isDefault } = useUserLocation()
   const [embassyId, setEmbassyId] = useState<EmbassyId>('us')
-  const [selectedPoint, setSelectedPoint] = useState<HelpPointId>('police')
+  const [selectedPoint, setSelectedPoint] = useState<string | null>(null)
+  const placesQuery = useNearbyPlaces(helpRadiusKm, helpCategories)
   const [actionMessage, setActionMessage] = useState('')
   const embassy = embassies[embassyId]
+  // The nearest few of each kind, so a dense cluster of one kind cannot hide the others.
+  const helpPoints = helpCategories
+    .flatMap((category) => (placesQuery.data?.items ?? []).filter((place) => place.category === category).slice(0, pointsPerCategory))
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .map((place) => ({
+      ...place,
+      title: placeName(place, i18n.language, t(`places.type.${place.category}`)),
+      position: { latitude: place.latitude, longitude: place.longitude },
+      icon: categoryStyles[place.category].icon,
+    }))
   const activePoint = helpPoints.find((point) => point.id === selectedPoint) ?? helpPoints[0]
 
   useEffect(() => {
@@ -222,37 +239,43 @@ export function HelpSafetyPage() {
         <div className="mx-auto grid max-w-[1200px] gap-7 lg:grid-cols-7">
           <div className="lg:col-span-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="flex items-center gap-2 text-sm font-bold"><span className="size-2 rounded-full bg-secondary" />{t('helpSafety.map.title')}</span>
+              <span className="flex items-center gap-2 text-sm font-bold"><span className="size-2 rounded-full bg-secondary" />{t(isDefault ? 'helpSafety.map.title' : 'helpSafety.map.titleNearYou')}</span>
               <span className="text-xs text-outline">{t('helpSafety.map.notice')}</span>
             </div>
-            <div className="relative h-[330px] overflow-hidden rounded-2xl border border-outline-variant/30 bg-[#eadfc7] shadow-md dark:bg-[#1a1f1d]" role="group" aria-label={t('helpSafety.map.illustration')}>
-              <div aria-hidden="true" className="absolute inset-0 opacity-60 dark:opacity-20" style={{ backgroundImage: 'linear-gradient(34deg, transparent 46%, #fff8f5 47%, #fff8f5 51%, transparent 52%), linear-gradient(125deg, transparent 39%, #d2e6df 40%, #d2e6df 48%, transparent 49%), repeating-linear-gradient(0deg, transparent 0 42px, rgba(255,255,255,.55) 43px 46px)' }} />
-              <div aria-hidden="true" className="absolute -left-10 top-1/4 h-10 w-[130%] rotate-[13deg] bg-[#bddbd3]/90 dark:bg-[#144b4d]/80" />
-              <div className="absolute left-[42%] top-[40%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-lg bg-surface-container-lowest/90 px-2 py-1 text-[10px] font-bold text-on-surface shadow"><Icon name="location_city" className="text-[18px]! text-secondary" />{t('helpSafety.map.landmark')}</div>
-              {helpPoints.map((point, index) => (
-                <button key={point.id} type="button" aria-label={t(`helpSafety.points.${point.id}.name`)} aria-pressed={selectedPoint === point.id} onClick={() => setSelectedPoint(point.id)} className={`absolute flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white shadow-lg transition hover:scale-110 ${selectedPoint === point.id ? 'bg-primary-container text-white ring-4 ring-primary/20' : 'bg-secondary text-white dark:bg-[#0e7476]'}`} style={{ left: ['27%', '70%', '56%'][index], top: ['28%', '67%', '78%'][index] }}>
-                  <Icon name={point.icon} className="text-[20px]!" />
-                </button>
-              ))}
-              <span className="absolute bottom-3 start-3 rounded-full bg-surface-container-lowest/90 px-3 py-1.5 text-[10px] font-semibold text-on-surface-variant">{t('helpSafety.map.illustration')}</span>
+            <div className="mb-3">
+              <LocationBar />
             </div>
+            <AppMap
+              label={t('helpSafety.map.label')}
+              markers={helpPoints}
+              selectedId={selectedPoint}
+              onSelect={setSelectedPoint}
+              fitMarkers
+              className="h-[330px] rounded-2xl border border-outline-variant/30 shadow-md"
+            />
           </div>
           <div className="lg:col-span-3">
             <p className="text-xs font-bold uppercase tracking-wider text-secondary">{t('helpSafety.points.kicker')}</p>
             <h3 className="mb-4 mt-1 text-xl font-bold">{t('helpSafety.points.title')}</h3>
-            <ul className="space-y-2">
+            <PlacesNotice query={placesQuery} />
+            {placesQuery.isSuccess && helpPoints.length === 0 && (
+              <p className="rounded-xl bg-surface-container-lowest p-3 text-sm text-on-surface-variant">{t('helpSafety.points.none', { radius: helpRadiusKm })}</p>
+            )}
+            <ul className="max-h-[360px] space-y-2 overflow-y-auto">
               {helpPoints.map((point) => (
                 <li key={point.id}>
-                  <button type="button" aria-pressed={selectedPoint === point.id} onClick={() => setSelectedPoint(point.id)} className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-start transition ${selectedPoint === point.id ? 'bg-surface-container-lowest shadow-sm ring-1 ring-secondary/30' : 'bg-surface-container-lowest/60 hover:bg-surface-container-lowest'}`}>
-                    <span className="flex min-w-0 items-center gap-3"><Icon name={point.icon} className="text-[22px]! text-secondary" /><span className="min-w-0"><span className="block truncate text-sm font-semibold">{t(`helpSafety.points.${point.id}.name`)}</span><span className="block text-xs text-on-surface-variant">{t(`helpSafety.points.${point.id}.address`)}</span></span></span>
-                    <span className="shrink-0 text-xs font-semibold text-outline">{t(`helpSafety.points.${point.id}.distance`)}</span>
+                  <button type="button" aria-pressed={activePoint?.id === point.id} onClick={() => setSelectedPoint(point.id)} className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-start transition ${activePoint?.id === point.id ? 'bg-surface-container-lowest shadow-sm ring-1 ring-inset ring-secondary/30' : 'bg-surface-container-lowest/60 hover:bg-surface-container-lowest'}`}>
+                    <span className="flex min-w-0 items-center gap-3"><Icon name={point.icon} className="text-[22px]! text-secondary" /><span className="min-w-0"><span className="block truncate text-sm font-semibold">{point.title}</span><span className="block truncate text-xs text-on-surface-variant">{t(`places.type.${point.category}`)}{point.address && ` · ${point.address}`}</span></span></span>
+                    <span className="shrink-0 text-xs font-semibold text-outline">{formatDistance(point.distanceKm, t)}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${t(`helpSafety.points.${activePoint.id}.name`)} ${t(`helpSafety.points.${activePoint.id}.address`)}`)}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-on-secondary-fixed-variant dark:bg-[#0e7476] dark:hover:bg-brand-hover">
-              <Icon name="directions" className="text-[18px]!" />{t('helpSafety.map.directions')}
-            </a>
+            {activePoint && (
+              <a href={directionsUrl(activePoint.position, coords)} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-on-secondary-fixed-variant dark:bg-[#0e7476] dark:hover:bg-brand-hover">
+                <Icon name="directions" className="text-[18px]!" />{t('helpSafety.map.directions')}
+              </a>
+            )}
             <p className="mt-2 text-xs leading-5 text-on-surface-variant">{t('helpSafety.points.disclaimer')}</p>
           </div>
         </div>
