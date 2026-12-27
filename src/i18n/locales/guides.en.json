@@ -3,7 +3,7 @@
     "hero": {
       "badge": "Verified Local Specialists",
       "title": "Connect with Certified Egyptian Guides",
-      "subtitle": "Book vetted Egyptologists, licensed multilingual translators, desert drivers, and private cultural hosts for authentic, scam-free journeys.",
+      "subtitle": "Book vetted Egyptologists and licensed tour guides for authentic, scam-free journeys.",
       "licensed": "Ministry of Tourism Licensed Guides",
       "stats": {
         "vetted": "ID & Permit Vetted",
@@ -24,7 +24,36 @@
       "cairo": "Cairo & Giza",
       "aswan": "Aswan & Nubia",
       "alexandria": "Alexandria",
-      "red-sea": "Red Sea & Sinai"
+      "el-alamein": "El Alamein",
+      "marsa-matrouh": "Marsa Matrouh",
+      "rosetta": "Rosetta",
+      "port-said": "Port Said",
+      "ismailia": "Ismailia",
+      "abu-simbel": "Abu Simbel",
+      "qena": "Qena & Dendera",
+      "sohag": "Sohag & Abydos",
+      "minya": "Minya",
+      "hurghada": "Hurghada",
+      "el-gouna": "El Gouna",
+      "safaga": "Safaga",
+      "marsa-alam": "Marsa Alam",
+      "ain-sokhna": "Ain Sokhna",
+      "sharm-el-sheikh": "Sharm El Sheikh",
+      "dahab": "Dahab",
+      "nuweiba": "Nuweiba",
+      "taba": "Taba",
+      "saint-catherine": "Saint Catherine",
+      "fayoum": "Fayoum",
+      "siwa": "Siwa Oasis",
+      "bahariya": "Bahariya Oasis",
+      "dakhla": "Dakhla Oasis",
+      "kharga": "Kharga Oasis"
+    },
+    "regions": {
+      "north": "Cairo & North Coast",
+      "upper": "Upper Egypt",
+      "redSea": "Red Sea & Sinai",
+      "oases": "Desert & Oases"
     },
     "filters": {
       "label": "Guide filters",
@@ -57,7 +86,7 @@
       "priceHigh": "Price: high to low"
     },
     "results": {
-      "title": "Available Specialists in Egypt",
+      "title": "Available Guides in Egypt",
       "emptyTitle": "No guides match your filters",
       "emptyText": "Try another destination or language, or clear the filters to see everyone.",
       "count_one": "{{count}} Certified",

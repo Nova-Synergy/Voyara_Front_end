@@ -48,5 +48,9 @@ export async function loadCities(): Promise<AdminCity[]> {
 
 /** City id by known slug, for the cities that exist in the database. */
 export function cityIdOf(cities: AdminCity[], slug: string): string | undefined {
-  return cities.find((city) => citySlugOf(city) === slug)?.id
+  const known = KNOWN_CITIES.find((item) => item.slug === slug)
+  if (!known) return undefined
+  // Several cities can be near the same known one, so take the closest
+  const distance = (city: AdminCity) => Math.hypot(known.latitude - city.latitude, known.longitude - city.longitude)
+  return cities.filter((city) => citySlugOf(city) === slug).sort((a, b) => distance(a) - distance(b))[0]?.id
 }

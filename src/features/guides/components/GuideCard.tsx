@@ -41,7 +41,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
             </div>
             <p className="flex items-center gap-1 text-sm text-on-surface-variant">
               <Icon name="location_on" className="text-[16px]! text-secondary" />
-              {cityName(t, guide.city)} · {guide.area}
+              {[cityName(t, guide.city), guide.area].filter(Boolean).join(' · ')}
             </p>
             <p className="line-clamp-2 text-sm text-on-surface-variant">{guide.bio}</p>
             <ul className="flex flex-wrap gap-1.5 pt-1">

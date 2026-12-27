@@ -1,10 +1,10 @@
 import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/components/ui/Icon'
-import { cn } from '@/lib/cn'
 import { languageName } from '../format'
-import { defaultGuideFilters, destinations, guideCategories, languageCodes, priceRanges, ratingFilters } from '../options'
+import { defaultGuideFilters, languageCodes, priceRanges, ratingFilters } from '../options'
 import type { GuideFilters as Filters } from '../types'
+import { DestinationSelect } from './DestinationSelect'
 
 interface SelectProps {
   label: string
@@ -35,7 +35,7 @@ function FilterSelect({ label, icon, value, onChange, children }: SelectProps) {
 
 interface Props {
   filters: Filters
-  /** Number of guides available right now, for the small counter next to the category pills */
+  /** Number of guides available right now, for the small counter above the filters */
   availableCount?: number
   onChange: (patch: Partial<Filters>) => void
 }
@@ -45,27 +45,14 @@ export function GuideFilters({ filters, availableCount, onChange }: Props) {
   const isFiltered = JSON.stringify({ ...filters, page: 1, sort: 'recommended' }) !== JSON.stringify(defaultGuideFilters)
   return (
     <section aria-label={t('guides.filters.label')} className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('guides.filters.category')}>
-          {(['all', ...guideCategories] as const).map((category) => (
-            <button key={category} type="button" aria-pressed={filters.category === category} onClick={() => onChange({ category })}
-              className={cn('shrink-0 rounded-full px-4 py-2 text-label-md transition', filters.category === category ? 'bg-primary-container text-white shadow-sm' : 'bg-surface-container-lowest text-on-surface hover:bg-surface-container')}>
-              {t(`guides.categories.${category}`)}
-            </button>
-          ))}
-        </div>
-        {availableCount !== undefined && (
-          <span className="hidden shrink-0 items-center gap-2 text-label-sm text-on-surface-variant lg:flex">
-            <span className="size-2 rounded-full bg-secondary" />
-            {t('guides.availableNow', { count: availableCount })}
-          </span>
-        )}
-      </div>
+      {availableCount !== undefined && (
+        <p className="hidden items-center justify-end gap-2 text-label-sm text-on-surface-variant lg:flex">
+          <span className="size-2 rounded-full bg-secondary" />
+          {t('guides.availableNow', { count: availableCount })}
+        </p>
+      )}
       <div className="grid grid-cols-1 items-end gap-2 rounded-2xl border border-border/50 bg-surface-container-lowest p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
-        <FilterSelect label={t('guides.filters.destination')} icon="location_on" value={filters.city} onChange={(city) => onChange({ city })}>
-          <option value="all">{t('guides.filters.allEgypt')}</option>
-          {destinations.map((slug) => <option key={slug} value={slug}>{t(`guides.cities.${slug}`)}</option>)}
-        </FilterSelect>
+        <DestinationSelect value={filters.city} onChange={(city) => onChange({ city })} />
         <FilterSelect label={t('guides.filters.language')} icon="translate" value={filters.language} onChange={(language) => onChange({ language })}>
           <option value="any">{t('guides.filters.anyLanguage')}</option>
           {languageCodes.map((code) => <option key={code} value={code}>{languageName(code, i18n.language)}</option>)}
