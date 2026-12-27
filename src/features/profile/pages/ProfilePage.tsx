@@ -24,7 +24,6 @@ export function ProfilePage() {
   const { t, i18n } = useTranslation()
   const [tab, setTab] = useState<TabId>('personal')
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({})
-  const [showPass, setShowPass] = useState(false)
   const query = useProfile()
 
   // Arrow keys move between tabs (mirrored in right-to-left languages); Home and End jump to the first and last
@@ -60,17 +59,7 @@ export function ProfilePage() {
             <span className="rounded-full bg-secondary-fixed px-3 py-1 text-xs font-semibold text-on-secondary-fixed">{t('acc.profile.verified')}</span>
           </div>
           <p className="break-all text-sm text-on-surface-variant">{profile.email}</p>
-          <p className="text-[11px] font-bold text-on-surface-variant">{t('acc.profile.memberId')}: <bdi>{profile.memberId}</bdi></p>
         </div>
-        <button type="button" aria-expanded={showPass} onClick={() => setShowPass(!showPass)} className="flex items-center gap-2 rounded-lg bg-surface-container px-4 py-2.5 text-sm">
-          <Icon name="badge" className="text-[18px]!" />{t('acc.profile.viewPass')}
-        </button>
-        {showPass && (
-          <div className="w-full rounded-xl border border-dashed border-brand bg-sand p-4 text-center">
-            <p className="font-bold">{profile.fullName}</p>
-            <p className="text-2xl font-extrabold tracking-widest text-brand"><bdi>{profile.memberId}</bdi></p>
-          </div>
-        )}
       </header>
       <div role="tablist" aria-label={t('acc.profile.tabsLabel')} className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl bg-surface-container-low p-1.5">
         {tabs.map((item, index) => (
