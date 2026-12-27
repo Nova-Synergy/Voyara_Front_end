@@ -214,7 +214,7 @@ function LiveDashboard() {
       {query.isError && <ErrorState onRetry={() => void query.refetch()} />}
       {stats && (
         <>
-          <div className="mb-10 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
+          <div className="mb-10 grid grid-cols-2 gap-2 md:grid-cols-4">
             {[
               { label: 'Total Users', value: stats.users.total, trend: `+${fmt(stats.users.newLast30Days)} in 30d` },
               { label: 'Guides', value: stats.users.byRole.TourGuide ?? stats.users.byRole.tourguide ?? 0, trend: `${fmt(stats.users.active)} active users` },

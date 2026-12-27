@@ -55,7 +55,7 @@ export function Input({ label, error, className, id, ...props }: ComponentProps<
   const inputId = id ?? generatedId
   const errorId = `${inputId}-error`
   return (
-    <div className="admin-form space-y-1">
+    <div className="space-y-1">
       <label htmlFor={inputId} className="block text-xs font-semibold text-muted">{label}</label>
       <input id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn('w-full rounded-lg border border-border bg-surface-container-lowest px-3 py-2 text-sm text-ink outline-brand', error && 'border-danger', className)} {...props} />
       {error && <p id={errorId} className="text-sm text-danger">{error}</p>}
@@ -132,7 +132,7 @@ const fieldClass = 'w-full rounded-lg border border-border bg-surface-container-
 
 export function SelectField({ label, children, className, ...props }: ComponentProps<'select'> & { label: string }) {
   return (
-    <label className={cn('admin-form block space-y-1', className)}>
+    <label className={cn('block space-y-1', className)}>
       <span className="block text-xs font-semibold text-muted">{label}</span>
       <select className={fieldClass} {...props}>{children}</select>
     </label>
@@ -143,7 +143,7 @@ export function TextareaField({ label, error, className, ...props }: ComponentPr
   const inputId = useId()
   const errorId = `${inputId}-error`
   return (
-    <label htmlFor={inputId} className={cn('admin-form block space-y-1', className)}>
+    <label htmlFor={inputId} className={cn('block space-y-1', className)}>
       <span className="block text-sm font-medium">{label}</span>
       <textarea id={inputId} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} className={cn(fieldClass, 'min-h-24 resize-y', error && 'border-danger', className)} {...props} />
       {error && <span id={errorId} className="block text-sm text-danger">{error}</span>}
