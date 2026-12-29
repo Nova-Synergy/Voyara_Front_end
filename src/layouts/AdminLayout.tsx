@@ -26,6 +26,7 @@ export function AdminLayout() {
   const { t, i18n } = useTranslation()
   const [isOpen, setOpen] = useState(false)
   const crumb = useAdminCrumb()
+  const { pathname } = useLocation()
   const language = i18n.language.toUpperCase()
 
   return (
@@ -47,9 +48,9 @@ export function AdminLayout() {
             </button>
             <div className="flex min-w-0 items-center gap-2 truncate text-xs text-muted sm:text-sm">
               <Icon name="admin_panel_settings" className="shrink-0 text-[18px]! text-brand" />
-              <span className="shrink-0 font-medium">{t('admin.console')}</span>
+              <Link to={paths.adminDashboard} className="shrink-0 font-medium transition-colors hover:text-brand hover:underline">{t('admin.console')}</Link>
               <span className="text-outline-variant" aria-hidden="true">/</span>
-              <span className="truncate font-semibold text-ink">{crumb}</span>
+              <Link to={pathname} aria-current="page" className="truncate font-semibold text-ink transition-colors hover:text-brand hover:underline">{crumb}</Link>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">

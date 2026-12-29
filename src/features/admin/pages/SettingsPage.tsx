@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
-const platformLanguages = ['en', 'ar', 'fr'] as const
+// Only languages that have translation files in src/i18n
+const platformLanguages = ['en', 'ar'] as const
 const platformCurrencies = ['EGP', 'USD', 'EUR'] as const
 
 const SETTINGS_KEY = 'voyara.admin.settings'
@@ -44,14 +45,17 @@ function Field({ id, label, tag, hint, icon, children }: { id: string; label: st
 }
 
 export function SettingsPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   // The API has no platform settings endpoint yet, so the choice is remembered in this browser only
-  const [language, setLanguage] = useState<(typeof platformLanguages)[number]>(() => readSettings().language)
+  // The select starts from the language on screen, so it never disagrees with the top bar toggle
+  const current: (typeof platformLanguages)[number] = i18n.language === 'ar' ? 'ar' : 'en'
+  const [language, setLanguage] = useState<(typeof platformLanguages)[number]>(current)
   const [currency, setCurrency] = useState<(typeof platformCurrencies)[number]>(() => readSettings().currency)
   const [saved, setSaved] = useState(false)
   const timer = useRef<number>(undefined)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
+  useEffect(() => setLanguage(current), [current])
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
@@ -60,6 +64,8 @@ export function SettingsPage() {
     } catch {
       return
     }
+    // Applies the text and the RTL/LTR direction, and i18n remembers it after a reload
+    void i18n.changeLanguage(language)
     setSaved(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setSaved(false), 3500)
